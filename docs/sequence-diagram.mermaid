@@ -1,0 +1,83 @@
+%% ===== 功能1：健康分析 =====
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant CM as ChatManager(@MainActor)
+    participant IP as IntentParser
+    participant TD as ToolDispatcher
+    participant HT as HealthTool
+    participant HS as HealthService
+    participant ME as LocalModelEngine(Mock)
+
+    U->>CM: send("分析我昨天的步数和心率")
+    CM->>CM: isProcessing = true
+    CM->>IP: parse(text)
+    IP-->>CM: AgentIntent.analyzeHealth([.steps,.heartRate], .yesterday)
+    CM->>TD: dispatch(intent)
+    TD->>HT: run(input)
+    HT-->>CM: ToolEvent.status("正在读取健康数据…")
+    CM->>CM: toolStatus = "正在读取健康数据…"
+    HT->>HS: fetchSteps(in: yesterdayInterval)
+    HS-->>HT: Double(步数)
+    HT->>HS: fetchHeartRate(in: yesterdayInterval)
+    HS-->>HT: [HeartRateSample]
+    HT-->>CM: ToolEvent.result(ToolResult{summary, payload})
+    CM->>CM: 追加 tool 角色 Message(回填数据)
+    CM->>ME: generate(messages:[system,user,tool], config)
+    loop 流式
+        ME-->>CM: ModelChunk.text("结论片段")
+        CM->>CM: 追加/更新 assistant 消息
+    end
+    ME-->>CM: ModelChunk.done
+    CM->>CM: isProcessing = false; toolStatus = nil
+    CM-->>U: 显示结论消息
+
+%% ===== 功能2：照片分析 =====
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant CM as ChatManager(@MainActor)
+    participant IP as IntentParser
+    participant TD as ToolDispatcher
+    participant PT as PhotoTool
+    participant PS as PhotoService
+    participant VS as VisionService
+    participant ME as LocalModelEngine(Mock)
+
+    U->>CM: send("找 6 月 1 日的日落照片并分析")
+    CM->>IP: parse(text)
+    IP-->>CM: AgentIntent.findPhoto(.specific(6/1), analyze:true)
+    CM->>TD: dispatch(intent)
+    TD->>PT: run(input)
+    PT-->>CM: ToolEvent.status("正在检索照片…")
+    PT->>PS: fetchPhotos(on: 6/1, limit: N)
+    PS-->>PT: [PhotoAsset]
+    loop 逐张
+        PT-->>CM: ToolEvent.status("正在分析照片场景…")
+        PT->>PS: exportData(asset)
+        PS-->>PT: Data(JPEG)
+        PT->>VS: classifyScene(imageData)
+        VS-->>PT: [SceneClassification]
+    end
+    PT-->>CM: ToolEvent.result(ToolResult{场景摘要})
+    CM->>CM: 追加 tool 角色 Message(回填)
+    CM->>ME: generate(messages, config)
+    ME-->>CM: ModelChunk.text(...) / .done
+    CM-->>U: 显示结论
+
+%% ===== Siri 意图路径 =====
+sequenceDiagram
+    autonumber
+    actor S as Siri/Shortcuts
+    participant AI as AskAgentIntent(@MainActor)
+    participant H as AgentIntentHelpers
+    participant ENV as AppEnvironment
+    participant CM as ChatManager
+
+    S->>AI: perform()  (openAppWhenRun=true)
+    AI->>H: route(prompt)
+    H->>ENV: activeChatManager() / makeChatManager(nil)
+    ENV-->>CM: ChatManager
+    H->>CM: send(prompt)
+    CM-->>AI: 进入主流程(功能1/2)
+    AI-->>S: .result(dialog: "已为你处理")

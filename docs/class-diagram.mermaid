@@ -1,0 +1,215 @@
+classDiagram
+    %% ===== 模型层 =====
+    class LocalModelEngine {
+        <<protocol>>
+        +String id
+        +String displayName
+        +isReady() async Bool
+        +load() async
+        +generate(messages: [ModelMessage], config: ModelConfig) AsyncThrowingStream~ModelChunk, Error~
+    }
+    class ModelMessage {
+        +ModelRole role
+        +String content
+        +String? toolName
+    }
+    class ModelChunk {
+        <<enum>>
+        +text(String)
+        +done
+    }
+    class ModelConfig {
+        +Int maxTokens
+        +Float temperature
+        +String? weightsPath
+    }
+    class ModelRole {
+        <<enum>>
+        +system / user / assistant / tool
+    }
+    class MockModelEngine {
+        +String id
+        +generate(...) AsyncThrowingStream~ModelChunk, Error~
+    }
+    class GemmaMLXEngine {
+        +String id
+        +generate(...) AsyncThrowingStream~ModelChunk, Error~
+    }
+    class RemoteAPIClient {
+        +Bool isEnabled
+        +generate(...) AsyncThrowingStream~ModelChunk, Error~
+    }
+    MockModelEngine ..|> LocalModelEngine
+    GemmaMLXEngine ..|> LocalModelEngine
+    RemoteAPIClient ..|> LocalModelEngine
+    ModelMessage --> ModelRole
+
+    %% ===== 服务层 =====
+    class HealthServicing {
+        <<protocol>>
+        +requestAuthorization() async
+        +fetchSteps(in: DateInterval) Double
+        +fetchHeartRate(in: DateInterval) [HeartRateSample]
+    }
+    class HealthService
+    class PhotoServicing {
+        <<protocol>>
+        +requestAuthorization() async
+        +fetchPhotos(on: Date, limit: Int) [PhotoAsset]
+        +exportData(PhotoAsset) Data
+    }
+    class PhotoService
+    class VisionServicing {
+        <<protocol>>
+        +classifyScene(Data) [SceneClassification]
+        +recognizeText(Data) [String]
+    }
+    class VisionService
+    class HeartRateSample {
+        +Double bpm
+        +Date date
+    }
+    class PhotoAsset {
+        +String localIdentifier
+        +Date creationDate
+        +Int pixelWidth
+        +Int pixelHeight
+    }
+    class SceneClassification {
+        +String label
+        +Float confidence
+    }
+    class Permissions {
+        +request(PermissionKind) async
+        +status(PermissionKind) AuthorizationStatus
+    }
+    HealthService ..|> HealthServicing
+    PhotoService ..|> PhotoServicing
+    VisionService ..|> VisionServicing
+
+    %% ===== 业务层 =====
+    class AgentIntent {
+        <<enum>>
+        +analyzeHealth(Set~HealthMetric~, DateSpec)
+        +findPhoto(DateSpec, Bool)
+        +freeChat
+    }
+    class IntentParser {
+        +parse(String) AgentIntent
+    }
+    class AgentTool {
+        <<protocol>>
+        +String name
+        +run(ToolInput) AsyncThrowingStream~ToolEvent, Error~
+    }
+    class ToolDispatcher {
+        +dispatch(AgentIntent) AsyncThrowingStream~ToolEvent, Error~
+    }
+    class ToolEvent {
+        <<enum>>
+        +status(String)
+        +result(ToolResult)
+    }
+    class ToolResult {
+        +String toolName
+        +String summary
+        +String? payload
+    }
+    class ToolInput {
+        +AgentIntent intent
+    }
+    class HealthTool
+    class PhotoTool
+    class Message {
+        +UUID id
+        +ModelRole role
+        +String text
+        +ToolCallInfo? toolCall
+        +Date createdAt
+    }
+    class Conversation {
+        +UUID id
+        +String title
+        +[Message] messages
+        +Date createdAt / updatedAt
+    }
+    class ConversationStore {
+        +loadAll() [Conversation]
+        +save(Conversation)
+        +delete(UUID)
+    }
+    class AgentSession {
+        +Conversation conversation
+        +ChatManager chatManager
+    }
+    class ChatManager {
+        <<@MainActor @Observable>>
+        +[Message] messages
+        +Bool isProcessing
+        +String? toolStatus
+        +send(String) async
+        +newSession() async
+        +load(Conversation) async
+    }
+    HealthTool ..|> AgentTool
+    PhotoTool ..|> AgentTool
+    ToolDispatcher --> AgentTool
+    ToolDispatcher --> ToolEvent
+    ToolEvent --> ToolResult
+    ChatManager --> ToolDispatcher
+    ChatManager --> ConversationStore
+    ChatManager --> AgentSession
+    ChatManager --> LocalModelEngine
+    AgentSession --> Conversation
+    Conversation --> Message
+    Message --> ModelRole
+    IntentParser --> AgentIntent
+
+    %% ===== UI 层 =====
+    class ContentView
+    class ConversationListView
+    class ChatView
+    class MessageBubble
+    class ToolCallView
+    class ComposerBar
+    class Theme
+    ChatView --> ChatManager
+    ChatView --> MessageBubble
+    ChatView --> ToolCallView
+    ChatView --> ComposerBar
+    ConversationListView --> ConversationStore
+
+    %% ===== 意图层 =====
+    class AskAgentIntent {
+        <<AppIntent>>
+        +String prompt
+        +perform() IntentResult
+    }
+    class NewChatIntent
+    class AnalyzeHealthIntent
+    class FindPhotoIntent
+    class AgentIntentHelpers {
+        +route(String) String
+        +newChat() String
+    }
+    class AgentShortcutsProvider {
+        <<AppShortcutsProvider>>
+    }
+    AskAgentIntent --> AgentIntentHelpers
+    NewChatIntent --> AgentIntentHelpers
+    AnalyzeHealthIntent --> AgentIntentHelpers
+    FindPhotoIntent --> AgentIntentHelpers
+    AgentIntentHelpers --> ChatManager
+
+    %% ===== DI =====
+    class AppEnvironment {
+        <<@MainActor singleton>>
+        +LocalModelEngine modelEngine
+        +makeChatManager(Conversation?) ChatManager
+    }
+    AppEnvironment --> LocalModelEngine
+    AppEnvironment --> HealthServicing
+    AppEnvironment --> PhotoServicing
+    AppEnvironment --> VisionServicing
+    AppEnvironment --> ToolDispatcher
+    AppEnvironment --> ConversationStore
