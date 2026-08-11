@@ -1,0 +1,57 @@
+// iPhoneAgent · Services Layer
+// 统一权限申请与状态查询（HealthKit / PhotoKit）。
+
+import HealthKit
+import Photos
+
+enum PermissionKind {
+    case health
+    case photoLibrary
+}
+
+enum AuthorizationStatus: Sendable {
+    case notDetermined
+    case restricted
+    case denied
+    case authorized
+    case limited
+}
+
+enum Permissions {
+    /// 触发一次授权请求。
+    static func request(_ kind: PermissionKind) async throws {
+        switch kind {
+        case .health:
+            try await HealthService().requestAuthorization()
+        case .photoLibrary:
+            try await PhotoService().requestAuthorization()
+        }
+    }
+
+    /// 读取当前授权状态（不弹窗）。
+    static func status(_ kind: PermissionKind) async -> AuthorizationStatus {
+        switch kind {
+        case .health:
+            guard HKHealthStore.isHealthDataAvailable() else { return .notDetermined }
+            let status = HKHealthStore().authorizationStatus(
+                for: HKObjectType.quantityType(forIdentifier: .stepCount)!
+            )
+            switch status {
+            case .notDetermined: return .notDetermined
+            case .sharingDenied: return .denied
+            case .sharingAuthorized: return .authorized
+            @unknown default: return .notDetermined
+            }
+        case .photoLibrary:
+            let s = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+            switch s {
+            case .notDetermined: return .notDetermined
+            case .restricted: return .restricted
+            case .denied: return .denied
+            case .authorized: return .authorized
+            case .limited: return .limited
+            @unknown default: return .notDetermined
+            }
+        }
+    }
+}
