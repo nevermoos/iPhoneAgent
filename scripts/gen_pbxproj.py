@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+"""
+gen_pbxproj.py — 程序化生成 iPhoneAgent.xcodeproj/project.pbxproj
+
+扫描 iPhoneAgent/ 与 iPhoneAgentTests/ 下的真实 .swift 文件，
+生成结构正确的 Xcode 工程（主 target + 测试 target），
+规避手拼 pbxproj 的 UUID / 编译阶段错误。
+
+用法: python3 scripts/gen_pbxproj.py
+"""
+import os
+import hashlib
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP_REL = "iPhoneAgent"
+TEST_REL = "iPhoneAgentTests"
+PBX_DIR = os.path.join(ROOT, "iPhoneAgent.xcodeproj")
+PBX_PATH = os.path.join(PBX_DIR, "project.pbxproj")
+
+OBJECT_VERSION = "56"  # Xcode 14+
+
+
+def uid(seed: str) -> str:
+    """Deterministic 24-char uppercase hex UUID derived from a seed string."""
+    return hashlib.sha1(seed.encode("utf-8")).hexdigest().upper()[:24]
+
+
+def collect_swift(rel_dir: str):
+    out = []
+    base = os.path.join(ROOT, rel_dir)
+    if not os.path.isdir(base):
+        return out
+    for dp, _dn, fn in os.walk(base):
+        for f in sorted(fn):
+            if f.endswith(".swift"):
+                full = os.path.join(dp, f)
+                rel = os.path.relpath(full, ROOT)
+                out.append(rel)
+    return sorted(out)
+
+
+# ---- OpenStep plist serializer (no inline comments; Xcode re-adds them) ----
+
+def fmt(val, indent=0):
+    pad = "\t" * indent
+    if isinstance(val, bool):
+        return "YES" if val else "NO"
+    if isinstance(val, (int, float)):
+        return str(val)
+    if isinstance(val, str):
+        s = val.replace("\\", "\\\\").replace('"', '\\"')
+        return '"' + s + '"'
+    if isinstance(val, list):
+        if not val:
+            return "( )"
+        lines = [pad + "\t" + fmt(item, indent + 1) for item in val]
+        return "(\n" + "\n".join(lines) + "\n" + pad + ")"
+    if isinstance(val, dict):
+        return fmt_dict(val, indent)
+    raise TypeError(f"unsupported type {type(val)}")
+
+
+def fmt_dict(d, indent=0):
+    pad = "\t" * indent
+    if not d:
+        return "{ }"
+    lines = []
+    for k, v in d.items():
+        lines.append(pad + "\t" + str(k) + " = " + fmt(v, indent + 1) + ";")
+    return "{\n" + "\n".join(lines) + "\n" + pad + "}"
+
+
+def main():
+    app_swift = collect_swift(APP_REL)
+    test_swift = collect_swift(TEST_REL)
+
+    # ---- Stable UUIDs ----
+    main_group = uid("group:main")
+    app_group = uid("group:" + APP_REL)
+    test_group = uid("group:" + TEST_REL)
+    products_group = uid("group:Products")
+    proj = uid("project:iPhoneAgent")
+    app_target = uid("target:iPhoneAgent")
+    test_target = uid("target:iPhoneAgentTests")
+    app_product = uid("product:iPhoneAgent.app")
+    test_product = uid("product:iPhoneAgentTests.xctest")
+    app_src = uid("phase:app-sources")
+    app_res = uid("phase:app-resources")
+    app_fw = uid("phase:app-frameworks")
+    test_src = uid("phase:test-sources")
+    test_fw = uid("phase:test-frameworks")
+    test_dep = uid("dep:test->app")
+    test_proxy = uid("proxy:test->app")
+    proj_bcl = uid("bcl:project")
+    app_bcl = uid("bcl:app")
+    test_bcl = uid("bcl:test")
+    proj_dbg = uid("xcfg:project-debug")
+    proj_rel = uid("xcfg:project-release")
+    app_dbg = uid("xcfg:app-debug")
+    app_rel = uid("xcfg:app-release")
+    test_dbg = uid("xcfg:test-debug")
+    test_rel = uid("xcfg:test-release")
+
+    # ---- File references & build files ----
+    # app source build files
+    app_src_files = []
+    app_group_children = []
+    for rel in app_swift:
+        inner = os.path.relpath(rel, APP_REL)  # relative to iPhoneAgent group
+        fref = uid("fileref:" + rel)
+        bfile = uid("buildfile:" + rel)
+        app_group_children.append(fref)
+        app_src_files.append(bfile)
+        file_refs[fref] = {
+            "isa": "PBXFileReference",
+            "lastKnownFileType": "sourcecode.swift",
+            "path": inner,
+            "sourceTree": "<group>",
+        }
+        build_files[bfile] = {"isa": "PBXBuildFile", "fileRef": fref}
+
+    # assets (resources)
+    assets_rel = os.path.join(APP_REL, "Resources", "Assets.xcassets")
+    assets_fref = uid("fileref:" + assets_rel)
+    assets_bfile = uid("buildfile:" + assets_rel)
+    app_group_children.append(assets_fref)
+    file_refs[assets_fref] = {
+        "isa": "PBXFileReference",
+        "lastKnownFileType": "folder.assetcatalog",
+        "path": "Resources/Assets.xcassets",
+        "sourceTree": "<group>",
+    }
+    build_files[assets_bfile] = {"isa": "PBXBuildFile", "fileRef": assets_fref}
+
+    # Info.plist & entitlements (file refs only, referenced via build settings)
+    for name in ("Info.plist", "iPhoneAgent.entitlements"):
+        rel = os.path.join(APP_REL, "Resources", name)
+        fref = uid("fileref:" + rel)
+        app_group_children.append(fref)
+        file_refs[fref] = {
+            "isa": "PBXFileReference",
+            "lastKnownFileType": "text.plist.xml" if name.endswith(".plist") else "text.plist.entitlements",
+            "path": "Resources/" + name,
+            "sourceTree": "<group>",
+        }
+
+    # test source build files
+    test_src_files = []
+    test_group_children = []
+    for rel in test_swift:
+        inner = os.path.relpath(rel, TEST_REL)
+        fref = uid("fileref:" + rel)
+        bfile = uid("buildfile:" + rel)
+        test_group_children.append(fref)
+        test_src_files.append(bfile)
+        file_refs[fref] = {
+            "isa": "PBXFileReference",
+            "lastKnownFileType": "sourcecode.swift",
+            "path": inner,
+            "sourceTree": "<group>",
+        }
+        build_files[bfile] = {"isa": "PBXBuildFile", "fileRef": fref}
+
+    # products
+    file_refs[app_product] = {
+        "isa": "PBXFileReference",
+        "explicitFileType": "wrapper.application",
+        "includeInIndex": 0,
+        "path": "iPhoneAgent.app",
+        "sourceTree": "BUILT_PRODUCTS_DIR",
+    }
+    file_refs[test_product] = {
+        "isa": "PBXFileReference",
+        "explicitFileType": "wrapper.cfbundle",
+        "includeInIndex": 0,
+        "path": "iPhoneAgentTests.xctest",
+        "sourceTree": "BUILT_PRODUCTS_DIR",
+    }
+
+    objects = {}
+
+    # PBXBuildFile section
+    for k, v in build_files.items():
+        objects[k] = v
+
+    # PBXFileReference section
+    for k, v in file_refs.items():
+        objects[k] = v
+
+    # PBXFrameworksBuildPhase (empty)
+    objects[app_fw] = {
+        "isa": "PBXFrameworksBuildPhase",
+        "buildActionMask": 2147483647,
+        "files": [],
+        "runOnlyForDeploymentPostprocessing": 0,
+    }
+    objects[test_fw] = {
+        "isa": "PBXFrameworksBuildPhase",
+        "buildActionMask": 2147483647,
+        "files": [],
+        "runOnlyForDeploymentPostprocessing": 0,
+    }
+
+    # PBXGroup section
+    objects[main_group] = {
+        "isa": "PBXGroup",
+        "children": [app_group, test_group, products_group],
+        "sourceTree": "<group>",
+    }
+    objects[app_group] = {
+        "isa": "PBXGroup",
+        "children": app_group_children,
+        "path": APP_REL,
+        "sourceTree": "<group>",
+    }
+    objects[test_group] = {
+        "isa": "PBXGroup",
+        "children": test_group_children,
+        "path": TEST_REL,
+        "sourceTree": "<group>",
+    }
+    objects[products_group] = {
+        "isa": "PBXGroup",
+        "children": [app_product, test_product],
+        "name": "Products",
+        "sourceTree": "<group>",
+    }
+
+    # PBXNativeTarget section
+    objects[app_target] = {
+        "isa": "PBXNativeTarget",
+        "buildConfigurationList": app_bcl,
+        "buildPhases": [app_src, app_res, app_fw],
+        "buildRules": [],
+        "dependencies": [],
+        "name": "iPhoneAgent",
+        "productName": "iPhoneAgent",
+        "productReference": app_product,
+        "productType": "com.apple.product-type.application",
+    }
+    objects[test_target] = {
+        "isa": "PBXNativeTarget",
+        "buildConfigurationList": test_bcl,
+        "buildPhases": [test_src, test_fw],
+        "buildRules": [],
+        "dependencies": [test_dep],
+        "name": "iPhoneAgentTests",
+        "productName": "iPhoneAgentTests",
+        "productReference": test_product,
+        "productType": "com.apple.product-type.bundle.unit-test",
+    }
+
+    # PBXProject section
+    objects[proj] = {
+        "isa": "PBXProject",
+        "attributes": {
+            "BuildIndependentTargetsInParallel": True,
+            "LastSwiftMigration": 1700,
+            "TargetAttributes": {
+                test_target: {"TestTargetID": app_target},
+            },
+        },
+        "buildConfigurationList": proj_bcl,
+        "compatibilityVersion": "Xcode 14.0",
+        "developmentRegion": "en",
+        "hasScannedForEncodings": 0,
+        "knownRegions": ["en", "Base", "zh-Hans"],
+        "mainGroup": main_group,
+        "productRefGroup": products_group,
+        "projectDirPath": "",
+        "projectRoot": "",
+        "targets": [app_target, test_target],
+    }
+
+    # PBXResourcesBuildPhase
+    objects[app_res] = {
+        "isa": "PBXResourcesBuildPhase",
+        "buildActionMask": 2147483647,
+        "files": [assets_bfile],
+        "runOnlyForDeploymentPostprocessing": 0,
+    }
+
+    # PBXSourcesBuildPhase
+    objects[app_src] = {
+        "isa": "PBXSourcesBuildPhase",
+        "buildActionMask": 2147483647,
+        "files": app_src_files,
+        "runOnlyForDeploymentPostprocessing": 0,
+    }
+    objects[test_src] = {
+        "isa": "PBXSourcesBuildPhase",
+        "buildActionMask": 2147483647,
+        "files": test_src_files,
+        "runOnlyForDeploymentPostprocessing": 0,
+    }
+
+    # PBXTargetDependency + PBXContainerItemProxy
+    objects[test_dep] = {
+        "isa": "PBXTargetDependency",
+        "target": app_target,
+        "targetProxy": test_proxy,
+    }
+    objects[test_proxy] = {
+        "isa": "PBXContainerItemProxy",
+        "containerPortal": proj,
+        "proxyType": 1,
+        "remoteGlobalIDString": app_target,
+        "remoteInfo": "iPhoneAgent",
+    }
+
+    # XCBuildConfiguration
+    project_settings_dbg = {
+        "ALWAYS_SEARCH_USER_PATHS": False,
+        "CLANG_ANALYZER_NONNULL": True,
+        "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+        "CLANG_CXX_LANGUAGE_STANDARD": "gnu++20",
+        "CLANG_ENABLE_MODULES": True,
+        "CLANG_ENABLE_OBJC_ARC": True,
+        "CLANG_ENABLE_OBJC_WEAK": True,
+        "CLANG_WARN_BOOL_CONVERSION": True,
+        "CLANG_WARN_COMMA": True,
+        "CLANG_WARN_CONSTANT_CONVERSION": True,
+        "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": True,
+        "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+        "CLANG_WARN_DOCUMENTATION_COMMENTS": True,
+        "CLANG_WARN_EMPTY_BODY": True,
+        "CLANG_WARN_ENUM_CONVERSION": True,
+        "CLANG_WARN_INFINITE_RECURSION": True,
+        "CLANG_WARN_INT_CONVERSION": True,
+        "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": True,
+        "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": True,
+        "CLANG_WARN_OBJC_LITERAL_CONVERSION": True,
+        "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+        "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": True,
+        "CLANG_WARN_RANGE_LOOP_ANALYSIS": True,
+        "CLANG_WARN_STRICT_PROTOTYPES": True,
+        "CLANG_WARN_SUSPICIOUS_MOVE": True,
+        "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+        "CLANG_WARN_UNREACHABLE_CODE": True,
+        "CLANG_WARN__DUPLICATE_METHOD_MATCH": True,
+        "COPY_PHASE_STRIP": False,
+        "DEBUG_INFORMATION_FORMAT": "dwarf",
+        "ENABLE_STRICT_OBJC_MSGSEND": True,
+        "ENABLE_TESTABILITY": True,
+        "ENABLE_USER_SCRIPT_SANDBOXING": True,
+        "GCC_C_LANGUAGE_STANDARD": "gnu17",
+        "GCC_NO_COMMON_BLOCKS": True,
+        "GCC_PREPROCESSOR_DEFINITIONS": ["DEBUG=1", "$(inherited)"],
+        "GCC_WARN_64_TO_32_BIT_CONVERSION": True,
+        "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+        "GCC_WARN_UNDECLARED_SELECTOR": True,
+        "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+        "GCC_WARN_UNUSED_FUNCTION": True,
+        "GCC_WARN_UNUSED_VARIABLE": True,
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
+        "LOCALIZATION_PREFERS_STRING_CATALOGS": True,
+        "MTL_ENABLE_DEBUG_INFO": "INCLUDE_SOURCE",
+        "MTL_FAST_MATH": True,
+        "SDKROOT": "iphoneos",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS": ["DEBUG", "$(inherited)"],
+        "SWIFT_OPTIMIZATION_LEVEL": "-Onone",
+        "SWIFT_STRICT_CONCURRENCY": "minimal",
+        "SWIFT_VERSION": "5.9",
+        "ENABLE_BITCODE": False,
+    }
+    project_settings_rel = dict(project_settings_dbg)
+    project_settings_rel.update({
+        "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+        "ENABLE_TESTABILITY": False,
+        "MTL_ENABLE_DEBUG_INFO": False,
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS": ["$(inherited)"],
+        "SWIFT_OPTIMIZATION_LEVEL": "-O",
+    })
+
+    app_settings_dbg = {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_ENTITLEMENTS": APP_REL + "/Resources/iPhoneAgent.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "ENABLE_TESTABILITY": True,
+        "GENERATE_INFOPLIST_FILE": False,
+        "INFOPLIST_FILE": APP_REL + "/Resources/Info.plist",
+        "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks"],
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.example.iPhoneAgent",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SWIFT_EMIT_LOC_STRINGS": True,
+        "SWIFT_STRICT_CONCURRENCY": "minimal",
+        "SWIFT_VERSION": "5.9",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "ENABLE_BITCODE": False,
+    }
+    app_settings_rel = dict(app_settings_dbg)
+    app_settings_rel["ENABLE_TESTABILITY"] = False
+
+    test_settings = {
+        "ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES": True,
+        "BUNDLE_LOADER": "$(TEST_HOST)",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "GENERATE_INFOPLIST_FILE": True,
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.example.iPhoneAgentTests",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SWIFT_STRICT_CONCURRENCY": "minimal",
+        "SWIFT_VERSION": "5.9",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/$(BUNDLE_EXECUTABLE)",
+        "ENABLE_BITCODE": False,
+    }
+    test_settings_rel = dict(test_settings)
+
+    objects[proj_dbg] = {"isa": "XCBuildConfiguration", "buildSettings": project_settings_dbg, "name": "Debug"}
+    objects[proj_rel] = {"isa": "XCBuildConfiguration", "buildSettings": project_settings_rel, "name": "Release"}
+    objects[app_dbg] = {"isa": "XCBuildConfiguration", "buildSettings": app_settings_dbg, "name": "Debug"}
+    objects[app_rel] = {"isa": "XCBuildConfiguration", "buildSettings": app_settings_rel, "name": "Release"}
+    objects[test_dbg] = {"isa": "XCBuildConfiguration", "buildSettings": test_settings, "name": "Debug"}
+    objects[test_rel] = {"isa": "XCBuildConfiguration", "buildSettings": test_settings_rel, "name": "Release"}
+
+    # XCConfigurationList
+    objects[proj_bcl] = {
+        "isa": "XCConfigurationList",
+        "buildConfigurations": [proj_dbg, proj_rel],
+        "defaultConfigurationIsVisible": 0,
+        "defaultConfigurationName": "Release",
+    }
+    objects[app_bcl] = {
+        "isa": "XCConfigurationList",
+        "buildConfigurations": [app_dbg, app_rel],
+        "defaultConfigurationIsVisible": 0,
+        "defaultConfigurationName": "Release",
+    }
+    objects[test_bcl] = {
+        "isa": "XCConfigurationList",
+        "buildConfigurations": [test_dbg, test_rel],
+        "defaultConfigurationIsVisible": 0,
+        "defaultConfigurationName": "Release",
+    }
+
+    # ---- Assemble root ----
+    root = {
+        "archiveVersion": 1,
+        "classes": {},
+        "objectVersion": OBJECT_VERSION,
+        "objects": objects,
+        "rootObject": proj,
+    }
+
+    content = (
+        "// !$*UTF8*$!\n"
+        + fmt(root)
+        + "\n"
+    )
+
+    os.makedirs(PBX_DIR, exist_ok=True)
+    with open(PBX_PATH, "w", encoding="utf-8") as f:
+        f.write(content)
+
+    print(f"Wrote {PBX_PATH}")
+    print(f"  app sources : {len(app_src_files)}")
+    print(f"  test sources: {len(test_src_files)}")
+    print(f"  objects     : {len(objects)}")
+
+
+# module-level dicts reused during build
+file_refs = {}
+build_files = {}
+
+if __name__ == "__main__":
+    main()
