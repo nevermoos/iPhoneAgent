@@ -1,0 +1,90 @@
+%% ===== 流程1：进入设置 → 目录 → 触发下载 =====
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant CL as ConversationListView
+    participant SV as SettingsView
+    participant CV as ModelCatalogView
+    participant MM as ModelManager(@MainActor)
+    participant DM as URLSessionModelDownloadManager
+    participant FS as FileManager/Documents
+
+    U->>CL: 点齿轮(.topBarLeading)
+    CL->>SV: navigationDestination(SettingsView)
+    U->>SV: 点「本地模型」
+    SV->>CV: NavigationLink(ModelCatalogView)
+    U->>CV: 点某模型 [下载]
+    CV->>MM: startDownload(item)
+    MM->>MM: progress[item.id]=fetchingList
+    MM->>DM: fetchFileList(repo, "main")
+    DM-->>MM: [ModelFileEntry]
+    MM->>MM: progress=downloading(聚合)
+    loop 每个文件
+        MM->>DM: download(item, files, dir, onProgress, onCompletion)
+        DM->>FS: 创建 Documents/models/<id>/<file>
+        DM-->>MM: onProgress(DownloadProgress)
+        MM->>MM: @Published progress 更新
+        MM-->>CV: 进度条刷新
+    end
+    DM-->>MM: onCompletion(.success)
+    MM->>MM: 写入 DownloadedModel + persistDownloaded()
+    MM-->>CV: 状态→已下载
+
+%% ===== 流程2：启用模型 → 新建对话使用 Gemma =====
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant DMV as DownloadedModelsView
+    participant MM as ModelManager
+    participant AE as AppEnvironment
+    participant CM as ChatManager
+    participant GE as GemmaMLXEngine
+
+    U->>DMV: 点 [启用]
+    DMV->>MM: enable(id)
+    MM->>MM: 预检文件存在 → enabledModelID=id; persistEnabled()
+    MM->>MM: syncEngineLabel()="Gemma（MLX 本地）"
+    U->>DMV: 返回并新建对话
+    DMV->>AE: managerForNew()
+    AE->>AE: currentEngine → GemmaMLXEngine(weightsPath:)
+    AE->>CM: ChatManager(engine: Gemma)
+    U->>CM: send("分析…")
+    CM->>CM: isReady()? false → try? load()
+    CM->>GE: load() / generate()
+    GE-->>CM: ModelChunk 流
+    CM-->>U: 显示本地推理结论
+
+%% ===== 流程3：默认构建(ENABLE_GEMMA_MLX=NO)下启用 → 优雅降级 =====
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant DMV as DownloadedModelsView
+    participant MM as ModelManager
+    participant AE as AppEnvironment
+    participant CM as ChatManager
+    participant ME as MockModelEngine
+
+    U->>DMV: 点 [启用]（默认构建）
+    DMV->>MM: enable(id)
+    MM->>MM: enabledModelID=id; notice="需在 Xcode 开启 ENABLE_GEMMA_MLX 才能真实本地推理"
+    U->>AE: managerForNew()
+    AE->>AE: currentEngine (#else 分支) → MockModelEngine()
+    AE->>CM: ChatManager(engine: Mock)
+    CM->>ME: generate(...)
+    ME-->>CM: 确定性流式文本（不崩）
+    CM-->>U: 显示 Mock 结论 + 提示
+
+%% ===== 流程4：删除「已启用」模型 → 回退 Mock =====
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant DMV as DownloadedModelsView
+    participant MM as ModelManager
+    participant FS as FileManager
+
+    U->>DMV: 点 [删除]（该项为当前启用）
+    DMV->>MM: delete(id)
+    MM->>MM: disable(id) → enabledModelID=nil; persistEnabled()
+    MM->>FS: 移除 Documents/models/<id>/
+    MM->>MM: 移除 DownloadedModel; persistDownloaded()
+    Note over MM,CM: 新对话 AE.currentEngine → MockModelEngine()；<br/>已打开且持 Gemma 引擎的旧 ChatManager 在 generate 时抛错，<br/>由 ChatManager.send 的 catch 展示提示（不崩）。

@@ -1,0 +1,149 @@
+classDiagram
+    %% ===== 新增数据模型 =====
+    class ModelCatalogItem {
+        <<Sendable Codable Identifiable>>
+        +String id
+        +String displayName
+        +String repo
+        +String quantization
+        +Int64 sizeBytes
+        +String minDeviceNote
+        +URL repoURL
+        +URL collectionURL
+    }
+    class ModelFileEntry {
+        <<Sendable Codable Identifiable>>
+        +String id
+        +String path
+        +Int64? size
+        +Bool isLFS
+    }
+    class DownloadState {
+        <<Sendable Equatable>>
+        +idle
+        +fetchingList
+        +downloading
+        +paused
+        +completed
+        +failed(String)
+        +cancelled
+    }
+    class DownloadProgress {
+        <<Sendable Equatable>>
+        +String itemID
+        +Int64 receivedBytes
+        +Int64 totalBytes
+        +Int fileIndex
+        +Int fileCount
+        +DownloadState state
+        +Double speedBytesPerSec
+        +String? errorMessage
+        +Double fraction
+    }
+    class DownloadedModel {
+        <<Sendable Codable Identifiable>>
+        +String id
+        +String catalogItemID
+        +String directoryName
+        +Int64 sizeBytes
+        +Date downloadedAt
+        +Bool isEnabled
+        +String? loadError
+    }
+    class DownloadHandle {
+        <<@MainActor protocol>>
+        +cancel()
+        +resume()
+    }
+
+    %% ===== 下载层 =====
+    class ModelDownloading {
+        <<@MainActor protocol>>
+        +fetchFileList(repo, branch) [ModelFileEntry]
+        +download(item, files, dir, onProgress, onCompletion) DownloadHandle
+    }
+    class URLSessionModelDownloadManager {
+        <<@MainActor>>
+        -URLSessionProtocol session
+        -[String:DownloadContext] tasks
+        +shared
+    }
+    class URLSessionProtocol {
+        <<Sendable protocol>>
+        +data(from) (Data,URLResponse)
+        +downloadTask(with, delegate) URLSessionDownloadTask
+        +downloadTask(withResumeData, delegate) URLSessionDownloadTask
+    }
+    class MockURLSession
+    class ModelCatalog {
+        <<enum>>
+        +[ModelCatalogItem] all
+        +URL collectionURL
+        +modelID(for) String
+    }
+
+    %% ===== 状态真相源 / DI =====
+    class ModelManager {
+        <<@MainActor ObservableObject>>
+        -[ModelCatalogItem] catalog
+        -[String:DownloadProgress] progress
+        -[DownloadedModel] downloaded
+        -String? enabledModelID
+        -ModelDownloading downloader
+        +startDownload(ModelCatalogItem)
+        +cancelDownload(String)
+        +retryDownload(String)
+        +enable(String)
+        +disable(String)
+        +delete(String)
+        +weightsPath(for) String?
+        +destinationDir(for) URL
+    }
+    class ModelPersistence {
+        <<helper>>
+        +enabledIDKey / downloadedKey
+        +loadEnabled() String?
+        +saveEnabled(String?)
+        +loadDownloaded() [DownloadedModel]
+        +saveDownloaded([DownloadedModel])
+    }
+    class AppEnvironment {
+        <<@MainActor singleton>>
+        +ModelManager modelManager
+        +currentEngine LocalModelEngine
+    }
+
+    %% ===== 既有引擎 =====
+    class LocalModelEngine {
+        <<protocol Sendable>>
+        +String id
+        +String displayName
+        +isReady() async Bool
+        +load() async
+        +generate(...) AsyncThrowingStream~ModelChunk,Error~
+    }
+    class GemmaMLXEngine {
+        +String? weightsPath
+        +init(weightsPath)
+    }
+    class MockModelEngine
+
+    %% ===== 关系 =====
+    URLSessionModelDownloadManager ..|> ModelDownloading
+    MockURLSession ..|> URLSessionProtocol
+    URLSession ..|> URLSessionProtocol
+    ModelManager --> ModelDownloading : downloader
+    ModelManager --> ModelCatalog
+    ModelManager --> DownloadedModel
+    ModelManager --> DownloadProgress
+    ModelManager --> DownloadState
+    ModelManager --> ModelPersistence
+    URLSessionModelDownloadManager --> URLSessionProtocol
+    URLSessionModelDownloadManager --> ModelFileEntry
+    URLSessionModelDownloadManager --> DownloadProgress
+    ModelManager --> GemmaMLXEngine : via currentEngine
+    GemmaMLXEngine ..|> LocalModelEngine
+    MockModelEngine ..|> LocalModelEngine
+    AppEnvironment --> ModelManager
+    AppEnvironment --> LocalModelEngine : currentEngine
+    ModelCatalogItem --> ModelCatalog : all
