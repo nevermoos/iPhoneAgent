@@ -40,6 +40,14 @@ struct ConversationListView: View {
             }
         }
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                NavigationLink {
+                    SettingsView()
+                } label: {
+                    Image(systemName: "gearshape")
+                        .foregroundStyle(Theme.accent)
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     let cm = AppEnvironment.shared.managerForNew()
