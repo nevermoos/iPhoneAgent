@@ -1,0 +1,70 @@
+// iPhoneAgent · UI Layer
+// 已下载模型管理：占用 / 启用 / 删除 + 当前引擎展示。
+
+import SwiftUI
+
+struct DownloadedModelsView: View {
+    @StateObject var model = AppEnvironment.shared.modelManager
+
+    private static let byteFormatter: ByteCountFormatter = {
+        let f = ByteCountFormatter()
+        f.countStyle = .file
+        return f
+    }()
+
+    var body: some View {
+        List {
+            Section("当前引擎") {
+                HStack {
+                    Text("引擎")
+                    Spacer()
+                    Text(model.engineDisplayName)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                if let notice = model.notice {
+                    Text(notice)
+                        .font(Theme.fontCaption)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+            }
+
+            Section("已下载模型") {
+                if model.downloaded.isEmpty {
+                    Text("还没有已下载的模型")
+                        .font(Theme.fontCaption)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                ForEach(model.downloaded) { dm in
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text(dm.directoryName)
+                                .font(.headline)
+                                .foregroundStyle(Theme.textPrimary)
+                            Spacer()
+                            if dm.isEnabled {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(Theme.accent)
+                            }
+                        }
+                        Text(Self.byteFormatter.string(fromByteCount: dm.sizeBytes))
+                            .font(Theme.fontCaption)
+                            .foregroundStyle(Theme.textSecondary)
+
+                        HStack(spacing: Theme.spacing) {
+                            if dm.isEnabled {
+                                Button("已启用") { model.disable(dm.id) }
+                                    .foregroundStyle(Theme.accent)
+                            } else {
+                                Button("启用") { try? model.enable(dm.id) }
+                                    .foregroundStyle(Theme.accent)
+                            }
+                            Button("删除", role: .destructive) { try? model.delete(dm.id) }
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
+        }
+        .navigationTitle("已下载模型")
+    }
+}
