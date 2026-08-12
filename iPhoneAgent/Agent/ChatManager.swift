@@ -85,6 +85,10 @@ final class ChatManager: ObservableObject {
         let idx = messages.count - 1
 
         do {
+            // 保证引擎就绪（Mock 的 isReady 恒 true → load 不会被调用，无副作用）
+            if !(await engine.isReady()) {
+                try? await engine.load()
+            }
             for try await chunk in engine.generate(messages: modelMessages, config: ModelConfig()) {
                 if case .text(let s) = chunk {
                     messages[idx].text += s

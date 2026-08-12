@@ -1,8 +1,9 @@
 // iPhoneAgent · App Layer
-// 依赖装配（DI）单例：集中创建引擎 / 服务 / 工具分发器 / 存储，
+// 依赖装配（DI）单例：集中创建模型管理器 / 服务 / 工具分发器 / 存储，
 // 并提供 ChatManager 的取/建工厂，供 UI 与 Siri 意图共用。
 //
-// 切换真实 Gemma 引擎的唯一入口：开启 ENABLE_GEMMA_MLX 编译条件。
+// 引擎运行时切换的唯一出口：AppEnvironment.currentEngine 计算属性。
+// 切换真实 Gemma 引擎：开启 ENABLE_GEMMA_MLX 编译条件。
 
 import Foundation
 import Observation
@@ -11,22 +12,33 @@ import Observation
 final class AppEnvironment {
     static let shared = AppEnvironment()
 
-    let engine: LocalModelEngine
+    let modelManager: ModelManager
     let health: HealthServicing
     let photo: PhotoServicing
     let vision: VisionServicing
     let store: ConversationStore
     let dispatcher: ToolDispatcher
 
+    /// 运行时引擎切换的唯一出口：已启用且已下载 → Gemma，否则 Mock。
+    var currentEngine: LocalModelEngine {
+        #if ENABLE_GEMMA_MLX
+        if let id = modelManager.enabledModelID,
+           let path = modelManager.weightsPath(for: id) {
+            return GemmaMLXEngine(weightsPath: path)
+        }
+        #endif
+        return MockModelEngine()
+    }
+
+    /// 兼容别名（全工程仅本文件引用 .engine，保留以稳妥）。
+    @available(*, deprecated, message: "用 currentEngine")
+    var engine: LocalModelEngine { currentEngine }
+
     /// 活跃会话的 ChatManager 缓存，便于 Siri 复用。
     private var managers: [UUID: ChatManager] = [:]
 
     private init() {
-        #if ENABLE_GEMMA_MLX
-        self.engine = GemmaMLXEngine()
-        #else
-        self.engine = MockModelEngine()
-        #endif
+        self.modelManager = ModelManager()
         self.health = HealthService()
         self.photo = PhotoService()
         self.vision = VisionService()
@@ -60,7 +72,7 @@ final class AppEnvironment {
 
     private func makeManager(conversation: Conversation) -> ChatManager {
         let session = AgentSession(conversation: conversation)
-        let cm = ChatManager(session: session, engine: engine,
+        let cm = ChatManager(session: session, engine: currentEngine,
                              toolDispatcher: dispatcher, store: store)
         session.chatManager = cm
         managers[conversation.id] = cm
