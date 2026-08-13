@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -22,8 +24,14 @@
 	<string>1</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
+	<key>NSHealthShareUsageDescription</key>
+	<string>iPhoneAgent 需要读取你的健康数据（步数、心率等）以进行本地分析与建议。</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>iPhoneAgent 可能会在获得授权后写入健康数据。</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>iPhoneAgent 可能需要将分析结果相关的图片保存到照片库。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>iPhoneAgent 需要访问你的照片库，以检索并分析指定日期的照片。</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchScreen</key>
@@ -38,13 +46,5 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>NSHealthShareUsageDescription</key>
-	<string>iPhoneAgent 需要读取你的健康数据（步数、心率等）以进行本地分析与建议。</string>
-	<key>NSHealthUpdateUsageDescription</key>
-	<string>iPhoneAgent 可能会在获得授权后写入健康数据。</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>iPhoneAgent 需要访问你的照片库，以检索并分析指定日期的照片。</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>iPhoneAgent 可能需要将分析结果相关的图片保存到照片库。</string>
 </dict>
 </plist>
