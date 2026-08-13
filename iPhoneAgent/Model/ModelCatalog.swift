@@ -5,7 +5,12 @@ import Foundation
 
 /// 内置 Gemma 4 本地模型目录。数据离线可用，无需联网即可展示。
 enum ModelCatalog {
-    static let collectionURL = URL(string: "https://huggingface.co/collections/google/gemma-4")!
+    /// 国内可访问的 HuggingFace 镜像（默认下载源）；
+    /// huggingface.co 作为海外兜底，仅当镜像不可用时回退。
+    static let primaryHost = "https://hf-mirror.com"
+    static let fallbackHost = "https://huggingface.co"
+
+    static let collectionURL = URL(string: "\(primaryHost)/collections/google/gemma-4")!
     static let all: [ModelCatalogItem] = [e2b, e4b]
 
     static let e2b = ModelCatalogItem(
@@ -15,7 +20,7 @@ enum ModelCatalog {
         quantization: "4-bit MLX",
         sizeBytes: 2_500_000_000,
         minDeviceNote: "手机最适配 · 2B 有效参数",
-        repoURL: URL(string: "https://huggingface.co/mlx-community/gemma-4-e2b-4bit")!,
+        repoURL: URL(string: "\(primaryHost)/mlx-community/gemma-4-e2b-4bit")!,
         collectionURL: collectionURL
     )
 
@@ -26,7 +31,7 @@ enum ModelCatalog {
         quantization: "4-bit MLX",
         sizeBytes: 3_600_000_000,
         minDeviceNote: "需较新机型 · 4B 有效参数",
-        repoURL: URL(string: "https://huggingface.co/mlx-community/gemma-4-e4b-4bit")!,
+        repoURL: URL(string: "\(primaryHost)/mlx-community/gemma-4-e4b-4bit")!,
         collectionURL: collectionURL
     )
 

@@ -85,6 +85,9 @@ extension URLSession: URLSessionProtocol {
     let item: ModelCatalogItem
     let files: [ModelFileEntry]
     let destinationDir: URL
+    let host: String
+    let hosts: [String]
+    var hostIndex: Int
     var onProgress: ((DownloadProgress) -> Void)?
     var onCompletion: ((Result<Void, Error>) -> Void)?
     var fileIndex: Int
@@ -96,12 +99,16 @@ extension URLSession: URLSessionProtocol {
     var errorMessage: String?
 
     init(id: Int, item: ModelCatalogItem, files: [ModelFileEntry], destinationDir: URL,
+         host: String, hostIndex: Int, hosts: [String],
          onProgress: @escaping (DownloadProgress) -> Void, onCompletion: @escaping (Result<Void, Error>) -> Void,
          fileIndex: Int, baseReceived: Int64, fileReceived: Int64, total: Int64, state: DownloadState) {
         self.id = id
         self.item = item
         self.files = files
         self.destinationDir = destinationDir
+        self.host = host
+        self.hosts = hosts
+        self.hostIndex = hostIndex
         self.onProgress = onProgress
         self.onCompletion = onCompletion
         self.fileIndex = fileIndex
@@ -131,21 +138,36 @@ extension URLSession: URLSessionProtocol {
     static let shared = URLSessionModelDownloadManager()
 
     private let session: URLSessionProtocol
+    private let hosts: [String]
+    /// 最近一次 fetchFileList 成功所用 host，供 download 复用（海外兜底场景）。
+    private var lastResolvedHost: String?
     private var contexts: [Int: DownloadContext] = [:]
     private var handles: [Int: DownloadHandle] = [:]
     private var taskIdentifiersToContext: [Int: Int] = [:]
     private var contextCounter: Int = 0
 
-    init(session: URLSessionProtocol = URLSession.shared) {
+    init(session: URLSessionProtocol = URLSession.shared,
+         hosts: [String] = [ModelCatalog.primaryHost, ModelCatalog.fallbackHost]) {
         self.session = session
+        self.hosts = hosts
     }
 
     // MARK: - ModelDownloading
 
     func fetchFileList(repo: String, branch: String) async throws -> [ModelFileEntry] {
-        let url = URL(string: "https://huggingface.co/api/models/\(repo)/tree/\(branch)")!
-        let (data, _) = try await session.data(from: url)
-        return try Self.parseTree(data: data, repo: repo)
+        var lastError: Error?
+        for host in hosts {
+            do {
+                let url = URL(string: "\(host)/api/models/\(repo)/tree/\(branch)")!
+                let (data, _) = try await session.data(from: url)
+                lastResolvedHost = host
+                return try Self.parseTree(data: data, repo: repo)
+            } catch {
+                lastError = error
+            }
+        }
+        throw lastError ?? NSError(domain: "ModelDownload", code: -1,
+            userInfo: [NSLocalizedDescriptionKey: "无法获取模型文件清单，请检查网络或模型镜像是否可用"])
     }
 
     func download(item: ModelCatalogItem, files: [ModelFileEntry], destinationDir: URL,
@@ -154,7 +176,9 @@ extension URLSession: URLSessionProtocol {
         contextCounter += 1
         let contextID = contextCounter
         let total = files.reduce(0) { $0 + ($1.size ?? 0) }
+        let host = lastResolvedHost ?? hosts.first ?? ModelCatalog.fallbackHost
         let ctx = DownloadContext(id: contextID, item: item, files: files, destinationDir: destinationDir,
+                                  host: host, hostIndex: 0, hosts: hosts,
                                   onProgress: onProgress, onCompletion: onCompletion,
                                   fileIndex: 0, baseReceived: 0, fileReceived: 0,
                                   total: total > 0 ? total : item.sizeBytes, state: .downloading)
@@ -174,7 +198,8 @@ extension URLSession: URLSessionProtocol {
             return
         }
         let file = ctx.files[ctx.fileIndex]
-        let url = URL(string: "https://huggingface.co/\(ctx.item.repo)/resolve/main/\(file.path)")!
+        let host = ctx.hosts[ctx.hostIndex]
+        let url = URL(string: "\(host)/\(ctx.item.repo)/resolve/main/\(file.path)")!
         let task = session.makeDownloadTask(url: url, observer: self)
         ctx.currentTask = task
         taskIdentifiersToContext[task.taskIdentifier] = contextID
@@ -254,6 +279,17 @@ extension URLSession: URLSessionProtocol {
             if (error as NSError).domain == NSURLErrorDomain, (error as NSError).code == NSURLErrorCancelled {
                 ctx.state = .cancelled
             } else {
+                // 当前 host 失败：仅当为网络层错误（host 不可达 / 超时 / 被墙，对应 huggingface.co 的 000/ERR）
+                // 才回退到下一个镜像 host 重新下载同一文件；其它领域错误直接判失败，避免对应用层错误无意义重试，
+                // 同时保证既有测试（模拟非网络错误）行为不变。
+                let isNetworkError = (error as NSError).domain == NSURLErrorDomain
+                if isNetworkError, ctx.hostIndex + 1 < ctx.hosts.count {
+                    ctx.hostIndex += 1
+                    ctx.fileReceived = 0
+                    reportProgress(ctx)
+                    startFile(contextID: contextID)
+                    return
+                }
                 ctx.state = .failed(error.localizedDescription)
             }
             reportProgress(ctx)
