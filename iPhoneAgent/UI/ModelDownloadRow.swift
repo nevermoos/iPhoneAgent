@@ -34,12 +34,22 @@ struct ModelDownloadRow: View {
                 .foregroundStyle(Theme.textSecondary)
 
             if let p = progress, p.state == .downloading || p.state == .fetchingList {
-                ProgressView(value: p.fraction) {
-                    EmptyView()
-                } currentValueLabel: {
-                    Text("\(Int(p.fraction * 100))%")
-                        .font(Theme.fontCaption)
-                        .foregroundStyle(Theme.textSecondary)
+                if p.totalBytes > 0, p.fraction > 0 {
+                    ProgressView(value: p.fraction) {
+                        EmptyView()
+                    } currentValueLabel: {
+                        Text("\(Int(p.fraction * 100))%")
+                            .font(Theme.fontCaption)
+                            .foregroundStyle(Theme.textSecondary)
+                    }
+                } else {
+                    VStack(alignment: .leading, spacing: 2) {
+                        ProgressView()
+                            .progressViewStyle(.linear)
+                        Text(p.state == .fetchingList ? "正在获取文件清单…" : "正在连接下载服务器…")
+                            .font(Theme.fontCaption)
+                            .foregroundStyle(Theme.textSecondary)
+                    }
                 }
             }
 
