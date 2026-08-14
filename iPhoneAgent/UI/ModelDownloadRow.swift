@@ -46,7 +46,7 @@ struct ModelDownloadRow: View {
                     VStack(alignment: .leading, spacing: 2) {
                         ProgressView()
                             .progressViewStyle(.linear)
-                        Text(p.state == .fetchingList ? "正在获取文件清单…" : "正在连接下载服务器…")
+                        Text(p.state == .fetchingList ? "正在测速并获取文件清单…" : "正在连接下载服务器…")
                             .font(Theme.fontCaption)
                             .foregroundStyle(Theme.textSecondary)
                     }

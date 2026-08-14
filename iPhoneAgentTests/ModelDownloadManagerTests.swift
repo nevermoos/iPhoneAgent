@@ -19,6 +19,11 @@ final class FailingHostsMockSession: URLSessionProtocol {
     private(set) var createdTasks: [MockDownloadTask] = []
     private var nextIdentifier: Int = 1
 
+    var isMock: Bool { true }
+    func data(from url: URL, timeout: TimeInterval) async throws -> (Data, URLResponse) {
+        try await data(from: url)
+    }
+
     func data(from url: URL) async throws -> (Data, URLResponse) {
         if failingHosts.contains(url.host ?? "") {
             throw NSError(domain: NSURLErrorDomain, code: NSURLErrorCannotConnectToHost, userInfo: nil)

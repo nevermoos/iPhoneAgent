@@ -46,6 +46,9 @@ import Foundation
             totalBytes: item.sizeBytes, fileIndex: 0, fileCount: 1, state: .fetchingList,
             speedBytesPerSec: 0, errorMessage: nil)
         Task {
+            let effectiveHosts = await downloader.probeHosts(
+                [ModelCatalog.primaryHost, ModelCatalog.fallbackHost],
+                repo: item.repo, branch: "main")
             let files: [ModelFileEntry]
             do {
                 files = try await downloader.fetchFileList(repo: item.repo, branch: "main")
@@ -56,7 +59,7 @@ import Foundation
             guard !Task.isCancelled else { return }
             let dir = destinationDir(for: item.id)
             try? fileManager.createDirectory(at: dir, withIntermediateDirectories: true)
-            let handle = downloader.download(item: item, files: files, destinationDir: dir,
+            let handle = downloader.download(item: item, files: files, destinationDir: dir, hosts: effectiveHosts,
                 onProgress: { [weak self] p in
                     Task { @MainActor in self?.progress[item.id] = p }
                 },

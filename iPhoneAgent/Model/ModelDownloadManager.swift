@@ -9,11 +9,20 @@ import Foundation
     /// 拉取仓库文件清单；网络失败由调用方回退到静态清单。
     func fetchFileList(repo: String, branch: String) async throws -> [ModelFileEntry]
     /// 将目录项全部文件下载到 destinationDir，回调聚合进度 / 完成；返回 DownloadHandle 供取消/恢复。
+    /// `hosts` 为可选候选镜像列表（默认 nil：由实现使用内置默认镜像）；下载前可先用 `probeHosts` 测速排序后传入。
     func download(item: ModelCatalogItem,
                   files: [ModelFileEntry],
                   destinationDir: URL,
+                  hosts: [String]?,
                   onProgress: @escaping (DownloadProgress) -> Void,
                   onCompletion: @escaping (Result<Void, Error>) -> Void) -> DownloadHandle
+    /// 下载前对候选镜像做轻量延迟探测，返回按延迟升序、仅含可达镜像的 host 列表。
+    /// 默认实现直接返回传入列表（供 Mock / 无需探测的场景）。
+    func probeHosts(_ hosts: [String], repo: String, branch: String) async -> [String]
+}
+
+extension ModelDownloading {
+    func probeHosts(_ hosts: [String], repo: String, branch: String) async -> [String] { hosts }
 }
 
 /// 抽象单个下载任务（真实 URLSessionDownloadTask 或测试 MockDownloadTask）。
@@ -38,6 +47,15 @@ protocol URLSessionProtocol {
     func data(from url: URL) async throws -> (Data, URLResponse)
     /// 为 `url` 创建一个下载任务，进度 / 完成通过 `observer` 回传。
     func makeDownloadTask(url: URL, observer: DownloadProgressObserver) -> DownloadTaskProtocol
+}
+
+extension URLSessionProtocol {
+    /// 默认非 Mock；Mock 实现应返回 true，使探测逻辑跳过真实网络。
+    var isMock: Bool { false }
+    /// 带请求超时的 data 获取；默认实现忽略超时直接走 data(from:)。
+    func data(from url: URL, timeout: TimeInterval) async throws -> (Data, URLResponse) {
+        try await data(from: url)
+    }
 }
 
 /// 将真实 URLSessionDownloadTask 的 delegate 回调桥接到 DownloadProgressObserver。
@@ -76,6 +94,13 @@ extension URLSession: URLSessionProtocol {
         let session = URLSession(configuration: .default, delegate: bridge, delegateQueue: nil)
         bridge.session = session
         return session.downloadTask(with: url)
+    }
+    func data(from url: URL, timeout: TimeInterval) async throws -> (Data, URLResponse) {
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.timeoutIntervalForRequest = timeout
+        cfg.timeoutIntervalForResource = timeout
+        cfg.waitsForConnectivity = false
+        return try await URLSession(configuration: cfg).data(from: url)
     }
 }
 
@@ -154,11 +179,19 @@ extension URLSession: URLSessionProtocol {
 
     // MARK: - ModelDownloading
 
+    private nonisolated static func treeURL(host: String, repo: String, branch: String) -> URL {
+        URL(string: "\(host)/api/models/\(repo)/tree/\(branch)")!
+    }
+
     func fetchFileList(repo: String, branch: String) async throws -> [ModelFileEntry] {
+        try await fetchFileList(repo: repo, branch: branch, hosts: hosts)
+    }
+
+    private func fetchFileList(repo: String, branch: String, hosts: [String]) async throws -> [ModelFileEntry] {
         var lastError: Error?
         for host in hosts {
             do {
-                let url = URL(string: "\(host)/api/models/\(repo)/tree/\(branch)")!
+                let url = Self.treeURL(host: host, repo: repo, branch: branch)
                 let (data, _) = try await session.data(from: url)
                 lastResolvedHost = host
                 return try Self.parseTree(data: data, repo: repo)
@@ -170,15 +203,39 @@ extension URLSession: URLSessionProtocol {
             userInfo: [NSLocalizedDescriptionKey: "无法获取模型文件清单，请检查网络或模型镜像是否可用"])
     }
 
+    func probeHosts(_ hosts: [String], repo: String, branch: String) async -> [String] {
+        guard !session.isMock else { return hosts }
+        return await withTaskGroup(of: (String, TimeInterval)?.self) { group in
+            for host in hosts {
+                group.addTask {
+                    let url = Self.treeURL(host: host, repo: repo, branch: branch)
+                    let start = Date()
+                    do {
+                        _ = try await self.session.data(from: url, timeout: 4)
+                        return (host, Date().timeIntervalSince(start))
+                    } catch {
+                        return nil
+                    }
+                }
+            }
+            var scored: [(String, TimeInterval)] = []
+            for await r in group { if let r { scored.append(r) } }
+            guard !scored.isEmpty else { return hosts }
+            return scored.sorted { $0.1 < $1.1 }.map(\.0)
+        }
+    }
+
     func download(item: ModelCatalogItem, files: [ModelFileEntry], destinationDir: URL,
+                 hosts: [String]? = nil,
                  onProgress: @escaping (DownloadProgress) -> Void,
                  onCompletion: @escaping (Result<Void, Error>) -> Void) -> DownloadHandle {
         contextCounter += 1
         let contextID = contextCounter
         let total = files.reduce(0) { $0 + ($1.size ?? 0) }
-        let host = lastResolvedHost ?? hosts.first ?? ModelCatalog.fallbackHost
+        let effective = hosts ?? self.hosts
+        let host = lastResolvedHost ?? effective.first ?? ModelCatalog.fallbackHost
         let ctx = DownloadContext(id: contextID, item: item, files: files, destinationDir: destinationDir,
-                                  host: host, hostIndex: 0, hosts: hosts,
+                                  host: host, hostIndex: 0, hosts: effective,
                                   onProgress: onProgress, onCompletion: onCompletion,
                                   fileIndex: 0, baseReceived: 0, fileReceived: 0,
                                   total: total > 0 ? total : item.sizeBytes, state: .downloading)
@@ -334,6 +391,11 @@ final class MockURLSession: URLSessionProtocol {
     var simulateError: Error?
     private(set) var createdTasks: [MockDownloadTask] = []
     private var nextIdentifier: Int = 1
+
+    var isMock: Bool { true }
+    func data(from url: URL, timeout: TimeInterval) async throws -> (Data, URLResponse) {
+        try await data(from: url)
+    }
 
     func data(from url: URL) async throws -> (Data, URLResponse) {
         if let e = nextError { throw e }

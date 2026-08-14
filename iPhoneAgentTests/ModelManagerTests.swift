@@ -97,6 +97,7 @@ final class MockModelDownloading: ModelDownloading {
     }
 
     func download(item: ModelCatalogItem, files: [ModelFileEntry], destinationDir: URL,
+                 hosts: [String]? = nil,
                  onProgress: @escaping (DownloadProgress) -> Void,
                  onCompletion: @escaping (Result<Void, Error>) -> Void) -> DownloadHandle {
         try? FileManager.default.createDirectory(at: destinationDir, withIntermediateDirectories: true)
