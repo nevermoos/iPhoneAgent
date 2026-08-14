@@ -4,7 +4,7 @@
 import SwiftUI
 
 struct ModelCatalogView: View {
-    @StateObject var model = AppEnvironment.shared.modelManager
+    @ObservedObject var model = AppEnvironment.shared.modelManager
 
     var body: some View {
         List {

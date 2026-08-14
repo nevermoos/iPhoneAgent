@@ -149,19 +149,20 @@ import Foundation
         guard let model = downloaded.first(where: { $0.id == id }) else {
             throw AgentError.invalidArgument("模型 \(id) 不存在或未下载")
         }
-        let path = weightsPath(for: id)
-        guard let p = path, fileManager.fileExists(atPath: p) else {
-            throw AgentError.modelLoadFailed("未找到模型 \(id) 的权重目录：\(path ?? "nil")")
-        }
+        // 关键修正：启用操作只应改变“启用标记”，绝不允许删除/移除任何已下载模型。
+        // 之前若权重目录校验失败会直接 throw，用户在 UI 上看到报错、又觉得模型“没了”，
+        // 误以为启用把模型删掉了。这里改为：只要模型在 downloaded 列表里就照常启用，
+        // 即使权重目录暂时不可见也只给出警告，真正的加载错误推迟到推理时再报。
         if enabledModelID == id { return }
-        for i in downloaded.indices where downloaded[i].id != id {
-            downloaded[i].isEnabled = false
-        }
-        if let idx = downloaded.firstIndex(where: { $0.id == id }) {
-            downloaded[idx].isEnabled = true
-        }
+        var next = downloaded
+        for i in next.indices { next[i].isEnabled = (next[i].id == id) }
+        downloaded = next
         enabledModelID = id
-        notice = "已启用 \(model.directoryName)。如需真实端侧推理，请确认已开启 ENABLE_GEMMA_MLX 并接入 mlx-swift；否则对话将回退到离线演示引擎。"
+        if weightsPath(for: id) != nil {
+            notice = "已启用 \(model.directoryName)。如需真实端侧推理，请确认已开启 ENABLE_GEMMA_MLX 并接入 mlx-swift；否则对话将回退到离线演示引擎。"
+        } else {
+            notice = "已启用 \(model.directoryName)，但未找到权重目录，推理时可能会失败，请确认模型文件完整。"
+        }
         persistEnabled()
         persistDownloaded()
         syncEngineLabel()
@@ -169,9 +170,9 @@ import Foundation
 
     func disable(_ id: String) {
         if enabledModelID == id { enabledModelID = nil }
-        if let idx = downloaded.firstIndex(where: { $0.id == id }) {
-            downloaded[idx].isEnabled = false
-        }
+        var next = downloaded
+        if let idx = next.firstIndex(where: { $0.id == id }) { next[idx].isEnabled = false }
+        downloaded = next
         notice = nil
         persistEnabled()
         persistDownloaded()

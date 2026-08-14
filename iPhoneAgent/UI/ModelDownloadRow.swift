@@ -5,7 +5,7 @@ import SwiftUI
 
 struct ModelDownloadRow: View {
     let item: ModelCatalogItem
-    @StateObject var model = AppEnvironment.shared.modelManager
+    @ObservedObject var model = AppEnvironment.shared.modelManager
 
     private var progress: DownloadProgress? { model.progress[item.id] }
 

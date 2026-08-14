@@ -4,7 +4,11 @@
 import SwiftUI
 
 struct DownloadedModelsView: View {
-    @StateObject var model = AppEnvironment.shared.modelManager
+    // 共享单例由 AppEnvironment 持有，视图只负责观察，必须用 @ObservedObject
+    // 而非 @StateObject（@StateObject 会错误地让本视图“拥有”该单例，
+    // 导致导航/重渲染时已下载列表的发布更新不可靠，表现为模型“消失”）。
+    @ObservedObject var model = AppEnvironment.shared.modelManager
+    @State private var errorMessage: String?
 
     private static let byteFormatter: ByteCountFormatter = {
         let f = ByteCountFormatter()
@@ -55,8 +59,11 @@ struct DownloadedModelsView: View {
                                 Button("已启用") { model.disable(dm.id) }
                                     .foregroundStyle(Theme.accent)
                             } else {
-                                Button("启用") { try? model.enable(dm.id) }
-                                    .foregroundStyle(Theme.accent)
+                                Button("启用") {
+                                    do { try model.enable(dm.id) }
+                                    catch { errorMessage = error.localizedDescription }
+                                }
+                                .foregroundStyle(Theme.accent)
                             }
                             Button("删除", role: .destructive) { try? model.delete(dm.id) }
                         }
@@ -66,5 +73,11 @@ struct DownloadedModelsView: View {
             }
         }
         .navigationTitle("已下载模型")
+        .alert("启用失败", isPresented: Binding(get: { errorMessage != nil },
+                                               set: { if !$0 { errorMessage = nil } })) {
+            Button("确定", role: .cancel) { errorMessage = nil }
+        } message: {
+            Text(errorMessage ?? "")
+        }
     }
 }
