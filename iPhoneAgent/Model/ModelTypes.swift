@@ -3,9 +3,23 @@
 
 import Foundation
 
+/// 模型提供方，用于在设置页按厂商分组展示。
+enum ModelProvider: String, CaseIterable, Sendable, Identifiable, Hashable, Codable {
+    case gemma = "gemma"
+    case qwen = "qwen"
+    var id: String { rawValue }
+    var displayName: String {
+        switch self {
+        case .gemma: return "Google Gemma"
+        case .qwen: return "阿里千问 Qwen"
+        }
+    }
+}
+
 /// 单个可下载模型目录项（静态目录 / 离线优先）。
 struct ModelCatalogItem: Identifiable, Sendable, Codable, Hashable {
     let id: String            // 同 <modelId> = HF repo 末段，如 "gemma-4-e4b-4bit"
+    let provider: ModelProvider // 所属厂商（Gemma / Qwen）
     let displayName: String   // "Gemma 4 E2B"
     let repo: String          // "mlx-community/gemma-4-e2b-4bit"
     let quantization: String  // "4-bit MLX"

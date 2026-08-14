@@ -8,9 +8,11 @@ struct ModelCatalogView: View {
 
     var body: some View {
         List {
-            Section("可下载") {
-                ForEach(model.catalog) { item in
-                    ModelDownloadRow(item: item)
+            ForEach(ModelCatalog.providers, id: \.provider.id) { group in
+                Section(group.provider.displayName) {
+                    ForEach(group.models) { item in
+                        ModelDownloadRow(item: item)
+                    }
                 }
             }
             Section("已下载") {
