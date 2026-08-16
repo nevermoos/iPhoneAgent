@@ -1,9 +1,9 @@
-// iPhoneAgent · Business Layer · Tools
-// 照片工具：检索指定日期照片 → 逐张 Vision 场景分析 → 产出 ToolResult。
+// iPhoneAgent · Agent Layer · Tools
+// 照片检索工具：读取本地相册，并用端侧视觉模型（场景分类 + 文字识别）分析内容。
 
 import Foundation
 
-final class PhotoTool: AgentTool {
+struct PhotoTool: AgentTool {
     let name = "photo"
     private let photo: PhotoServicing
     private let vision: VisionServicing
@@ -15,46 +15,46 @@ final class PhotoTool: AgentTool {
 
     func run(input: ToolInput) -> AsyncThrowingStream<ToolEvent, Error> {
         AsyncThrowingStream { continuation in
+            guard case let .findPhoto(date, analyze) = input.intent else {
+                continuation.finish(throwing: AgentError.invalidArgument("photo 工具不支持该意图"))
+                return
+            }
             Task {
                 do {
-                    continuation.yield(.status("正在检索并分析照片…"))
-                    guard case .findPhoto(let dateSpec, _) = input.intent else {
-                        throw AgentError.invalidArgument("PhotoTool 收到非照片意图")
-                    }
-                    let date = DateIntervalSpec.date(for: dateSpec)
-                    try await photo.requestAuthorization()
+                    let interval = date.toInterval()
+                    continuation.yield(.status("正在读取相册（\(date.label)）…"))
+                    let photos = try await photo.fetchPhotos(in: interval, limit: 60)
+                    var payload: [String: Any] = ["range": date.label, "count": photos.count]
+                    var summary = "\(date.label) 相册共读取 \(photos.count) 张照片"
 
-                    let assets = try await photo.fetchPhotos(on: date, limit: 10)
-                    var scenes: [[String: Any]] = []
-                    for asset in assets {
-                        let data = try await photo.exportData(asset)
-                        let cls = try await vision.classifyScene(imageData: data)
-                        if let top = cls.first {
-                            scenes.append(["label": top.label, "confidence": top.confidence])
+                    if analyze {
+                        continuation.yield(.status("正在用端侧视觉模型分析照片内容…"))
+                        var findings: [String] = []
+                        let fmt = DateFormatter()
+                        fmt.dateFormat = "MM-dd"
+                        for p in photos.prefix(10) {
+                            let data = try? await photo.exportData(p)
+                            var line = fmt.string(from: p.creationDate)
+                            if let data {
+                                if let scenes = try? await vision.classifyScene(imageData: data),
+                                   let top = scenes.first {
+                                    line += " · 场景：\(top.label) \(String(format: "%.0f%%", top.confidence * 100))"
+                                }
+                                if let texts = try? await vision.recognizeText(imageData: data), !texts.isEmpty {
+                                    line += " · 文字：\(texts.prefix(2).joined(separator: ","))"
+                                }
+                            }
+                            findings.append(line)
                         }
+                        if !findings.isEmpty {
+                            summary += "\n端侧视觉识别（前 10 张）：\n" + findings.joined(separator: "\n")
+                        }
+                        payload["findings"] = findings
                     }
-
-                    var payload: [String: Any] = [
-                        "tool": "photo",
-                        "date": DateIntervalSpec.label(for: dateSpec),
-                        "count": assets.count
-                    ]
-                    payload["scenes"] = scenes
-
-                    let topLabels = scenes.prefix(3).compactMap { $0["label"] as? String }
-                    let summary = "找到 \(assets.count) 张照片，主要场景：\(topLabels.joined(separator: "、"))"
-
-                    let result = ToolResult(
-                        toolName: "photo",
-                        summary: summary,
-                        payload: (try? JSONSerialization.data(withJSONObject: payload))
-                            .flatMap { String(data: $0, encoding: .utf8) }
-                    )
-                    continuation.yield(.result(result))
+                    continuation.yield(.result(ToolResult(toolName: name, summary: summary, payload: toolPayloadJSON(payload))))
                     continuation.finish()
                 } catch {
-                    continuation.yield(.status("照片检索 / 分析失败"))
-                    continuation.finish(throwing: AgentError.toolExecutionFailed(error.localizedDescription))
+                    continuation.finish(throwing: error)
                 }
             }
         }

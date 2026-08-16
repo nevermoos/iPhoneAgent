@@ -16,8 +16,12 @@ final class ChatManager: ObservableObject {
     private let toolDispatcher: ToolDispatcher
     private let store: ConversationStore
 
-    private let systemPrompt = "你是运行在 iPhone 上的本地 AI 助手，擅长分析用户的健康数据与本地照片。" +
-        "你会基于工具返回的真实数据给出简洁、友好、负责任的结论，绝不编造数据。"
+    private let systemPrompt = "你是完全运行在 iPhone 端侧的本地 AI Agent，所有推理都在设备本地完成，不会上传用户隐私。" +
+        "你可以分析用户的本地数据，包括：健康（步数/心率/静息心率/活动能量）、运动与锻炼记录、" +
+        "睡眠、地理位置（当前所在城市/坐标）、以及本地照片（场景分类与文字识别）。" +
+        "当问题涉及上述本地数据时，前面工具已经把真实数据以 JSON 形式放在上下文里，" +
+        "你必须严格基于这些真实数据给出简洁、友好、负责任的结论，绝不编造数据；" +
+        "对于常规闲聊，你正常回答即可。"
 
     init(session: AgentSession, engine: LocalModelEngine,
          toolDispatcher: ToolDispatcher, store: ConversationStore) {
@@ -53,23 +57,29 @@ final class ChatManager: ObservableObject {
         let intent = IntentParser().parse(trimmed)
         var toolResults: [ToolResult] = []
 
-        do {
-            for try await event in toolDispatcher.dispatch(intent) {
-                switch event {
-                case .status(let s):
-                    toolStatus = s
-                    ensureToolMessage(toolName: toolName(for: intent), status: .running, summary: nil)
-                case .result(let r):
-                    toolResults.append(r)
-                    updateToolMessage(toolName: r.toolName, status: .done, summary: r.summary)
-                    toolStatus = nil
+        switch intent {
+        case .freeChat:
+            // 纯闲聊：不触发任何本地工具，直接交给本地模型生成。
+            break
+        default:
+            do {
+                for try await event in toolDispatcher.dispatch(intent) {
+                    switch event {
+                    case .status(let s):
+                        toolStatus = s
+                        ensureToolMessage(toolName: toolName(for: intent), status: .running, summary: nil)
+                    case .result(let r):
+                        toolResults.append(r)
+                        updateToolMessage(toolName: r.toolName, status: .done, summary: r.summary)
+                        toolStatus = nil
+                    }
                 }
+            } catch {
+                toolStatus = nil
+                append(Message(role: .assistant, text: "⚠️ 工具执行失败：\(error.localizedDescription)"))
+                finishTurn()
+                return
             }
-        } catch {
-            toolStatus = nil
-            append(Message(role: .assistant, text: "⚠️ 工具执行失败：\(error.localizedDescription)"))
-            finishTurn()
-            return
         }
 
         var modelMessages: [ModelMessage] = [
@@ -131,8 +141,9 @@ final class ChatManager: ObservableObject {
 
     private func toolName(for intent: AgentIntent) -> String {
         switch intent {
-        case .analyzeHealth: return "health"
+        case .analyzeHealth, .analyzeExercise, .analyzeSleep: return "health"
         case .findPhoto: return "photo"
+        case .locate: return "location"
         case .freeChat: return "assistant"
         }
     }

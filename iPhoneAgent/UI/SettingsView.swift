@@ -25,6 +25,25 @@ struct SettingsView: View {
                 }
             }
 
+            Section("本地数据") {
+                NavigationLink {
+                    PermissionsView()
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("数据权限（健康 / 照片 / 位置）")
+                                .foregroundStyle(Theme.textPrimary)
+                            Text("授予后本地 AI 才能分析端侧数据")
+                                .font(Theme.fontCaption)
+                                .foregroundStyle(Theme.textSecondary)
+                        }
+                    } icon: {
+                        Image(systemName: "lock.shield")
+                            .foregroundStyle(Theme.accent)
+                    }
+                }
+            }
+
             Section("关于") {
                 HStack {
                     Text("版本")

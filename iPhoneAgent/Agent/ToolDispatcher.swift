@@ -1,56 +1,61 @@
-// iPhoneAgent · Business Layer
-// 工具协议、工具事件与分发器。
+// iPhoneAgent · Agent Layer
+// 工具分发器：把意图路由到对应工具（健康/照片/地理位置）。
 
 import Foundation
 
-enum ToolEvent: Sendable {
-    case status(String)   // 中间态：“正在读取健康数据…”
+enum ToolEvent {
+    case status(String)
     case result(ToolResult)
 }
 
-struct ToolResult: Sendable {
-    let toolName: String
-    let summary: String
-    /// 结构化数据（JSON 文本），回填进模型 prompt。
-    let payload: String?
-
-    init(toolName: String, summary: String, payload: String? = nil) {
-        self.toolName = toolName
-        self.summary = summary
-        self.payload = payload
-    }
-}
-
-struct ToolInput: Sendable {
-    let intent: AgentIntent
-}
-
-protocol AgentTool: Sendable {
+protocol AgentTool {
     var name: String { get }
     func run(input: ToolInput) -> AsyncThrowingStream<ToolEvent, Error>
 }
 
-final class ToolDispatcher: Sendable {
+struct ToolInput {
+    let intent: AgentIntent
+}
+
+struct ToolResult {
+    let toolName: String
+    let summary: String
+    let payload: String?
+}
+
+/// 把 [String: Any] 序列化为 JSON 字符串，供本地模型消费。
+func toolPayloadJSON(_ dict: [String: Any]) -> String? {
+    guard JSONSerialization.isValidJSONObject(dict) else { return nil }
+    guard let data = try? JSONSerialization.data(withJSONObject: dict, options: [.prettyPrinted]) else { return nil }
+    return String(data: data, encoding: .utf8)
+}
+
+final class ToolDispatcher {
     private let health: HealthServicing
     private let photo: PhotoServicing
     private let vision: VisionServicing
+    private let location: LocationServicing
+    private lazy var healthTool = HealthTool(health: health)
+    private lazy var photoTool = PhotoTool(photo: photo, vision: vision)
+    private lazy var locationTool = LocationTool(location: location)
 
-    init(health: HealthServicing, photo: PhotoServicing, vision: VisionServicing) {
+    init(health: HealthServicing, photo: PhotoServicing, vision: VisionServicing, location: LocationServicing) {
         self.health = health
         self.photo = photo
         self.vision = vision
+        self.location = location
     }
 
     func dispatch(_ intent: AgentIntent) -> AsyncThrowingStream<ToolEvent, Error> {
         switch intent {
-        case .analyzeHealth:
-            return HealthTool(health: health).run(input: ToolInput(intent: intent))
+        case .analyzeHealth, .analyzeExercise, .analyzeSleep:
+            return healthTool.run(input: ToolInput(intent: intent))
         case .findPhoto:
-            return PhotoTool(photo: photo, vision: vision).run(input: ToolInput(intent: intent))
-        case .freeChat:
-            return AsyncThrowingStream { continuation in
-                continuation.finish()  // 空流，不触发工具
-            }
+            return photoTool.run(input: ToolInput(intent: intent))
+        case .locate:
+            return locationTool.run(input: ToolInput(intent: intent))
+        default:
+            return AsyncThrowingStream { $0.finish(throwing: AgentError.invalidArgument("没有可用的工具处理该意图")) }
         }
     }
 }

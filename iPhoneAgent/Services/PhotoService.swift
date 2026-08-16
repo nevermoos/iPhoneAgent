@@ -14,6 +14,8 @@ struct PhotoAsset: Sendable {
 protocol PhotoServicing: Sendable {
     func requestAuthorization() async throws
     func fetchPhotos(on date: Date, limit: Int) async throws -> [PhotoAsset]
+    func fetchPhotos(in interval: DateInterval, limit: Int) async throws -> [PhotoAsset]
+    func countPhotos(in interval: DateInterval) async throws -> Int
     func exportData(_ asset: PhotoAsset) async throws -> Data
 }
 
@@ -31,9 +33,14 @@ final class PhotoService: PhotoServicing {
         guard let end = calendar.date(byAdding: .day, value: 1, to: start) else {
             throw AgentError.invalidArgument("无法计算当天结束时间")
         }
+        return try await fetchPhotos(in: DateInterval(start: start, end: end), limit: limit)
+    }
+
+    func fetchPhotos(in interval: DateInterval, limit: Int = 60) async throws -> [PhotoAsset] {
         let options = PHFetchOptions()
         options.predicate = NSPredicate(
-            format: "creationDate >= %@ AND creationDate < %@", start as NSDate, end as NSDate
+            format: "creationDate >= %@ AND creationDate <= %@",
+            interval.start as NSDate, interval.end as NSDate
         )
         options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
         options.fetchLimit = max(1, limit)
@@ -49,6 +56,15 @@ final class PhotoService: PhotoServicing {
             ))
         }
         return out
+    }
+
+    func countPhotos(in interval: DateInterval) async throws -> Int {
+        let options = PHFetchOptions()
+        options.predicate = NSPredicate(
+            format: "creationDate >= %@ AND creationDate <= %@",
+            interval.start as NSDate, interval.end as NSDate
+        )
+        return PHAsset.fetchAssets(with: options).count
     }
 
     func exportData(_ asset: PhotoAsset) async throws -> Data {

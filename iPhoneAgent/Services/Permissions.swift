@@ -5,7 +5,7 @@ import HealthKit
 import Photos
 import CoreLocation
 
-enum PermissionKind {
+enum PermissionKind: CaseIterable {
     case health
     case photoLibrary
     case location

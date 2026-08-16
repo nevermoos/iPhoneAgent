@@ -1,71 +1,76 @@
-// iPhoneAgent · Business Layer
-// 意图模型与日期规约。
+// iPhoneAgent · Agent Layer
+// 意图模型：描述本地 Agent 要做什么（健康/运动/睡眠/位置/照片/闲聊）。
 
 import Foundation
 
-enum HealthMetric: String, Codable, Sendable {
+/// 健康指标维度。
+enum HealthMetric: String, Sendable, Codable, CaseIterable {
     case steps
     case heartRate
+    case activeEnergy
 }
 
-/// 日期规约：相对日期或具体日期。
-enum DateSpec: Sendable, Equatable {
+/// 用户意图。
+enum AgentIntent: Sendable, Codable {
+    case analyzeHealth(metrics: Set<HealthMetric>, date: DateSpec)
+    case analyzeExercise(date: DateSpec)
+    case analyzeSleep(date: DateSpec)
+    case locate
+    case findPhoto(date: DateSpec, analyze: Bool)
+    case freeChat
+
+    /// 用于日志/展示的简短标签。
+    var label: String {
+        switch self {
+        case .analyzeHealth: return "健康数据分析"
+        case .analyzeExercise: return "运动/锻炼分析"
+        case .analyzeSleep: return "睡眠分析"
+        case .locate: return "地理位置"
+        case .findPhoto: return "照片检索"
+        case .freeChat: return "闲聊"
+        }
+    }
+}
+
+/// 时间范围描述。
+enum DateSpec: String, Sendable, Codable, CaseIterable {
     case today
     case yesterday
     case thisWeek
-    case specific(Date)
-}
+    case recent7 = "recent7"
+    case recent30 = "recent30"
 
-/// 解析后的高层意图。
-enum AgentIntent: Sendable, Equatable {
-    case analyzeHealth(metrics: Set<HealthMetric>, date: DateSpec)
-    case findPhoto(date: DateSpec, analyze: Bool)
-    case freeChat
-}
-
-/// DateSpec 与 DateInterval / Date / 文案标签 的转换工具。
-enum DateIntervalSpec {
-    static func interval(for spec: DateSpec) -> DateInterval {
-        let cal = Calendar.current
-        let now = Date()
-        switch spec {
-        case .today:
-            let start = cal.startOfDay(for: now)
-            let end = cal.date(byAdding: .day, value: 1, to: start) ?? now
-            return DateInterval(start: start, end: end)
-        case .yesterday:
-            let start = cal.date(byAdding: .day, value: -1, to: cal.startOfDay(for: now)) ?? now
-            let end = cal.startOfDay(for: now)
-            return DateInterval(start: start, end: end)
-        case .thisWeek:
-            let start = cal.date(from: cal.dateComponents([.yearForWeekOfYear, .weekOfYear], from: now)) ?? now
-            let end = cal.date(byAdding: .day, value: 7, to: start) ?? now
-            return DateInterval(start: start, end: end)
-        case .specific(let d):
-            let start = cal.startOfDay(for: d)
-            let end = cal.date(byAdding: .day, value: 1, to: start) ?? d
-            return DateInterval(start: start, end: end)
-        }
-    }
-
-    static func date(for spec: DateSpec) -> Date {
-        switch spec {
-        case .today: return Date()
-        case .yesterday: return Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date()
-        case .thisWeek: return Date()
-        case .specific(let d): return d
-        }
-    }
-
-    static func label(for spec: DateSpec) -> String {
-        let fmt = DateFormatter()
-        fmt.dateStyle = .medium
-        fmt.locale = Locale(identifier: "zh_CN")
-        switch spec {
+    var label: String {
+        switch self {
         case .today: return "今天"
         case .yesterday: return "昨天"
         case .thisWeek: return "本周"
-        case .specific(let d): return fmt.string(from: d)
+        case .recent7: return "最近 7 天"
+        case .recent30: return "最近 30 天"
         }
+    }
+
+    /// 转为真实查询区间（结束时间=现在）。
+    func toInterval() -> DateInterval {
+        let cal = Calendar.current
+        let end = Date()
+        let start: Date
+        switch self {
+        case .today:
+            start = cal.startOfDay(for: end)
+        case .yesterday:
+            let d = cal.date(byAdding: .day, value: -1, to: cal.startOfDay(for: end)) ?? end
+            start = d
+            return DateInterval(start: d, end: cal.date(byAdding: .day, value: 1, to: d) ?? end)
+        case .thisWeek:
+            let weekday = cal.component(.weekday, from: end)
+            let daysFromSunday = (weekday + 6) % 7
+            start = cal.date(byAdding: .day, value: -daysFromSunday, to: cal.startOfDay(for: end)) ?? end
+        case .recent7:
+            start = cal.date(byAdding: .day, value: -6, to: cal.startOfDay(for: end)) ?? end
+        case .recent30:
+            start = cal.date(byAdding: .day, value: -29, to: cal.startOfDay(for: end)) ?? end
+        }
+        return DateInterval(start: start, end: end)
     }
 }

@@ -16,6 +16,7 @@ final class AppEnvironment {
     let health: HealthServicing
     let photo: PhotoServicing
     let vision: VisionServicing
+    let location: LocationServicing
     let store: ConversationStore
     let dispatcher: ToolDispatcher
 
@@ -42,8 +43,9 @@ final class AppEnvironment {
         self.health = HealthService()
         self.photo = PhotoService()
         self.vision = VisionService()
+        self.location = LocationService()
         self.store = ConversationStore()
-        self.dispatcher = ToolDispatcher(health: health, photo: photo, vision: vision)
+        self.dispatcher = ToolDispatcher(health: health, photo: photo, vision: vision, location: location)
     }
 
     func newConversation() -> Conversation {

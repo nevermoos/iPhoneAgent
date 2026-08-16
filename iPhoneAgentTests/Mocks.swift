@@ -15,6 +15,21 @@ final class MockHealthService: HealthServicing, @unchecked Sendable {
     func requestAuthorization() async throws { authorizeCalled = true }
     func fetchSteps(in interval: DateInterval) async throws -> Double { stepsToReturn }
     func fetchHeartRate(in interval: DateInterval) async throws -> [HeartRateSample] { hrToReturn }
+    func fetchRestingHeartRate(in interval: DateInterval) async throws -> Double? { 70 }
+    func fetchActiveEnergy(in interval: DateInterval) async throws -> Double? { 320 }
+    func fetchWorkouts(in interval: DateInterval) async throws -> [WorkoutSummary] {
+        [WorkoutSummary(activity: "跑步", distanceKm: 5.2, energyKcal: 410, durationMin: 32, startDate: Date())]
+    }
+    func fetchSleep(in interval: DateInterval) async throws -> SleepSummary? {
+        SleepSummary(totalHours: 7.2,
+                     bedtime: Calendar.current.date(byAdding: .hour, value: -8, to: Date()),
+                     wakeTime: Date())
+    }
+    func fetchHealthSnapshot(days: Int) async throws -> HealthSnapshot {
+        HealthSnapshot(startDate: Date(), endDate: Date(), steps: stepsToReturn,
+                       avgHeartRate: 73, restingHeartRate: 70, activeEnergyKcal: 320,
+                       workouts: [], sleep: nil)
+    }
 }
 
 final class MockPhotoService: PhotoServicing, @unchecked Sendable {
@@ -25,6 +40,8 @@ final class MockPhotoService: PhotoServicing, @unchecked Sendable {
 
     func requestAuthorization() async throws {}
     func fetchPhotos(on date: Date, limit: Int) async throws -> [PhotoAsset] { assetsToReturn }
+    func fetchPhotos(in interval: DateInterval, limit: Int) async throws -> [PhotoAsset] { assetsToReturn }
+    func countPhotos(in interval: DateInterval) async throws -> Int { assetsToReturn.count }
     func exportData(_ asset: PhotoAsset) async throws -> Data { dataToReturn }
 }
 
