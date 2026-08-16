@@ -3,10 +3,12 @@
 
 import HealthKit
 import Photos
+import CoreLocation
 
 enum PermissionKind {
     case health
     case photoLibrary
+    case location
 }
 
 enum AuthorizationStatus: Sendable {
@@ -25,6 +27,8 @@ enum Permissions {
             try await HealthService().requestAuthorization()
         case .photoLibrary:
             try await PhotoService().requestAuthorization()
+        case .location:
+            try await LocationService().requestAuthorization()
         }
     }
 
@@ -50,6 +54,15 @@ enum Permissions {
             case .denied: return .denied
             case .authorized: return .authorized
             case .limited: return .limited
+            @unknown default: return .notDetermined
+            }
+        case .location:
+            let s = CLLocationManager().authorizationStatus
+            switch s {
+            case .notDetermined: return .notDetermined
+            case .restricted: return .restricted
+            case .denied: return .denied
+            case .authorizedAlways, .authorizedWhenInUse: return .authorized
             @unknown default: return .notDetermined
             }
         }
