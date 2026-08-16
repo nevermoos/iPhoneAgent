@@ -46,6 +46,28 @@ struct ChatView: View {
                 .padding(.horizontal).padding(.bottom, 4)
             }
 
+            if conversation.messages.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Self.suggestions, id: \.self) { s in
+                            Button {
+                                Task { await manager.send(s) }
+                            } label: {
+                                Text(s)
+                                    .font(Theme.fontCaption)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 6)
+                                    .background(Theme.bubbleAssistant)
+                                    .foregroundStyle(Theme.textPrimary)
+                                    .clipShape(Capsule())
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                .padding(.bottom, 4)
+            }
+
             ComposerBar(text: $draft, isProcessing: manager.isProcessing) {
                 let text = draft
                 draft = ""
@@ -55,4 +77,11 @@ struct ChatView: View {
         .navigationTitle(conversation.title)
         .navigationBarTitleDisplayMode(.inline)
     }
+
+    private static let suggestions = [
+        "我最近运动了多少？",
+        "昨晚睡了多久？",
+        "我现在的地理位置在哪？",
+        "找找最近拍的照片并分析内容"
+    ]
 }

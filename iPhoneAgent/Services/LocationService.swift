@@ -5,7 +5,7 @@ import Foundation
 import CoreLocation
 
 @MainActor
-final class LocationService: NSObject, CLLocationManagerDelegate {
+final class LocationService: NSObject, CLLocationManagerDelegate, LocationServicing {
     private let manager = CLLocationManager()
     private var authContinuation: CheckedContinuation<Void, Error>?
     private var locContinuation: CheckedContinuation<CLLocation, Error>?

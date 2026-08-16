@@ -60,15 +60,17 @@ final class HealthService: HealthServicing {
         guard HKHealthStore.isHealthDataAvailable() else {
             throw AgentError.healthDataUnavailable
         }
-        let typesToRead: Set<HKObjectType> = [
-            .quantityType(forIdentifier: .stepCount),
-            .quantityType(forIdentifier: .heartRate),
-            .quantityType(forIdentifier: .restingHeartRate),
-            .quantityType(forIdentifier: .activeEnergyBurned),
-            .quantityType(forIdentifier: .flightsClimbed),
-            .workoutType(),
-            .categoryType(forIdentifier: .sleepAnalysis)
-        ].compactMap { $0 }
+        var typesToRead = Set<HKObjectType>()
+        let stepQ = HKQuantityType.quantityType(forIdentifier: .stepCount)
+        let hrQ = HKQuantityType.quantityType(forIdentifier: .heartRate)
+        let rhrQ = HKQuantityType.quantityType(forIdentifier: .restingHeartRate)
+        let aeQ = HKQuantityType.quantityType(forIdentifier: .activeEnergyBurned)
+        let flightsQ = HKQuantityType.quantityType(forIdentifier: .flightsClimbed)
+        let workoutT = HKObjectType.workoutType()
+        let sleepT = HKObjectType.categoryType(forIdentifier: .sleepAnalysis)
+        for t in [stepQ, hrQ, rhrQ, aeQ, flightsQ, workoutT, sleepT] where t != nil {
+            typesToRead.insert(t!)
+        }
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
             store.requestAuthorization(toShare: [], read: typesToRead) { ok, err in
                 if let err {
@@ -83,7 +85,7 @@ final class HealthService: HealthServicing {
     }
 
     func fetchSteps(in interval: DateInterval) async throws -> Double {
-        try await sumQuantity(.stepCount, in: interval, unit: .count())
+        (try? await sumQuantity(.stepCount, in: interval, unit: .count())) ?? 0
     }
 
     func fetchHeartRate(in interval: DateInterval) async throws -> [HeartRateSample] {
@@ -197,8 +199,11 @@ final class HealthService: HealthServicing {
         async let workouts = fetchWorkouts(in: interval)
         async let sleep = fetchSleep(in: interval)
         let hrSamples = try? await fetchHeartRate(in: interval)
-        let avgHR = hrSamples.map { samples in
-            samples.isEmpty ? nil : samples.map(\.bpm).reduce(0, +) / Double(samples.count)
+        let avgHR: Double?
+        if let hrSamples, !hrSamples.isEmpty {
+            avgHR = hrSamples.map(\.bpm).reduce(0, +) / Double(hrSamples.count)
+        } else {
+            avgHR = nil
         }
 
         return HealthSnapshot(
@@ -222,8 +227,10 @@ final class HealthService: HealthServicing {
             let predicate = HKQuery.predicateForSamples(
                 withStart: interval.start, end: interval.end, options: [.strictStartDate]
             )
-            let query = HKStatisticsQuery(quantityType: q, quantitySamplePredicate: predicate, options: .cumulativeSum)
-            query.initialResultsHandler = { _, stats, err in
+            let query = HKStatisticsQuery(
+                quantityType: q, quantitySamplePredicate: predicate,
+                options: .cumulativeSum
+            ) { _, stats, err in
                 if let err { cont.resume(throwing: AgentError.toolExecutionFailed(err.localizedDescription)); return }
                 if let sum = stats?.sumQuantity() { cont.resume(returning: sum.doubleValue(for: unit)) }
                 else { cont.resume(returning: nil) }
@@ -240,8 +247,10 @@ final class HealthService: HealthServicing {
             let predicate = HKQuery.predicateForSamples(
                 withStart: interval.start, end: interval.end, options: [.strictStartDate]
             )
-            let query = HKStatisticsQuery(quantityType: q, quantitySamplePredicate: predicate, options: .discreteAverage)
-            query.initialResultsHandler = { _, stats, err in
+            let query = HKStatisticsQuery(
+                quantityType: q, quantitySamplePredicate: predicate,
+                options: .discreteAverage
+            ) { _, stats, err in
                 if let err { cont.resume(throwing: AgentError.toolExecutionFailed(err.localizedDescription)); return }
                 if let avg = stats?.averageQuantity() { cont.resume(returning: avg.doubleValue(for: unit)) }
                 else { cont.resume(returning: nil) }

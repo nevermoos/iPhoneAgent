@@ -61,6 +61,9 @@
 		e159cd56d18199439cf069e0 /* ModelDownloadManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = f83357a34c82665fd2103e86 /* ModelDownloadManagerTests.swift */; };
 		eea806aca9e49c10d618830f /* ModelManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ac9a6d05f6d4158e80fec4e /* ModelManagerTests.swift */; };
 		f505875dcb6734ebbb545353 /* ModelCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = b3c4b1a181292b39f6abadc4 /* ModelCatalogTests.swift */; };
+		1A2B3C4D5E6F708192A3B4C6 /* Services/LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F708192A3B4C5 /* Services/LocationService.swift */; };
+		2B3C4D5E6F708192A3B4C5D7 /* Agent/Tools/LocationTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B3C4D5E6F708192A3B4C5D6 /* Agent/Tools/LocationTool.swift */; };
+		3C4D5E6F708192A3B4C5D6E8 /* UI/PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C4D5E6F708192A3B4C5D6E7 /* UI/PermissionsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -132,6 +135,9 @@
 		f266564f17d027e5d8331667 /* UI/ModelDownloadRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ModelDownloadRow.swift; sourceTree = "<group>"; };
 		f7fc5cf60d8a667b1f49bd17 /* Model/ModelCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/ModelCatalog.swift; sourceTree = "<group>"; };
 		f83357a34c82665fd2103e86 /* ModelDownloadManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelDownloadManagerTests.swift; sourceTree = "<group>"; };
+		1A2B3C4D5E6F708192A3B4C5 /* Services/LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/LocationService.swift; sourceTree = "<group>"; };
+		2B3C4D5E6F708192A3B4C5D6 /* Agent/Tools/LocationTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/Tools/LocationTool.swift; sourceTree = "<group>"; };
+		3C4D5E6F708192A3B4C5D6E7 /* UI/PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/PermissionsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -164,6 +170,7 @@
 				EC4436AEC18656C5D9C7CDDA /* Agent/ToolDispatcher.swift */,
 				CB6E27C75A6AE71F0D318CD9 /* Agent/Tools/HealthTool.swift */,
 				414ADDE30AC7D5FEA65569AF /* Agent/Tools/PhotoTool.swift */,
+				2B3C4D5E6F708192A3B4C5D6 /* Agent/Tools/LocationTool.swift */,
 				6020342309F50FA22619BDD2 /* AgentError.swift */,
 				0FD5DF41917C69A2CEEA150C /* App/AppEnvironment.swift */,
 				88E7A1CBB89FD8EE2CF3840F /* Intents/AgentIntentHelpers.swift */,
@@ -181,6 +188,7 @@
 				6D832BFDF025EC2B85CB52FF /* Services/Permissions.swift */,
 				A310A4D1E8C334B82D730BAC /* Services/PhotoService.swift */,
 				89E383E2FA50F5F46738E8D4 /* Services/VisionService.swift */,
+				1A2B3C4D5E6F708192A3B4C5 /* Services/LocationService.swift */,
 				7AF3A25F7D6CB06D61B01C74 /* UI/ChatView.swift */,
 				C45FA1DD3A9C8A160A93DE24 /* UI/Components/ComposerBar.swift */,
 				71C844959BD954B99F12DB75 /* UI/Components/MessageBubble.swift */,
@@ -201,6 +209,7 @@
 				bfa3bcb490b8a441779e5d5f /* UI/ModelCatalogView.swift */,
 				f266564f17d027e5d8331667 /* UI/ModelDownloadRow.swift */,
 				dd8fa92c0ddcfe897717e8b8 /* UI/DownloadedModelsView.swift */,
+				3C4D5E6F708192A3B4C5D6E7 /* UI/PermissionsView.swift */,
 			);
 			path = iPhoneAgent;
 			sourceTree = "<group>";
@@ -387,6 +396,9 @@
 				14fa91563b8aebd01f240c61 /* UI/ModelCatalogView.swift in Sources */,
 				a1dbbd4637b30fb214d124b4 /* UI/ModelDownloadRow.swift in Sources */,
 				3adc6bfb1233cfa6497fc21d /* UI/DownloadedModelsView.swift in Sources */,
+				1A2B3C4D5E6F708192A3B4C6 /* Services/LocationService.swift in Sources */,
+				2B3C4D5E6F708192A3B4C5D7 /* Agent/Tools/LocationTool.swift in Sources */,
+				3C4D5E6F708192A3B4C5D6E8 /* UI/PermissionsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
