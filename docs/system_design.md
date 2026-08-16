@@ -29,7 +29,7 @@
 | 层 | 目录 | 职责 | 是否依赖设备框架 |
 |---|---|---|---|
 | 网络/模型层 | `Model/` | 文本生成抽象与实现；Mock / Gemma(MLX) / 可选远程回退 | 否（Gemma 真机才加载权重） |
-| 数据服务层 | `Services/` | 封装 HealthKit / PhotoKit / Vision，暴露纯 Swift `async` 接口；权限申请 | 是（仅真机/模拟器有数据） |
+| 数据服务层 | `Services/` | 封装 HealthKit / PhotoKit / Vision / CoreLocation，暴露纯 Swift `async` 接口；权限申请；位置逆地理编码 | 是（仅真机/模拟器有数据） |
 | 业务逻辑层 | `Agent/` | 会话模型、意图解析、工具分发、对话编排、持久化 | 否（可 Mock 服务） |
 | UI 层 | `UI/` | SwiftUI 聊天界面、会话列表、消息气泡、工具中间态、输入框 | 否 |
 | Siri 意图层 | `Intents/` | AppIntents 暴露给 Siri/Shortcuts，桥接到 `ChatManager` | 否 |
@@ -193,7 +193,7 @@ enum AgentError: LocalizedError, Sendable {
 }
 
 // Permissions.swift
-enum PermissionKind { case health, photoLibrary }
+enum PermissionKind: CaseIterable { case health, photoLibrary, location }
 struct Permissions {
     static func request(_ kind: PermissionKind) async throws
     static func status(_ kind: PermissionKind) async -> AuthorizationStatus
@@ -201,12 +201,20 @@ struct Permissions {
 
 // HealthService.swift
 struct HeartRateSample: Sendable { let bpm: Double; let date: Date }
+struct WorkoutSummary: Sendable { let activity: String; let distanceKm: Double?; let energyKcal: Double?; let durationMin: Double; let startDate: Date }
+struct SleepSummary: Sendable { let totalHours: Double; let bedtime: Date?; let wakeTime: Date? }
+struct HealthSnapshot: Sendable { let startDate: Date; let endDate: Date; let steps: Double; let avgHeartRate: Double?; let restingHeartRate: Double?; let activeEnergyKcal: Double?; let workouts: [WorkoutSummary]; let sleep: SleepSummary? }
 protocol HealthServicing: Sendable {
     func requestAuthorization() async throws
     func fetchSteps(in interval: DateInterval) async throws -> Double
     func fetchHeartRate(in interval: DateInterval) async throws -> [HeartRateSample]
+    func fetchRestingHeartRate(in interval: DateInterval) async throws -> Double?
+    func fetchActiveEnergy(in interval: DateInterval) async throws -> Double?
+    func fetchWorkouts(in interval: DateInterval) async throws -> [WorkoutSummary]
+    func fetchSleep(in interval: DateInterval) async throws -> SleepSummary?
+    func fetchHealthSnapshot(days: Int) async throws -> HealthSnapshot
 }
-final class HealthService: HealthServicing { /* 封装 HKHealthStore */ }
+final class HealthService: HealthServicing { /* 封装 HKHealthStore：步数/心率/静息心率/活动能量/锻炼/睡眠 */ }
 
 // PhotoService.swift
 struct PhotoAsset: Sendable {
@@ -218,6 +226,8 @@ struct PhotoAsset: Sendable {
 protocol PhotoServicing: Sendable {
     func requestAuthorization() async throws
     func fetchPhotos(on date: Date, limit: Int) async throws -> [PhotoAsset]
+    func fetchPhotos(in interval: DateInterval, limit: Int) async throws -> [PhotoAsset]
+    func countPhotos(in interval: DateInterval) async throws -> Int
     func exportData(_ asset: PhotoAsset) async throws -> Data
 }
 final class PhotoService: PhotoServicing { /* 封装 PHAsset / PHImageManager */ }
@@ -229,6 +239,14 @@ protocol VisionServicing: Sendable {
     func recognizeText(imageData: Data) async throws -> [String]
 }
 final class VisionService: VisionServicing { /* 封装 VNImageRequestHandler */ }
+
+// LocationService.swift（新增）
+struct LocationSnapshot: Sendable { let place: String; let latitude: Double; let longitude: Double; let authStatus: String }
+protocol LocationServicing: Sendable {
+    func requestAuthorization() async throws
+    func fetchCurrentPlace() async throws -> LocationSnapshot
+}
+final class LocationService: NSObject, CLLocationManagerDelegate, LocationServicing { /* 封装 CLLocationManager + CLGeocoder 逆地理编码 */ }
 ```
 
 > 关键约定：Services 均为 `final class` 且**非 `@MainActor`**（可在后台线程调用框架）；测试通过 `HealthServicing`/`PhotoServicing`/`VisionServicing` 协议注入替身。

@@ -1,85 +1,120 @@
 # iPhoneAgent
 
-iPhone 端的本地 AI Agent 应用（Swift / SwiftUI，Xcode 26）。采用分层架构，
-以本地模型为引擎，读取并分析手机的健康数据与本地照片，通过简洁的 Chatbot 界面对话返回结论。
+> 一个**完全运行在 iPhone 端侧**的本地 AI Agent。它在你的设备上分析健康、运动、睡眠、地理位置与照片等本地数据，也能回答常规的对话问题——所有推理都在手机本地完成，**不上传任何隐私数据**。
 
-## 功能
+---
 
-- **健康数据分析**：对话中提及步数、心率等，由模型后台调用 HealthKit 数据后分析并返回结论。
-- **照片场景分析**：按日期（如「6月1日的日落照片」「2024-05-20 的照片」）检索本地照片，
-  经 Vision 做场景/物体分类与 OCR，自动分析后通过对话框返回。
-- **现代 Chatbot 界面**：支持新建对话、流式回复、工具调用中间态展示（「正在读取健康数据…」）。
-- **Siri / 快捷指令**：通过 App Intents 暴露「提问 / 分析健康 / 找照片 / 新建对话」等意图。
+## 它能做什么（产品视角）
 
-## 架构（分层）
+iPhoneAgent 把"本地 AI 推理"和"本地隐私数据"连接起来，让你用自然语言问手机：
+
+| 能力 | 示例问法 | 数据来源 |
+|---|---|---|
+| 健康体征分析 | "我今天走了多少步？心率怎么样？" | HealthKit（步数/心率/静息心率/活动能量） |
+| 运动分析 | "我最近运动了多少？" | HealthKit（锻炼记录） |
+| 睡眠分析 | "昨晚睡了多久？" | HealthKit（睡眠） |
+| 地理位置 | "我现在在哪？" | CoreLocation + 逆地理编码 |
+| 照片分析 | "找找最近拍的照片并分析内容" | PhotoKit + Vision 端侧视觉（场景分类/文字识别） |
+| 常规对话 | "帮我写一段文案" | 本地模型 |
+
+**核心体验**：当问题涉及本地数据时，App 会先调用对应系统框架拿到**真实数据**，再把结构化数据交给本地模型生成结论；纯闲聊则直接交给本地模型。
+
+---
+
+## 隐私承诺
+
+- **端侧优先**：模型与推理默认全部在设备本地（Mock 演示引擎 / 可插拔的 Gemma·MLX 引擎）。
+- **数据不出设备**：健康、位置、照片等敏感数据只在本地读取、本地分析，不通过网络上传。
+- **按需授权**：健康、照片、位置均为系统授权，未授权时对应功能优雅降级并提示。
+
+---
+
+## 快速开始
+
+1. 用 Xcode 打开 `iPhoneAgent.xcodeproj`（部署目标 iOS 17.0+，建议真机或带隐私数据的模拟器）。
+2. 进入 **设置 → 数据权限**，分别授予 健康 / 照片 / 位置 权限。
+3. 进入 **模型**，下载并**启用**一个端侧模型（Google Gemma 或 阿里千问；默认无模型时使用离线演示引擎，可直接对话）。
+4. 在对话页输入问题，或从快捷建议中选择一条本地数据分析示例开始。
+
+> 关于"启用模型"：启用操作**只切换当前推理引擎的标记**，不会删除任何已下载的模型权重。
+
+---
+
+## 项目结构（清晰分层）
+
+工程采用**四层 + Siri 意图层**的清晰架构，目录职责单一、易于扩展：
 
 ```
-UI 层 (SwiftUI)        ChatView / ConversationListView / ContentView + 组件
-   │
-业务编排层 (Agent)      ChatManager(@MainActor) → IntentParser → ToolDispatcher
-   │                        │
-模型引擎层 (Model)      LocalModelEngine 协议
-                        ├─ MockModelEngine（默认，确定性、可离线跑）
-                        ├─ GemmaMLXEngine（#if ENABLE_GEMMA_MLX 守卫，桩）
-                        └─ RemoteAPIClient（云端 API 预留）
-   │
-服务层 (Services)       HealthService(HealthKit) / PhotoService(PhotoKit) / VisionService(Vision)
-   │
-Siri 意图层 (AppIntents) AskAgent / AnalyzeHealth / FindPhoto / NewChat + Shortcuts Provider
+iPhoneAgent/
+├── App/                      # 应用入口与依赖装配
+│   ├── iPhoneAgentApp.swift  # @main 入口
+│   └── AppEnvironment.swift  # 共享单例容器（模型/服务/调度器装配）
+├── Model/                    # 模型层（可插拔推理引擎）
+│   ├── LocalModelEngine.swift# 引擎协议与统一消息/流式类型
+│   ├── MockModelEngine.swift # 默认离线演示引擎（可编译/可测试）
+│   ├── GemmaMLXEngine.swift  # 可选 Gemma·MLX 真实端侧引擎（条件引入）
+│   ├── ModelManager.swift    # 模型下载/启用/删除/持久化
+│   └── ModelDownloadManager* # 下载与权重目录管理
+├── Services/                 # 数据服务层（封装系统框架，暴露 async 接口）
+│   ├── HealthService.swift   # HealthKit：步数/心率/静息心率/活动能量/锻炼/睡眠
+│   ├── PhotoService.swift    # PhotoKit：按时间区间检索与导出
+│   ├── VisionService.swift   # Vision：端侧场景分类与文字识别
+│   ├── LocationService.swift # CoreLocation：当前位置 + 逆地理编码
+│   └── Permissions.swift     # 统一权限申请与状态查询
+├── Agent/                    # 业务逻辑层（会话/意图/工具编排）
+│   ├── AgentSession.swift    # 会话模型
+│   ├── AgentIntent.swift     # 意图定义（健康/运动/睡眠/照片/位置/闲聊）
+│   ├── IntentParser.swift    # 自然语言 → 意图
+│   ├── ToolDispatcher.swift  # 意图 → 工具路由
+│   ├── ChatManager.swift     # 对话编排（工具回填 + 模型生成）
+│   └── Tools/                # 具体工具实现（health/photo/location）
+├── UI/                       # UI 层（SwiftUI）
+│   ├── ChatView.swift        # 对话界面 + 快捷建议
+│   ├── SettingsView.swift    # 设置
+│   ├── PermissionsView.swift # 数据权限面板
+│   ├── DownloadedModelsView* # 模型管理（下载/启用/删除）
+│   └── ModelCatalogView*     # 模型目录
+├── Intents/                  # Siri / 快捷指令意图层（可选）
+└── Model/ModelTypes 等       # 类型与持久化
+
+iPhoneAgentTests/            # 测试（通过协议 Mock 掉服务层）
+docs/                        # 架构设计 / 产品需求 / 图表
 ```
 
-详细设计见 [`docs/system_design.md`](docs/system_design.md)、
-[`docs/class-diagram.mermaid`](docs/class-diagram.mermaid)、
-[`docs/sequence-diagram.mermaid`](docs/sequence-diagram.mermaid)。
+---
 
-## 构建与运行
+## 技术架构要点
 
-- 环境：**Xcode 26**（本工程在 Xcode 26.6 / iOS 17+ 验证）。
-- 打开 `iPhoneAgent.xcodeproj`。
-- 选择 `iPhoneAgent` scheme，运行到 **iOS 模拟器**或**真机**。
-- ⚠️ 真机运行需：在 Signing & Capabilities 中设置你的 **Team**；
-  Bundle ID 当前为占位 `com.example.iPhoneAgent`，请改为你自己的标识；
-  若用到健康数据需开启 **HealthKit** capability（`Resources/iPhoneAgent.entitlements` 已含）。
+- **模型可插拔**：统一协议 `LocalModelEngine`，默认 `MockModelEngine`，可切换 `GemmaMLXEngine`（MLX Swift，条件引入 `#if ENABLE_GEMMA_MLX`，权重不进仓库）。工程**开箱可编译、可真机运行**。
+- **工具编排不依赖原生 function-calling**：由 `IntentParser` + `ToolDispatcher` + `Tools` 在业务层完成，因此 Mock 确定性、可测试、可脱离设备框架跑通核心逻辑。
+- **流式体验**：模型流式输出、工具状态（"正在读取健康数据…"）以 `AsyncThrowingStream` 逐条回报，UI 逐字渲染。
+- **测试友好**：`Services` 通过 `Servicing` 协议注入 Mock，`iPhoneAgentTests` 覆盖引擎、服务、工具、意图与对话编排。
 
-> 默认引擎为 `MockModelEngine`——无需任何模型权重即可编译、运行与测试。
+---
 
-## 接入本地模型 Google Gemma
+## 文档导航
 
-真实本地推理通过 [MLX Swift](https://github.com/ml-explore/mlx-swift) 实现，默认构建**不含**该依赖，
-以保证工程开箱即编译。启用步骤：
+- `docs/system_design.md` —— 分层架构设计 + 任务分解（面向工程师）
+- `docs/prd.md` —— 产品需求文档（面向产品/需求）
+- `docs/class-diagram.mermaid` / `docs/sequence-diagram.mermaid` —— 类图与时序图
 
-1. 通过 Swift Package Manager 添加 `mlx-swift`（及 `mlx-swift-examples` 中的 LLM 工具链）。
-2. 在 `AppEnvironment` / Build Settings 中定义编译条件 **`ENABLE_GEMMA_MLX=1`**，
-   使 `GemmaMLXEngine` 走真实分支（`#if ENABLE_GEMMA_MLX`）。
-3. 配置 Gemma 权重路径（4-bit 量化权重），由 `GemmaMLXEngine` 加载。
-4. 未启用该宏时，`GemmaMLXEngine` 会优雅地抛出 `AgentError.engineUnavailable`，
-   App 回退到 Mock 引擎，保证可用性。
+---
 
-> 注：公开可用的本地权重为 Gemma 2 / Gemma 3 系列；「gemma4」需以实际发布的权重为准。
-
-## 测试
-
-单元测试位于 `iPhoneAgentTests`，使用 `xcodebuild test` 运行（共 26 例，全部通过）：
+## 开发与贡献
 
 ```bash
-xcodebuild test -scheme iPhoneAgent \
-  -configuration Debug \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+# 编译（无需签名，便于 CI / 快速验证）
+xcodebuild -scheme iPhoneAgent -configuration Debug \
+  -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+
+# 跑测试
+xcodebuild test -scheme iPhoneAgent -destination 'platform=iOS Simulator,name=iPhone 15'
 ```
 
-覆盖：意图解析、日期规约、HealthTool / PhotoTool 流式与 payload、ChatManager 端到端编排、
-Mock 引擎确定性流式、Gemma 桩降级、Vision 空数据守卫。
+提交信息建议遵循现有风格：`fix:` / `feat(services):` / `feat(agent):` 等，便于追溯。
 
-## 隐私
+---
 
-健康与照片数据均在设备本地读取与分析，默认不离开设备（Remote API 仅为可选项，默认不启用）。
-首次使用会在系统层请求 HealthKit / 照片库授权。
+## 许可证
 
-## 目录
-
-```
-iPhoneAgent/        App 源码（Agent / Model / Services / UI / Intents / Resources）
-iPhoneAgentTests/   单元测试
-docs/               架构与图示
-scripts/            pbxproj 检查/规范化辅助脚本
-```
+本项目仅供学习与端侧 AI 研究使用。涉及 HealthKit / PhotoKit / CoreLocation 等权限的功能需在真机或具备隐私数据的模拟器上才能体现完整效果。
