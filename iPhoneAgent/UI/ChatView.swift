@@ -1,87 +1,178 @@
 // iPhoneAgent · UI Layer
-// 聊天详情：消息列表 + 工具中间态 + 输入框，绑定 ChatManager。
+// 聊天主页：空态英雄态（居中问候 + 建议 chips），有消息则为流式转录。
+// 参考 Noema 的 ChatView 交互逻辑（英雄态、建议、停止/重生成）。
 
 import SwiftUI
 
 struct ChatView: View {
     let conversation: Conversation
-
     @StateObject private var manager: ChatManager
-    @State private var draft = ""
+    @State private var draft: String = ""
+    @State private var scrollProxy: ScrollViewProxy?
+
+    @Namespace private var bottomID
 
     init(conversation: Conversation) {
         self.conversation = conversation
         _manager = StateObject(wrappedValue: AppEnvironment.shared.manager(for: conversation.id))
     }
 
-    var body: some View {
-        VStack(spacing: 0) {
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(spacing: Theme.spacing) {
-                        ForEach(manager.messages) { message in
-                            if let info = message.toolCall {
-                                ToolCallView(info: info)
-                            } else {
-                                MessageBubble(message: message)
-                            }
-                        }
-                    }
-                    .padding(.horizontal)
-                    .padding(.top, Theme.spacing)
-                }
-                .onChange(of: manager.messages.count) { _ in
-                    if let last = manager.messages.last {
-                        withAnimation { proxy.scrollTo(last.id, anchor: .bottom) }
-                    }
-                }
-            }
+    private var isEmpty: Bool { manager.messages.isEmpty }
 
-            if let status = manager.toolStatus {
-                HStack(spacing: 8) {
-                    ProgressView().controlSize(.small)
-                    Text(status).font(Theme.fontCaption).foregroundStyle(Theme.textSecondary)
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal).padding(.bottom, 4)
-            }
-
-            if conversation.messages.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(Self.suggestions, id: \.self) { s in
-                            Button {
-                                Task { await manager.send(s) }
-                            } label: {
-                                Text(s)
-                                    .font(Theme.fontCaption)
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 6)
-                                    .background(Theme.bubbleAssistant)
-                                    .foregroundStyle(Theme.textPrimary)
-                                    .clipShape(Capsule())
-                            }
-                        }
-                    }
-                    .padding(.horizontal)
-                }
-                .padding(.bottom, 4)
-            }
-
-            ComposerBar(text: $draft, isProcessing: manager.isProcessing) {
-                let text = draft
-                draft = ""
-                Task { await manager.send(text) }
-            }
-        }
-        .navigationTitle(conversation.title)
-        .navigationBarTitleDisplayMode(.inline)
+    private var lastAssistantIndex: Int? {
+        manager.messages.lastIndex(where: { $0.role == .assistant && $0.toolCall == nil })
     }
 
-    private static let suggestions = [
-        "我最近运动了多少？",
-        "昨晚睡了多久？",
-        "我现在的地理位置在哪？",
-        "找找最近拍的照片并分析内容"
+    private var canRegenerate: Bool {
+        guard !manager.isProcessing else { return false }
+        let msgs = manager.messages
+        guard let last = msgs.last, last.role == .assistant, last.toolCall == nil else { return false }
+        return msgs.contains(where: { $0.role == .user })
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if isEmpty {
+                hero
+            } else {
+                transcript
+            }
+            ComposerBar(
+                text: $draft,
+                isProcessing: manager.isProcessing,
+                onSend: { send() },
+                onStop: { manager.cancel() }
+            )
+        }
+        .background(Theme.background.ignoresSafeArea())
+        .navigationTitle(isEmpty ? "" : manager.session.conversation.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if !isEmpty && canRegenerate {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { manager.regenerate() } label: {
+                        Image(systemName: "arrow.clockwise")
+                            .foregroundStyle(Theme.accent)
+                    }
+                }
+            }
+        }
+        .onChange(of: manager.messages) { _, _ in scrollToBottom() }
+    }
+
+    // MARK: - 英雄态（空对话）
+
+    private var hero: some View {
+        ScrollView {
+            VStack(spacing: 22) {
+                Spacer(minLength: 36)
+                Image(systemName: "sparkles")
+                    .font(.system(size: 40, weight: .light))
+                    .foregroundStyle(Theme.accentGradient)
+                    .frame(width: 84, height: 84)
+                    .background(Theme.accentSoft, in: Circle())
+
+                VStack(spacing: 6) {
+                    Text("你的端侧 AI 助手")
+                        .font(Theme.fontTitle)
+                    Text("所有推理都在本机完成，可分析你的健康、照片与位置，数据不出设备。")
+                        .font(Theme.fontBody)
+                        .foregroundStyle(Theme.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: 320)
+                }
+
+                suggestionChips
+                Spacer(minLength: 36)
+            }
+            .padding()
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    private var suggestionChips: some View {
+        VStack(spacing: 10) {
+            ForEach(Self.suggestions, id: \.self) { s in
+                Button { send(s) } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: Self.icon(for: s))
+                            .foregroundStyle(Theme.accent)
+                            .frame(width: 22)
+                        Text(s)
+                            .foregroundStyle(Theme.textPrimary)
+                            .font(Theme.fontBody)
+                        Spacer()
+                        Image(systemName: "arrow.up.right")
+                            .foregroundStyle(Theme.textTertiary)
+                            .font(.footnote)
+                    }
+                    .padding(12)
+                    .glassPill(cornerRadius: Theme.radius)
+                }
+            }
+        }
+        .padding(.horizontal)
+    }
+
+    // MARK: - 转录（有消息）
+
+    private var transcript: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: 10) {
+                    ForEach(Array(manager.messages.enumerated()), id: \.element.id) { index, message in
+                        if let info = message.toolCall {
+                            ToolCallView(info: info)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .id(message.id)
+                        } else {
+                            MessageBubble(message: message, isStreaming: isStreaming(index: index))
+                                .frame(maxWidth: .infinity, alignment: message.role == .user ? .trailing : .leading)
+                                .id(message.id)
+                        }
+                    }
+                    Color.clear.frame(height: 1).id(bottomID)
+                }
+                .padding(.horizontal, Theme.spacing)
+                .padding(.top, 10)
+            }
+            .onAppear { scrollProxy = proxy }
+        }
+    }
+
+    // MARK: - 行为
+
+    private func send(_ text: String? = nil) {
+        let content = (text ?? draft).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !content.isEmpty else { return }
+        draft = ""
+        Task { await manager.send(content) }
+        scrollToBottom()
+    }
+
+    private func isStreaming(index: Int) -> Bool {
+        manager.isProcessing && index == lastAssistantIndex
+    }
+
+    private func scrollToBottom() {
+        withAnimation(.easeOut(duration: 0.25)) {
+            scrollProxy?.scrollTo(bottomID, anchor: .bottom)
+        }
+    }
+
+    // MARK: - 建议词
+
+    static let suggestions: [String] = [
+        "分析我最近一周的健康数据",
+        "我手机里有哪些照片？",
+        "我现在大概在哪里？",
+        "帮我总结今天的步数"
     ]
+
+    static func icon(for suggestion: String) -> String {
+        if suggestion.contains("健康") { return "heart.fill" }
+        if suggestion.contains("照片") { return "photo.on.rectangle.angled" }
+        if suggestion.contains("位置") || suggestion.contains("哪里") { return "location.fill" }
+        return "chart.bar.fill"
+    }
 }

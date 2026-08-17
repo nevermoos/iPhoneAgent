@@ -22,10 +22,15 @@ struct DownloadedModelsView: View {
                 HStack {
                     Text("引擎")
                     Spacer()
-                    Text(model.engineDisplayName)
+                    Text(EngineSettings.shared.selected.displayName)
                         .foregroundStyle(Theme.textSecondary)
                 }
-                if let notice = model.notice {
+                if !EngineSettings.shared.appleAvailable,
+                   EngineSettings.shared.selected == .apple {
+                    Text("当前设备不支持 Apple 端侧模型，已自动回退到演示引擎。")
+                        .font(Theme.fontCaption)
+                        .foregroundStyle(Theme.textSecondary)
+                } else if let notice = model.notice {
                     Text(notice)
                         .font(Theme.fontCaption)
                         .foregroundStyle(Theme.textSecondary)
@@ -41,6 +46,9 @@ struct DownloadedModelsView: View {
                 ForEach(model.downloaded) { dm in
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
+                            Image(systemName: "internaldrive")
+                                .foregroundStyle(Theme.accent)
+                                .frame(width: 22)
                             Text(dm.directoryName)
                                 .font(.headline)
                                 .foregroundStyle(Theme.textPrimary)
@@ -68,10 +76,17 @@ struct DownloadedModelsView: View {
                             Button("删除", role: .destructive) { try? model.delete(dm.id) }
                         }
                     }
-                    .padding(.vertical, 4)
+                    .padding(14)
+                    .background(
+                        Theme.surface,
+                        in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+                    )
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
                 }
             }
         }
+        .listStyle(.plain)
         .navigationTitle("已下载模型")
         .alert("启用失败", isPresented: Binding(get: { errorMessage != nil },
                                                set: { if !$0 { errorMessage = nil } })) {

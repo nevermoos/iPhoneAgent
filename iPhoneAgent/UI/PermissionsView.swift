@@ -9,29 +9,48 @@ struct PermissionsView: View {
 
     var body: some View {
         List {
-            Section("本地数据接入") {
+            Section {
                 Text("授予权限后，本地 AI 才能读取并分析你的健康、照片与位置数据。所有分析均在设备端完成，不会上传云端。")
                     .font(Theme.fontCaption)
                     .foregroundStyle(Theme.textSecondary)
             }
             Section {
                 ForEach(PermissionKind.allCases, id: \.self) { kind in
-                    HStack {
-                        Label(kind.title, systemImage: kind.icon)
-                            .foregroundStyle(Theme.textPrimary)
+                    HStack(spacing: 12) {
+                        Image(systemName: kind.icon)
+                            .foregroundStyle(Theme.accent)
+                            .frame(width: 22)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(kind.title)
+                                .foregroundStyle(Theme.textPrimary)
+                            Text(actionText(kind))
+                                .font(Theme.fontCaption)
+                                .foregroundStyle(Theme.textSecondary)
+                        }
                         Spacer()
                         if busy == kind {
                             ProgressView()
+                        } else if isGranted(kind) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(Theme.accent)
                         } else {
                             Button(actionText(kind)) {
                                 Task { await request(kind) }
                             }
-                            .foregroundStyle(isGranted(kind) ? Theme.accent : .red)
+                            .foregroundStyle(Theme.accent)
                         }
                     }
+                    .padding(14)
+                    .background(
+                        Theme.surface,
+                        in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+                    )
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
                 }
             }
         }
+        .listStyle(.plain)
         .navigationTitle("数据权限")
         .task { await refresh() }
     }

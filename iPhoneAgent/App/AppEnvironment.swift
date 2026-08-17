@@ -20,15 +20,24 @@ final class AppEnvironment {
     let store: ConversationStore
     let dispatcher: ToolDispatcher
 
-    /// 运行时引擎切换的唯一出口：已启用且已下载 → Gemma，否则 Mock。
+    /// 运行时引擎切换的唯一出口：按持久化选择解析，
+    /// 不可用（未下载 / 旧系统 / 未开启）时回退 Mock。
     var currentEngine: LocalModelEngine {
-        #if ENABLE_GEMMA_MLX
-        if let id = modelManager.enabledModelID,
-           let path = modelManager.weightsPath(for: id) {
-            return GemmaMLXEngine(weightsPath: path)
+        switch EngineSettings.shared.selected {
+        case .apple:
+            if let engine = makeAppleOnDeviceEngineIfAvailable() { return engine }
+            return MockModelEngine()
+        case .gemma:
+            #if ENABLE_GEMMA_MLX
+            if let id = modelManager.enabledModelID,
+               let path = modelManager.weightsPath(for: id) {
+                return GemmaMLXEngine(weightsPath: path)
+            }
+            #endif
+            return MockModelEngine()
+        case .mock:
+            return MockModelEngine()
         }
-        #endif
-        return MockModelEngine()
     }
 
     /// 兼容别名（全工程仅本文件引用 .engine，保留以稳妥）。

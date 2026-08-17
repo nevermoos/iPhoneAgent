@@ -16,6 +16,8 @@ final class ChatManager: ObservableObject {
     private let toolDispatcher: ToolDispatcher
     private let store: ConversationStore
 
+    private var currentTask: Task<Void, Never>?
+
     private let systemPrompt = "你是完全运行在 iPhone 端侧的本地 AI Agent，所有推理都在设备本地完成，不会上传用户隐私。" +
         "你可以分析用户的本地数据，包括：健康（步数/心率/静息心率/活动能量）、运动与锻炼记录、" +
         "睡眠、地理位置（当前所在城市/坐标）、以及本地照片（场景分类与文字识别）。" +
@@ -45,16 +47,51 @@ final class ChatManager: ObservableObject {
         toolStatus = nil
     }
 
-    func send(_ text: String) async {
+    /// 发送用户消息：追加用户气泡后异步执行一轮对话。
+    func send(_ text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !isProcessing else { return }
 
         isProcessing = true
         toolStatus = nil
-
         append(Message(role: .user, text: trimmed))
 
-        let intent = IntentParser().parse(trimmed)
+        currentTask = Task { await runTurn(userText: trimmed) }
+    }
+
+    /// 取消当前生成（停止按钮）。
+    func cancel() {
+        currentTask?.cancel()
+        currentTask = nil
+        isProcessing = false
+        toolStatus = nil
+        persist()
+    }
+
+    /// 重新生成：移除尾部助手/工具消息，用最后一条用户消息重跑。
+    func regenerate() {
+        guard !isProcessing else { return }
+        var msgs = messages
+        while let last = msgs.last, last.role == .assistant {
+            msgs.removeLast()
+        }
+        guard let userText = msgs.last(where: { $0.role == .user })?.text,
+              !userText.isEmpty else { return }
+        messages = msgs
+        isProcessing = true
+        toolStatus = nil
+        currentTask = Task { await runTurn(userText: userText) }
+    }
+
+    // MARK: - 一轮对话编排
+
+    private func runTurn(userText: String) async {
+        defer {
+            isProcessing = false
+            toolStatus = nil
+        }
+
+        let intent = IntentParser().parse(userText)
         var toolResults: [ToolResult] = []
 
         switch intent {
@@ -64,6 +101,7 @@ final class ChatManager: ObservableObject {
         default:
             do {
                 for try await event in toolDispatcher.dispatch(intent) {
+                    guard !Task.isCancelled else { return }
                     switch event {
                     case .status(let s):
                         toolStatus = s
@@ -75,16 +113,18 @@ final class ChatManager: ObservableObject {
                     }
                 }
             } catch {
+                guard !Task.isCancelled else { return }
                 toolStatus = nil
                 append(Message(role: .assistant, text: "⚠️ 工具执行失败：\(error.localizedDescription)"))
-                finishTurn()
                 return
             }
         }
 
+        guard !Task.isCancelled else { return }
+
         var modelMessages: [ModelMessage] = [
             ModelMessage(role: .system, content: systemPrompt),
-            ModelMessage(role: .user, content: trimmed)
+            ModelMessage(role: .user, content: userText)
         ]
         for r in toolResults {
             modelMessages.append(ModelMessage(role: .tool, content: r.payload ?? r.summary, toolName: r.toolName))
@@ -100,12 +140,19 @@ final class ChatManager: ObservableObject {
                 try? await engine.load()
             }
             for try await chunk in engine.generate(messages: modelMessages, config: ModelConfig()) {
+                guard !Task.isCancelled else { break }
                 if case .text(let s) = chunk {
-                    messages[idx].text += s
+                    // 重新赋值整个数组以触发 @Published，保证流式实时刷新。
+                    var copy = messages
+                    copy[idx].text += s
+                    messages = copy
                 }
             }
         } catch {
-            messages[idx].text += "\n[生成失败：\(error.localizedDescription)]"
+            guard !Task.isCancelled else { return }
+            var copy = messages
+            copy[idx].text += "\n[生成失败：\(error.localizedDescription)]"
+            messages = copy
         }
 
         // 用首条用户消息作为会话标题
@@ -114,7 +161,7 @@ final class ChatManager: ObservableObject {
             session.conversation.title = String(first.text.prefix(20))
         }
 
-        finishTurn()
+        persist()
     }
 
     // MARK: - 内部辅助

@@ -13,13 +13,31 @@ struct ConversationListView: View {
                 Button {
                     onOpen(conv)
                 } label: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(conv.title).font(.headline)
-                        Text(subtitle(for: conv))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                    HStack(spacing: 12) {
+                        Image(systemName: "bubble.left.and.bubble.right.fill")
+                            .foregroundStyle(Theme.accent)
+                            .frame(width: 22)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(conv.title)
+                                .font(.headline)
+                                .foregroundStyle(Theme.textPrimary)
+                            Text(subtitle(for: conv))
+                                .font(.caption)
+                                .foregroundStyle(Theme.textSecondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(Theme.textTertiary)
+                            .font(.footnote)
                     }
+                    .padding(14)
+                    .background(
+                        Theme.surface,
+                        in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+                    )
                 }
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
             }
             .onDelete { indexSet in
                 for i in indexSet {
@@ -29,6 +47,7 @@ struct ConversationListView: View {
                 conversations.remove(atOffsets: indexSet)
             }
         }
+        .listStyle(.plain)
         .navigationTitle("对话")
         .overlay {
             if conversations.isEmpty {

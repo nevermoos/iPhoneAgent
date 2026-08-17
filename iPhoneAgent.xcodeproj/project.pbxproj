@@ -64,6 +64,9 @@
 		1A2B3C4D5E6F708192A3B4C6 /* Services/LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F708192A3B4C5 /* Services/LocationService.swift */; };
 		2B3C4D5E6F708192A3B4C5D7 /* Agent/Tools/LocationTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B3C4D5E6F708192A3B4C5D6 /* Agent/Tools/LocationTool.swift */; };
 		3C4D5E6F708192A3B4C5D6E8 /* UI/PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C4D5E6F708192A3B4C5D6E7 /* UI/PermissionsView.swift */; };
+		E5F60718293A4B5C6D7E8F0A /* Model/AppleOnDeviceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60718293A4B5C6D7E8F0A0B /* Model/AppleOnDeviceEngine.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* UI/GlassPillStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F60718293A4B5C6D /* UI/GlassPillStyle.swift */; };
+		C3D4E5F60718293A4B5C6D7E /* UI/Components/MarkdownText.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5F60718293A4B5C6D7E8F /* UI/Components/MarkdownText.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -138,6 +141,9 @@
 		1A2B3C4D5E6F708192A3B4C5 /* Services/LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/LocationService.swift; sourceTree = "<group>"; };
 		2B3C4D5E6F708192A3B4C5D6 /* Agent/Tools/LocationTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/Tools/LocationTool.swift; sourceTree = "<group>"; };
 		3C4D5E6F708192A3B4C5D6E7 /* UI/PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/PermissionsView.swift; sourceTree = "<group>"; };
+		F60718293A4B5C6D7E8F0A0B /* Model/AppleOnDeviceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/AppleOnDeviceEngine.swift; sourceTree = "<group>"; };
+		B2C3D4E5F60718293A4B5C6D /* UI/GlassPillStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/GlassPillStyle.swift; sourceTree = "<group>"; };
+		D4E5F60718293A4B5C6D7E8F /* UI/Components/MarkdownText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Components/MarkdownText.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -192,10 +198,12 @@
 				7AF3A25F7D6CB06D61B01C74 /* UI/ChatView.swift */,
 				C45FA1DD3A9C8A160A93DE24 /* UI/Components/ComposerBar.swift */,
 				71C844959BD954B99F12DB75 /* UI/Components/MessageBubble.swift */,
+				D4E5F60718293A4B5C6D7E8F /* UI/Components/MarkdownText.swift */,
 				EF07BAF518AE0E7124AE0029 /* UI/Components/ToolCallView.swift */,
 				4ACD3C79EF73A49535608455 /* UI/ContentView.swift */,
 				4143A14E21C5C4664C975BE5 /* UI/ConversationListView.swift */,
 				993FD52FE46E0EFD08D1FC97 /* UI/Theme.swift */,
+				B2C3D4E5F60718293A4B5C6D /* UI/GlassPillStyle.swift */,
 				53079920D0704F17CF3A3106 /* iPhoneAgentApp.swift */,
 				4EEFBE4EE902E42D846C71C0 /* Resources/Assets.xcassets */,
 				F91F043BAB686652EFC9278C /* Resources/Info.plist */,
@@ -205,6 +213,7 @@
 				f0dae90637aead9ac23daf37 /* Model/ModelDownloadManager.swift */,
 				88d2d0065c0c69065c9dd8fd /* Model/ModelManager.swift */,
 				84ba05e263633370a2574682 /* Model/ModelPersistence.swift */,
+				F60718293A4B5C6D7E8F0A0B /* Model/AppleOnDeviceEngine.swift */,
 				9c4a7b880ba6d234aae41ea6 /* UI/SettingsView.swift */,
 				bfa3bcb490b8a441779e5d5f /* UI/ModelCatalogView.swift */,
 				f266564f17d027e5d8331667 /* UI/ModelDownloadRow.swift */,
@@ -382,16 +391,19 @@
 				C282360C442F2A50B9E23123 /* UI/ChatView.swift in Sources */,
 				A1C565B1A74194A62CC7CCDB /* UI/Components/ComposerBar.swift in Sources */,
 				09957955A557DB66243D98A2 /* UI/Components/MessageBubble.swift in Sources */,
+				C3D4E5F60718293A4B5C6D7E /* UI/Components/MarkdownText.swift in Sources */,
 				36ED1B33D1865260359A94FC /* UI/Components/ToolCallView.swift in Sources */,
 				1FD457F83343082221FAA9CC /* UI/ContentView.swift in Sources */,
 				5A577A0077EA0520ACAADE79 /* UI/ConversationListView.swift in Sources */,
 				C18CE7938424938DDB939F2F /* UI/Theme.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* UI/GlassPillStyle.swift in Sources */,
 				527BBE6F47F69F79F2851472 /* iPhoneAgentApp.swift in Sources */,
 				d30efe55236d2a0ef42f21a8 /* Model/ModelTypes.swift in Sources */,
 				9ed88fb1daf1503500b2086d /* Model/ModelCatalog.swift in Sources */,
 				3e09c3755c1ffd64feaf7de2 /* Model/ModelDownloadManager.swift in Sources */,
 				910298167fa00f91f8edcd2b /* Model/ModelManager.swift in Sources */,
 				1e289f0e4062c90218aec822 /* Model/ModelPersistence.swift in Sources */,
+				E5F60718293A4B5C6D7E8F0A /* Model/AppleOnDeviceEngine.swift in Sources */,
 				b4ceca3c9fbca8f71da2248e /* UI/SettingsView.swift in Sources */,
 				14fa91563b8aebd01f240c61 /* UI/ModelCatalogView.swift in Sources */,
 				a1dbbd4637b30fb214d124b4 /* UI/ModelDownloadRow.swift in Sources */,

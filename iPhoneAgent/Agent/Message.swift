@@ -3,7 +3,7 @@
 
 import Foundation
 
-struct Message: Codable, Identifiable, Sendable {
+struct Message: Codable, Identifiable, Equatable, Sendable {
     let id: UUID
     let role: ModelRole
     var text: String
@@ -21,7 +21,7 @@ struct Message: Codable, Identifiable, Sendable {
     }
 }
 
-struct ToolCallInfo: Codable, Sendable {
+struct ToolCallInfo: Codable, Equatable, Sendable {
     let toolName: String
     var status: ToolStatus
     var summary: String?

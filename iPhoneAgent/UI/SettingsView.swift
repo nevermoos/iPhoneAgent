@@ -25,6 +25,24 @@ struct SettingsView: View {
                 }
             }
 
+            Section("推理引擎") {
+                Picker("当前引擎", selection: Binding(
+                    get: { EngineSettings.shared.selected },
+                    set: { EngineSettings.shared.selected = $0 }
+                )) {
+                    ForEach(EngineSelection.allCases) { sel in
+                        Text(sel.displayName).tag(sel)
+                    }
+                }
+                .pickerStyle(.inline)
+
+                if !EngineSettings.shared.appleAvailable {
+                    Text("提示：Apple 端侧模型需要 iOS 26 且开启 Apple Intelligence；当前将回退到演示引擎。")
+                        .font(Theme.fontCaption)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+            }
+
             Section("本地数据") {
                 NavigationLink {
                     PermissionsView()

@@ -4,7 +4,7 @@
 import Foundation
 
 /// 模型消息角色，复用于业务层与模型层。
-enum ModelRole: String, Codable, Sendable {
+enum ModelRole: String, Codable, Equatable, Sendable {
     case system, user, assistant, tool
 }
 

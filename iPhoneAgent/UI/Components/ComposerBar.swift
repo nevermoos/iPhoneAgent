@@ -1,33 +1,50 @@
-// iPhoneAgent · UI Layer · Components
-// 底部输入栏：多行文本框 + 发送按钮。
+// iPhoneAgent · UI Layer
+// 输入条：玻璃药丸 + 发送/停止 FAB。参考 Noema 的 ComposerTextEditor 交互。
 
 import SwiftUI
 
 struct ComposerBar: View {
     @Binding var text: String
     let isProcessing: Bool
-    let onSend: () -> Void
-
-    var body: some View {
-        HStack(spacing: 8) {
-            TextField("输入消息，如：分析我昨天的步数和心率", text: $text, axis: .vertical)
-                .textFieldStyle(.roundedBorder)
-                .disabled(isProcessing)
-                .onSubmit { if canSend { onSend() } }
-
-            Button(action: onSend) {
-                Image(systemName: "arrow.up.circle.fill")
-                    .font(.system(size: 28))
-                    .foregroundStyle(canSend ? Theme.accent : Theme.textSecondary)
-            }
-            .disabled(!canSend)
-        }
-        .padding(.horizontal)
-        .padding(.vertical, 8)
-        .background(Theme.background)
-    }
+    var onSend: () -> Void
+    var onStop: (() -> Void)? = nil
 
     private var canSend: Bool {
-        !isProcessing && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isProcessing
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .bottom, spacing: 8) {
+                TextField("问点什么，或分析你的健康、照片与位置…", text: $text, axis: .vertical)
+                    .padding(10)
+                    .lineLimit(1...5)
+                    .textFieldStyle(.plain)
+
+                Button {
+                    if isProcessing {
+                        onStop?()
+                    } else if canSend {
+                        onSend()
+                    }
+                } label: {
+                    Image(systemName: isProcessing ? "stop.circle.fill" : "arrow.up.circle.fill")
+                        .font(.system(size: 30, weight: .semibold))
+                        .foregroundStyle(
+                            isProcessing
+                                ? Color.orange
+                                : (canSend ? Theme.accent : Color.secondary.opacity(0.5))
+                        )
+                        .contentTransition(.symbolEffect(.replace))
+                }
+                .disabled(!isProcessing && !canSend)
+                .animation(.easeInOut(duration: 0.2), value: isProcessing)
+            }
+            .padding(6)
+            .glassPill(cornerRadius: Theme.radiusLarge)
+        }
+        .padding(.horizontal, Theme.spacing)
+        .padding(.vertical, 8)
+        .background(Theme.background)
     }
 }

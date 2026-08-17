@@ -17,7 +17,10 @@ struct ModelDownloadRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.spacing / 2) {
-            HStack(alignment: .center) {
+            HStack(alignment: .center, spacing: 10) {
+                Image(systemName: "cpu")
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: 22)
                 Text(item.displayName)
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
@@ -59,7 +62,11 @@ struct ModelDownloadRow: View {
                     .foregroundStyle(.red)
             }
         }
-        .padding(.vertical, 4)
+        .padding(14)
+        .background(
+            Theme.surface,
+            in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+        )
     }
 
     @ViewBuilder

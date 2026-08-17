@@ -23,6 +23,7 @@ struct ContentView: View {
                 }
             }
         }
+        .tint(Theme.accent)
         .task { reload() }
     }
 
