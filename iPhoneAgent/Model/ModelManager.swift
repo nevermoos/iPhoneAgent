@@ -159,7 +159,11 @@ import Foundation
         downloaded = next
         enabledModelID = id
         if weightsPath(for: id) != nil {
-            notice = "已启用 \(model.directoryName)。如需真实端侧推理，请确认已开启 ENABLE_GEMMA_MLX 并接入 mlx-swift；否则对话将回退到离线演示引擎。"
+            if isMLXLinked {
+                notice = "已启用 \(model.directoryName)。MLX 已链接，新对话将使用真实端侧推理。"
+            } else {
+                notice = "已启用 \(model.directoryName)。如需真实端侧推理，请在 Xcode 添加 mlx-swift-lm 包并勾选 MLXLLM/MLXLMCommon；否则对话将回退到离线演示引擎。"
+            }
         } else {
             notice = "已启用 \(model.directoryName)，但未找到权重目录，推理时可能会失败，请确认模型文件完整。"
         }

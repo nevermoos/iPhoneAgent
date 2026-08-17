@@ -7,6 +7,11 @@ struct ContentView: View {
     @State private var conversations: [Conversation] = []
     @State private var selection: Conversation?
     @State private var showChat = false
+    @AppStorage("appearance") private var appearanceRaw = AppearanceMode.system.rawValue
+
+    private var appearance: AppearanceMode {
+        AppearanceMode(rawValue: appearanceRaw) ?? .system
+    }
 
     var body: some View {
         NavigationStack {
@@ -24,6 +29,7 @@ struct ContentView: View {
             }
         }
         .tint(Theme.accent)
+        .preferredColorScheme(appearance.colorScheme)
         .task { reload() }
     }
 

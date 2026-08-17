@@ -15,15 +15,15 @@ struct ToolCallView: View {
                     .font(Theme.fontCaption)
                     .foregroundStyle(Theme.textSecondary)
             case .done:
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.success)
                 Text(info.summary ?? "完成")
                     .font(Theme.fontCaption)
                     .foregroundStyle(Theme.textSecondary)
             case .failed:
-                Image(systemName: "exclamationmark.circle.fill").foregroundStyle(.red)
+                Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Theme.danger)
                 Text(info.summary ?? "失败")
                     .font(Theme.fontCaption)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(Theme.danger)
             }
             Spacer(minLength: 0)
         }

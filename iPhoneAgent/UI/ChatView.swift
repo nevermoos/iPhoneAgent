@@ -19,6 +19,9 @@ struct ChatView: View {
 
     private var isEmpty: Bool { manager.messages.isEmpty }
 
+    /// 当前生效引擎状态（用于在 UI 上标注是否为回退/演示）。
+    private var engineStatus: EngineStatus { AppEnvironment.shared.effectiveEngineStatus }
+
     private var lastAssistantIndex: Int? {
         manager.messages.lastIndex(where: { $0.role == .assistant && $0.toolCall == nil })
     }
@@ -82,6 +85,8 @@ struct ChatView: View {
                         .frame(maxWidth: 320)
                 }
 
+                engineStatusChip
+
                 suggestionChips
                 Spacer(minLength: 36)
             }
@@ -120,6 +125,11 @@ struct ChatView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 10) {
+                    if engineStatus.isFallback {
+                        fallbackBanner
+                            .padding(.bottom, 4)
+                            .id("fallback-banner")
+                    }
                     ForEach(Array(manager.messages.enumerated()), id: \.element.id) { index, message in
                         if let info = message.toolCall {
                             ToolCallView(info: info)
@@ -138,6 +148,46 @@ struct ChatView: View {
             }
             .onAppear { scrollProxy = proxy }
         }
+    }
+
+    // MARK: - 引擎状态徽标
+
+    /// 英雄态下的小徽标：实时引擎名 + 状态色点。
+    private var engineStatusChip: some View {
+        HStack(spacing: 6) {
+            Circle()
+                .fill(engineStatus.isFallback ? Theme.warning : Theme.success)
+                .frame(width: 7, height: 7)
+            Text(engineStatus.isFallback ? "演示引擎（回退）" : engineStatus.displayName)
+                .font(Theme.fontCaption)
+                .foregroundStyle(Theme.textSecondary)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(Theme.quietSurface, in: Capsule())
+    }
+
+    /// 转录顶部的回退提示条：点击可跳设置切换引擎。
+    private var fallbackBanner: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(Theme.warning)
+                .font(.caption)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("当前为演示引擎（回退）")
+                    .font(Theme.fontCaption)
+                    .foregroundStyle(Theme.textPrimary)
+                if case .fallback(_, let reason) = engineStatus {
+                    Text(reason)
+                        .font(Theme.fontCaption2)
+                        .foregroundStyle(Theme.textTertiary)
+                        .lineLimit(2)
+                }
+            }
+            Spacer()
+        }
+        .padding(10)
+        .cardSurface(cornerRadius: Theme.radiusControl)
     }
 
     // MARK: - 行为

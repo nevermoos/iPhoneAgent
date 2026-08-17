@@ -32,7 +32,7 @@ struct ComposerBar: View {
                         .font(.system(size: 30, weight: .semibold))
                         .foregroundStyle(
                             isProcessing
-                                ? Color.orange
+                                ? Theme.warning
                                 : (canSend ? Theme.accent : Color.secondary.opacity(0.5))
                         )
                         .contentTransition(.symbolEffect(.replace))

@@ -21,7 +21,7 @@ struct MessageBubble: View {
                     .foregroundStyle(Theme.textOnUserBubble)
                     .padding(12)
                     .background(
-                        Theme.bubbleUser,
+                        Theme.accentGradient,
                         in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                     )
                     .frame(maxWidth: maxWidth, alignment: .trailing)
@@ -41,6 +41,10 @@ struct MessageBubble: View {
                     Theme.bubbleAssistant,
                     in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                 )
+                .overlay(
+                    RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+                        .stroke(Theme.hairline, lineWidth: 0.8)
+                )
                 .frame(maxWidth: maxWidth, alignment: .leading)
                 Spacer(minLength: 0)
             }
@@ -48,8 +52,9 @@ struct MessageBubble: View {
     }
 }
 
-/// 打字指示器：三个跳动的小圆点。
+/// 打字指示器：三个跳动的小圆点（reduce-motion 下静止低饱和小点）。
 struct TypingIndicator: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase = 0
     private let timer = Timer.publish(every: 0.4, on: .main, in: .common).autoconnect()
 
@@ -59,9 +64,9 @@ struct TypingIndicator: View {
                 Capsule()
                     .fill(Theme.textTertiary)
                     .frame(width: 7, height: 7)
-                    .scaleEffect(phase == i ? 1 : 0.6)
-                    .opacity(phase == i ? 1 : 0.4)
-                    .animation(.easeInOut(duration: 0.4), value: phase)
+                    .scaleEffect(reduceMotion ? 0.8 : (phase == i ? 1 : 0.6))
+                    .opacity(reduceMotion ? 0.6 : (phase == i ? 1 : 0.4))
+                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.4), value: phase)
             }
         }
         .padding(4)
@@ -69,8 +74,9 @@ struct TypingIndicator: View {
     }
 }
 
-/// 流式光标：闪烁的竖块。
+/// 流式光标：闪烁的竖块（reduce-motion 下常显）。
 struct StreamingCursor: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var on = true
     private let timer = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
 
@@ -78,7 +84,7 @@ struct StreamingCursor: View {
         Text("▍")
             .font(.system(size: 14, weight: .medium))
             .foregroundStyle(Theme.accent)
-            .opacity(on ? 1 : 0)
+            .opacity(reduceMotion ? 0.7 : (on ? 1 : 0))
             .onReceive(timer) { _ in on.toggle() }
     }
 }

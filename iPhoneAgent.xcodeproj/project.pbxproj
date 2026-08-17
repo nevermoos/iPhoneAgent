@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A4B5C6D7E8F9A0B1C2D3E4F5 /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */; };
+		A5B6C7D8E9F0A1B2C3D4E5F6 /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */; };
 		09957955A557DB66243D98A2 /* UI/Components/MessageBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C844959BD954B99F12DB75 /* UI/Components/MessageBubble.swift */; };
 		0E88C28294477A2E2B41AFD5 /* ModelEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7F0FF2BFFF62CCA97D1B605 /* ModelEngineTests.swift */; };
 		1444D0DBDD21078A55903958 /* Agent/ToolDispatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4436AEC18656C5D9C7CDDA /* Agent/ToolDispatcher.swift */; };
@@ -151,6 +153,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A4B5C6D7E8F9A0B1C2D3E4F5 /* MLXLLM in Frameworks */,
+				A5B6C7D8E9F0A1B2C3D4E5F6 /* MLXLMCommon in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -274,6 +278,10 @@
 			dependencies = (
 			);
 			name = iPhoneAgent;
+			packageProductDependencies = (
+				A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */,
+				A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */,
+			);
 			productName = iPhoneAgent;
 			productReference = 9FEDD26E5C3CE5042CD1C860 /* iPhoneAgent.app */;
 			productType = "com.apple.product-type.application";
@@ -319,6 +327,9 @@
 				"zh-Hans",
 			);
 			mainGroup = ADCF10F76EBF2A74473E9DC4;
+			packageReferences = (
+				A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */,
+			);
 			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -672,6 +683,28 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+/* Begin XCRemoteSwiftPackageReference section */
+		A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ml-explore/mlx-swift-lm";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+/* Begin XCSwiftPackageProductDependency section */
+		A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXLLM;
+		};
+		A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXLMCommon;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B1402820E55A6D9A95B2855D /* Project object */;
 }
