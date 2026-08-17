@@ -2,33 +2,39 @@
 // MLX 本地推理引擎：基于 mlx-swift 生态（ml-explore/mlx-swift-lm）在 Apple 芯片上
 // 跑本地 MLX 格式权重（Gemma / Qwen / Llama 等 4-bit 量化模型），流式生成。
 //
-// ── 接入方式（需在 Xcode 本地完成，本环境无法验证编译）──────────────────────
-//  1) File > Add Package Dependencies… 添加
-//     https://github.com/ml-explore/mlx-swift-lm  （版本 ≥ 0.31.6 系列 / main）
-//     该包会传递依赖 ml-explore/mlx-swift（提供 MLX）。
-//  2) 将 MLXLLM、MLXLMCommon 两个产品勾选到 iPhoneAgent target。
-//     （project.pbxproj 已预先写入该 SPM 包引用与产品依赖，见接线说明。）
-//  3) 下载一个 MLX 4bit 模型（如 mlx-community/gemma-2-2b-it-4bit）到
-//     Documents/models/<id>/ 目录，或用工程内的模型目录页下载。
+// ── 接入方式（已写入 project.pbxproj，Xcode 打开即解析）──────────────────────
+//   project.pbxproj 已写入 SPM 包引用：
+//     • ml-explore/mlx-swift-lm  → 产品 MLXLLM、MLXLMCommon
+//     • huggingface/swift-transformers → 产品 Tokenizers（提供本地词元加载器）
+//   确认 iPhoneAgent target 已勾选 MLXLLM / MLXLMCommon / Tokenizers 三个 Framework。
 //
-// ── 兜底行为 ──────────────────────────────────────────────────────────────
-//  当包未链接时，`canImport(MLXLLM)` 为 false，本文件退化为抛出 engineUnavailable
-//  的桩，保证空克隆即可编译运行；包链接后即为真实流式推理。
+// ── 本地词元（Tokenizer）加载 ──────────────────────────────────────────────
+//   mlx-swift-lm 的 loadContainer 需要一个具体 TokenizerLoader。本文件用
+//   swift-transformers 的 AutoTokenizer 实现 SwiftTransformersTokenizerLoader，
+//   把本地目录中的 tokenizer.json / tokenizer_config.json 读成词元器并桥接到
+//   MLXLMCommon.Tokenizer 协议，无需私有 fork 或额外下载器。
 //
-// API 参考 Noema 的 MLXBridge（LLMModelFactory.shared.loadContainer +
-// MLXLMCommon.generate + generation.chunk 流式），与 mlx-swift-lm 官方示例一致。
+// ── 兜底行为 ───────────────────────────────────────────────────────────────
+//   当包未链接时，canImport(MLXLLM) 为 false，本文件退化为抛出 engineUnavailable
+//   的桩，保证空克隆即可编译运行；包链接后即为真实流式推理。
+//
+// API 严格对齐当前 mlx-swift-lm（main）：
+//   LLMModelFactory.shared.loadContainer(from:using:) → ModelContainer
+//   container.prepare(input:) → LMInput
+//   container.generate(input:parameters:) → AsyncStream<Generation>
+//   switch generation { case .chunk(let text): ... }
 
 import Foundation
 
-#if canImport(MLXLLM) && canImport(MLXLMCommon)
+#if canImport(MLXLLM) && canImport(MLXLMCommon) && canImport(Tokenizers)
 import MLXLLM
 import MLXLMCommon
+import Tokenizers
 #endif
 
 /// 运行时探测 mlx-swift 是否已链接（编译期 canImport 决定，常量）。
-/// 只检查本引擎直接 import 的两个产品；MLX 由 mlx-swift-lm 传递依赖提供。
 var isMLXLinked: Bool {
-    #if canImport(MLXLLM) && canImport(MLXLMCommon)
+    #if canImport(MLXLLM) && canImport(MLXLMCommon) && canImport(Tokenizers)
     return true
     #else
     return false
@@ -66,7 +72,7 @@ struct GemmaMLXEngine: LocalModelEngine {
         }
     }
 
-    #if canImport(MLXLLM) && canImport(MLXLMCommon)
+    #if canImport(MLXLLM) && canImport(MLXLMCommon) && canImport(Tokenizers)
 
     func isReady() async -> Bool {
         await MLXRuntimeCache.shared.isLoaded(path: resolvedURL()?.path)
@@ -86,28 +92,28 @@ struct GemmaMLXEngine: LocalModelEngine {
             let task = Task {
                 do {
                     let container = try await MLXRuntimeCache.shared.container()
-                    let turns = Self.chatTurns(from: messages)
+                    let chat = Self.chatMessages(from: messages)
+
+                    let userInput = UserInput(chat: chat)
+                    let prepared = try await container.prepare(input: userInput)
 
                     var parameters = GenerateParameters()
                     parameters.temperature = Float(config.temperature)
                     parameters.topP = 0.9
+                    parameters.maxTokens = config.maxTokens
 
-                    try await container.perform { (context: ModelContext) in
-                        let userInput = UserInput(chat: turns)
-                        let input = try await context.processor.prepare(input: userInput)
-                        let stream = try MLXLMCommon.generate(
-                            input: input,
-                            parameters: parameters,
-                            context: context
-                        )
-                        var produced = 0
-                        for await generation in stream {
-                            if Task.isCancelled { break }
-                            if let chunk = generation.chunk {
-                                continuation.yield(.text(chunk))
-                                produced += 1
-                                if produced >= config.maxTokens { break }
+                    let stream = try await container.generate(input: prepared, parameters: parameters)
+
+                    for await generation in stream {
+                        if Task.isCancelled { break }
+                        switch generation {
+                        case .chunk(let text):
+                            let piece = String(text)
+                            if !piece.isEmpty {
+                                continuation.yield(.text(piece))
                             }
+                        case .info, .toolCall, .rejectedToolCall:
+                            break
                         }
                     }
                     continuation.yield(.done)
@@ -122,18 +128,18 @@ struct GemmaMLXEngine: LocalModelEngine {
         }
     }
 
-    /// 将本工程的 ModelMessage 映射为 MLXLMCommon.ChatTurn。
-    static func chatTurns(from messages: [ModelMessage]) -> [ChatTurn] {
+    /// 将本工程的 ModelMessage 映射为 MLXLMCommon.Chat.Message。
+    static func chatMessages(from messages: [ModelMessage]) -> [Chat.Message] {
         messages.map { m in
             switch m.role {
             case .system:
-                return ChatTurn(role: .system, content: m.content)
+                return Chat.Message.system(m.content)
             case .user:
-                return ChatTurn(role: .user, content: m.content)
+                return Chat.Message.user(m.content)
             case .assistant:
-                return ChatTurn(role: .assistant, content: m.content)
+                return Chat.Message.assistant(m.content)
             case .tool:
-                return ChatTurn(role: .user, content: "工具（\(m.toolName ?? "tool")）返回：\n\(m.content)")
+                return Chat.Message.tool(m.content)
             }
         }
     }
@@ -145,7 +151,8 @@ struct GemmaMLXEngine: LocalModelEngine {
     func load() async throws {
         throw AgentError.engineUnavailable(
             "MLX 本地引擎未启用：尚未链接 mlx-swift-lm 包。请在 Xcode 添加 "
-            "https://github.com/ml-explore/mlx-swift-lm 并勾选 MLXLLM/MLXLMCommon。"
+            "ml-explore/mlx-swift-lm 与 huggingface/swift-transformers 并勾选 "
+            "MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
         )
     }
 
@@ -159,31 +166,79 @@ struct GemmaMLXEngine: LocalModelEngine {
     #endif
 }
 
+// MARK: - 本地词元加载器（桥接 swift-transformers → MLXLMCommon）
+
+#if canImport(MLXLLM) && canImport(MLXLMCommon) && canImport(Tokenizers)
+
+/// 用 swift-transformers 的 AutoTokenizer 从本地模型目录加载词元器，
+/// 并桥接到 MLXLMCommon.Tokenizer 协议。
+private struct SwiftTransformersTokenizerLoader: TokenizerLoader {
+    func load(from directory: URL) async throws -> any Tokenizer {
+        let base: any Tokenizers.Tokenizer = try await AutoTokenizer.from(modelFolder: directory)
+        return TokenizerShim(base)
+    }
+}
+
+/// 把 swift-transformers.Tokenizer 转发给 MLXLMCommon.Tokenizer。
+private struct TokenizerShim: MLXLMCommon.Tokenizer {
+    let base: any Tokenizers.Tokenizer
+
+    func encode(text: String, addSpecialTokens: Bool) -> [Int] {
+        base.encode(text: text, addSpecialTokens: addSpecialTokens)
+    }
+
+    func decode(tokenIds: [Int], skipSpecialTokens: Bool) -> String {
+        base.decode(tokens: tokenIds, skipSpecialTokens: skipSpecialTokens)
+    }
+
+    func convertTokenToId(_ token: String) -> Int? {
+        base.convertTokenToId(token)
+    }
+
+    func convertIdToToken(_ id: Int) -> String? {
+        base.convertIdToToken(id)
+    }
+
+    var bosToken: String? { base.bosToken }
+    var eosToken: String? { base.eosToken }
+    var unknownToken: String? { base.unknownToken }
+
+    func applyChatTemplate(
+        messages: [[String: any Sendable]],
+        tools: [[String: any Sendable]]?,
+        additionalContext: [String: any Sendable]?
+    ) throws -> [Int] {
+        try base.applyChatTemplate(messages: messages, tools: nil, additionalContext: additionalContext)
+    }
+}
+
+#endif
+
 // MARK: - 运行时缓存（actor，线程安全）
 
-#if canImport(MLXLLM) && canImport(MLXLMCommon)
+#if canImport(MLXLLM) && canImport(MLXLMCommon) && canImport(Tokenizers)
 /// 持有已加载的 ModelContainer，跨轮次复用，避免每轮重建模型。
 private actor MLXRuntimeCache {
     static let shared = MLXRuntimeCache()
 
-    private var container: ModelContainer?
+    private var heldContainer: ModelContainer?
     private var loadedPath: String?
 
     func isLoaded(path: String?) -> Bool {
         guard let path else { return false }
-        return loadedPath == path && container != nil
+        return loadedPath == path && heldContainer != nil
     }
 
     func load(at url: URL) async throws {
-        if let container, loadedPath == url.path {
+        if let heldContainer, loadedPath == url.path {
             return // 已加载同一路径
         }
         do {
-            let configuration = ModelConfiguration(directory: url)
             let container = try await LLMModelFactory.shared.loadContainer(
-                configuration: configuration
+                from: url,
+                using: SwiftTransformersTokenizerLoader()
             )
-            self.container = container
+            self.heldContainer = container
             self.loadedPath = url.path
         } catch {
             throw AgentError.modelLoadFailed("MLX 模型加载失败：\(error.localizedDescription)")
@@ -191,8 +246,8 @@ private actor MLXRuntimeCache {
     }
 
     func container() async throws -> ModelContainer {
-        guard let container else { throw AgentError.modelNotReady }
-        return container
+        guard let heldContainer else { throw AgentError.modelNotReady }
+        return heldContainer
     }
 }
 #else
@@ -203,7 +258,8 @@ private actor MLXRuntimeCache {
     func load(at url: URL) async throws {
         throw AgentError.engineUnavailable(
             "MLX 本地引擎未启用：尚未链接 mlx-swift-lm 包。请在 Xcode 添加 "
-            "https://github.com/ml-explore/mlx-swift-lm 并勾选 MLXLLM/MLXLMCommon。"
+            "ml-explore/mlx-swift-lm 与 huggingface/swift-transformers 并勾选 "
+            "MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
         )
     }
 }
