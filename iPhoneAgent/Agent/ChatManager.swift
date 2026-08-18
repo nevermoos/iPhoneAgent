@@ -12,9 +12,16 @@ final class ChatManager: ObservableObject {
     @Published var toolStatus: String?
 
     let session: AgentSession
-    private let engine: LocalModelEngine
+    /// 注入的引擎（测试用）。生产环境每次对话动态解析 AppEnvironment.shared.currentEngine，
+    /// 这样启用/切换模型后已有对话也能立即用上新引擎，无需重建 ChatManager。
+    private let injectedEngine: LocalModelEngine?
     private let toolDispatcher: ToolDispatcher
     private let store: ConversationStore
+
+    /// 当前轮次实际使用的引擎：优先动态解析，测试注入时用注入的。
+    private var engine: LocalModelEngine {
+        injectedEngine ?? AppEnvironment.shared.currentEngine
+    }
 
     private var currentTask: Task<Void, Never>?
 
@@ -25,10 +32,10 @@ final class ChatManager: ObservableObject {
         "你必须严格基于这些真实数据给出简洁、友好、负责任的结论，绝不编造数据；" +
         "对于常规闲聊，你正常回答即可。"
 
-    init(session: AgentSession, engine: LocalModelEngine,
+    init(session: AgentSession, engine: LocalModelEngine? = nil,
          toolDispatcher: ToolDispatcher, store: ConversationStore) {
         self.session = session
-        self.engine = engine
+        self.injectedEngine = engine
         self.toolDispatcher = toolDispatcher
         self.store = store
         self.messages = session.conversation.messages
@@ -135,11 +142,15 @@ final class ChatManager: ObservableObject {
         let idx = messages.count - 1
 
         do {
-            // 保证引擎就绪（Mock 的 isReady 恒 true → load 不会被调用，无副作用）
-            if !(await engine.isReady()) {
-                try? await engine.load()
+            // 每轮解析一次引擎引用，保证 isReady/load/generate 用同一个引擎实例。
+            let activeEngine = engine
+            // 保证引擎就绪（Mock 的 isReady 恒 true → load 不会被调用，无副作用）。
+            // 用 try 而非 try?，让加载失败的真实原因能被 catch 捕获并展示给用户，
+            // 而不是在后续 generate 时只看到"模型尚未就绪"。
+            if !(await activeEngine.isReady()) {
+                try await activeEngine.load()
             }
-            for try await chunk in engine.generate(messages: modelMessages, config: ModelConfig()) {
+            for try await chunk in activeEngine.generate(messages: modelMessages, config: ModelConfig()) {
                 guard !Task.isCancelled else { break }
                 if case .text(let s) = chunk {
                     // 重新赋值整个数组以触发 @Published，保证流式实时刷新。

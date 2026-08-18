@@ -97,7 +97,9 @@ final class AppEnvironment {
 
     private func makeManager(conversation: Conversation) -> ChatManager {
         let session = AgentSession(conversation: conversation)
-        let cm = ChatManager(session: session, engine: currentEngine,
+        // engine 不再固定注入：ChatManager 每轮对话动态解析 currentEngine，
+        // 这样启用/切换模型后已有对话也能立即用上新引擎。
+        let cm = ChatManager(session: session, engine: nil,
                              toolDispatcher: dispatcher, store: store)
         session.chatManager = cm
         managers[conversation.id] = cm
