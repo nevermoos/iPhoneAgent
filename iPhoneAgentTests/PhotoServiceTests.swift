@@ -32,7 +32,7 @@ final class PhotoServiceTests: XCTestCase {
 
     /// 校验照片流程依赖的“今天”区间构造正确（与 PhotoTool 共享逻辑）。
     func testTodayIntervalIsOneDay() {
-        let iv = DateIntervalSpec.interval(for: .today)
+        let iv = DateSpec.today.toInterval()
         XCTAssertGreaterThan(iv.duration, 0)
         XCTAssertLessThanOrEqual(iv.duration, 86400 + 2)
         XCTAssertLessThan(iv.start, iv.end)

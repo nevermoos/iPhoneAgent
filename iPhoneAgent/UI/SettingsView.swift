@@ -106,11 +106,11 @@ struct SettingsView: View {
 
             Section("外观") {
                 Picker("配色", selection: Binding(
-                    get: { appearance },
-                    set: { appearance = $0 }
+                    get: { appearanceRaw },
+                    set: { appearanceRaw = $0 }
                 )) {
                     ForEach(AppearanceMode.allCases) { mode in
-                        Text(mode.displayName).tag(mode)
+                        Text(mode.displayName).tag(mode.rawValue)
                     }
                 }
                 .pickerStyle(.segmented)

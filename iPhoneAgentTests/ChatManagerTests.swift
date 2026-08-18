@@ -69,7 +69,8 @@ final class ChatManagerTests: XCTestCase {
         let dispatcher = ToolDispatcher(
             health: MockHealthService(),
             photo: MockPhotoService(),
-            vision: MockVisionService()
+            vision: MockVisionService(),
+            location: MockLocationService()
         )
         let store = ConversationStore(directory: tempDir())
         let session = AgentSession(conversation: Conversation(title: "新对话"))

@@ -11,7 +11,7 @@ enum HealthMetric: String, Sendable, Codable, CaseIterable {
 }
 
 /// 用户意图。
-enum AgentIntent: Sendable, Codable {
+enum AgentIntent: Sendable, Codable, Equatable {
     case analyzeHealth(metrics: Set<HealthMetric>, date: DateSpec)
     case analyzeExercise(date: DateSpec)
     case analyzeSleep(date: DateSpec)

@@ -150,9 +150,7 @@ struct GemmaMLXEngine: LocalModelEngine {
 
     func load() async throws {
         throw AgentError.engineUnavailable(
-            "MLX 本地引擎未启用：尚未链接 mlx-swift-lm 包。请在 Xcode 添加 "
-            "ml-explore/mlx-swift-lm 与 huggingface/swift-transformers 并勾选 "
-            "MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
+            "MLX 本地引擎未启用：尚未链接 mlx-swift-lm 包。请在 Xcode 添加 ml-explore/mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
         )
     }
 
@@ -173,9 +171,9 @@ struct GemmaMLXEngine: LocalModelEngine {
 /// 用 swift-transformers 的 AutoTokenizer 从本地模型目录加载词元器，
 /// 并桥接到 MLXLMCommon.Tokenizer 协议。
 private struct SwiftTransformersTokenizerLoader: TokenizerLoader {
-    func load(from directory: URL) async throws -> any Tokenizer {
+    func load(from directory: URL) async throws -> any MLXLMCommon.Tokenizer {
         let base: any Tokenizers.Tokenizer = try await AutoTokenizer.from(modelFolder: directory)
-        return TokenizerShim(base)
+        return TokenizerShim(base: base)
     }
 }
 
@@ -257,9 +255,7 @@ private actor MLXRuntimeCache {
     func isLoaded(path: String?) -> Bool { false }
     func load(at url: URL) async throws {
         throw AgentError.engineUnavailable(
-            "MLX 本地引擎未启用：尚未链接 mlx-swift-lm 包。请在 Xcode 添加 "
-            "ml-explore/mlx-swift-lm 与 huggingface/swift-transformers 并勾选 "
-            "MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
+            "MLX 本地引擎未启用：尚未链接 mlx-swift-lm 包。请在 Xcode 添加 ml-explore/mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
         )
     }
 }

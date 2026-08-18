@@ -51,3 +51,11 @@ final class MockVisionService: VisionServicing, @unchecked Sendable {
     func classifyScene(imageData: Data) async throws -> [SceneClassification] { classifications }
     func recognizeText(imageData: Data) async throws -> [String] { [] }
 }
+
+final class MockLocationService: LocationServicing, @unchecked Sendable {
+    var placeToReturn = LocationSnapshot(place: "北京市", latitude: 39.9042, longitude: 116.4074, authStatus: "authorizedWhenInUse")
+    var authorizeCalled = false
+
+    func requestAuthorization() async throws { authorizeCalled = true }
+    func fetchCurrentPlace() async throws -> LocationSnapshot { placeToReturn }
+}

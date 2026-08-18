@@ -108,7 +108,7 @@ enum AppMotion {
     }
     /// 流式过渡：用于消息追加/滚动。
     static func streaming(reduceMotion: Bool = false) -> Animation {
-        reduceMotion ? nil : .easeOut(duration: 0.25)
+        reduceMotion ? .easeInOut(duration: 0.001) : .easeOut(duration: 0.25)
     }
 }
 

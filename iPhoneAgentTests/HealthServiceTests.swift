@@ -22,7 +22,7 @@ final class HealthServiceTests: XCTestCase {
 
     /// 验证 fetch 前使用的“昨天”区间构造正确（与 HealthTool 共享逻辑）。
     func testYesterdayIntervalCoversPreviousDay() {
-        let iv = DateIntervalSpec.interval(for: .yesterday)
+        let iv = DateSpec.yesterday.toInterval()
         let cal = Calendar.current
         XCTAssertEqual(cal.component(.day, from: iv.start),
                        cal.component(.day, from: iv.end) - 1,
