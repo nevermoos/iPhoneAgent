@@ -1,24 +1,42 @@
 // iPhoneAgent · Model Layer
 // Apple Foundation Models 端侧引擎（iOS 26+，零权重、无需子模块）。
 // 仅当 SDK 含 FoundationModels 框架时才编译；旧 SDK 下整文件被排除，
-// makeAppleOnDeviceEngineIfAvailable() 恒返回 nil，引擎自动回退 Mock。
+// makeAppleOnDeviceEngineIfAvailable() 恒返回 nil。
 // 流式实现参考 Noema 的 AFMLLMClient。
 
 import Foundation
 
-/// 运行时可选推理引擎。
-enum EngineSelection: String, CaseIterable, Identifiable {
-    case apple = "apple"
-    case gemma = "gemma"
-    case mock = "mock"
+/// 当前激活的推理引擎：设备内置的 Apple 端侧模型，或某个已下载并启用的本地模型。
+/// 不再提供「演示引擎」：应用只运行真实端侧推理；若未配置任何可用引擎，
+/// 由 AppEnvironment 解析为「不可用」并提示用户下载本地模型。
+enum ActiveEngine: Identifiable, Hashable {
+    case apple
+    case local(modelID: String)
 
     var id: String { rawValue }
 
+    var rawValue: String {
+        switch self {
+        case .apple: return "apple"
+        case .local(let id): return "local:\(id)"
+        }
+    }
+
+    init?(rawValue: String) {
+        if rawValue == "apple" {
+            self = .apple
+        } else if rawValue.hasPrefix("local:") {
+            self = .local(modelID: String(rawValue.dropFirst("local:".count)))
+        } else {
+            return nil
+        }
+    }
+
+    /// 用于「推理引擎」选择列表的兜底展示名（实际列表项使用各本地模型的名字）。
     var displayName: String {
         switch self {
         case .apple: return "Apple 端侧模型（设备内置）"
-        case .gemma: return "Gemma 4 本地模型"
-        case .mock: return "演示引擎（Mock）"
+        case .local: return "已下载的本地模型"
         }
     }
 }
@@ -27,12 +45,13 @@ enum EngineSelection: String, CaseIterable, Identifiable {
 @MainActor
 final class EngineSettings {
     static let shared = EngineSettings()
-    private let key = "com.iPhoneAgent.engineSelection"
+    private let key = "com.iPhoneAgent.activeEngine"
 
-    var selected: EngineSelection {
+    /// 当前激活引擎，默认 Apple（若设备不支持，UI 会提示改用本地模型）。
+    var active: ActiveEngine {
         get {
             let raw = UserDefaults.standard.string(forKey: key) ?? ""
-            return EngineSelection(rawValue: raw) ?? .apple
+            return ActiveEngine(rawValue: raw) ?? .apple
         }
         set { UserDefaults.standard.set(newValue.rawValue, forKey: key) }
     }

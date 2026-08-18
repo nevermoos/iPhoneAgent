@@ -125,7 +125,7 @@ struct ChatView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 10) {
-                    if engineStatus.isFallback {
+                    if !engineStatus.isOperational {
                         fallbackBanner
                             .padding(.bottom, 4)
                             .id("fallback-banner")
@@ -156,9 +156,9 @@ struct ChatView: View {
     private var engineStatusChip: some View {
         HStack(spacing: 6) {
             Circle()
-                .fill(engineStatus.isFallback ? Theme.warning : Theme.success)
+                .fill(engineStatus.isOperational ? Theme.success : Theme.warning)
                 .frame(width: 7, height: 7)
-            Text(engineStatus.isFallback ? "演示引擎（回退）" : engineStatus.displayName)
+            Text(engineStatus.displayName)
                 .font(Theme.fontCaption)
                 .foregroundStyle(Theme.textSecondary)
         }
@@ -167,17 +167,17 @@ struct ChatView: View {
         .background(Theme.quietSurface, in: Capsule())
     }
 
-    /// 转录顶部的回退提示条：点击可跳设置切换引擎。
+    /// 转录顶部的引擎提示条：当引擎不可用时提示用户（点击可跳设置切换引擎）。
     private var fallbackBanner: some View {
         HStack(spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(Theme.warning)
                 .font(.caption)
             VStack(alignment: .leading, spacing: 2) {
-                Text("当前为演示引擎（回退）")
+                Text(engineStatus.displayName)
                     .font(Theme.fontCaption)
                     .foregroundStyle(Theme.textPrimary)
-                if case .fallback(_, let reason) = engineStatus {
+                if let reason = engineStatus.reason {
                     Text(reason)
                         .font(Theme.fontCaption2)
                         .foregroundStyle(Theme.textTertiary)

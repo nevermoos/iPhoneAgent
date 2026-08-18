@@ -9,6 +9,7 @@ struct DownloadedModelsView: View {
     // 导致导航/重渲染时已下载列表的发布更新不可靠，表现为模型“消失”）。
     @ObservedObject var model = AppEnvironment.shared.modelManager
     @State private var errorMessage: String?
+    @State private var pendingDelete: DownloadedModel?
 
     private static let byteFormatter: ByteCountFormatter = {
         let f = ByteCountFormatter()
@@ -22,12 +23,12 @@ struct DownloadedModelsView: View {
                 HStack {
                     Text("引擎")
                     Spacer()
-                    Text(EngineSettings.shared.selected.displayName)
+                    Text(AppEnvironment.shared.effectiveEngineStatus.displayName)
                         .foregroundStyle(Theme.textSecondary)
                 }
                 if !EngineSettings.shared.appleAvailable,
-                   EngineSettings.shared.selected == .apple {
-                    Text("当前设备不支持 Apple 端侧模型，已自动回退到演示引擎。")
+                   EngineSettings.shared.active == .apple {
+                    Text("当前设备不支持 Apple 端侧模型，请选择一个已下载的本地模型作为推理引擎。")
                         .font(Theme.fontCaption)
                         .foregroundStyle(Theme.textSecondary)
                 } else if let notice = model.notice {
@@ -44,7 +45,7 @@ struct DownloadedModelsView: View {
                         .foregroundStyle(Theme.textSecondary)
                 }
                 ForEach(model.downloaded) { dm in
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Image(systemName: "internaldrive")
                                 .foregroundStyle(Theme.accent)
@@ -54,7 +55,8 @@ struct DownloadedModelsView: View {
                                 .foregroundStyle(Theme.textPrimary)
                             Spacer()
                             if dm.isEnabled {
-                                Image(systemName: "checkmark.circle.fill")
+                Label("已启用", systemImage: "checkmark.circle.fill")
+                                    .font(Theme.fontCaption)
                                     .foregroundStyle(Theme.accent)
                             }
                         }
@@ -62,19 +64,37 @@ struct DownloadedModelsView: View {
                             .font(Theme.fontCaption)
                             .foregroundStyle(Theme.textSecondary)
 
+                        // 启用 / 禁用 与 删除 分两行，避免误触删除。
                         HStack(spacing: Theme.spacing) {
                             if dm.isEnabled {
-                                Button("已启用") { model.disable(dm.id) }
-                                    .foregroundStyle(Theme.accent)
+                                Button {
+                                    model.disable(dm.id)
+                                } label: {
+                                    Label("禁用", systemImage: "stop.circle")
+                                        .frame(maxWidth: .infinity)
+                                }
+                                .buttonStyle(.bordered)
+                                .tint(Theme.textSecondary)
                             } else {
-                                Button("启用") {
+                                Button {
                                     do { try model.enable(dm.id) }
                                     catch { errorMessage = error.localizedDescription }
+                                } label: {
+                                    Label("启用", systemImage: "play.circle.fill")
+                                        .frame(maxWidth: .infinity)
                                 }
-                                .foregroundStyle(Theme.accent)
+                                .buttonStyle(.borderedProminent)
+                                .tint(Theme.accent)
                             }
-                            Button("删除", role: .destructive) { try? model.delete(dm.id) }
                         }
+
+                        Button(role: .destructive) {
+                            pendingDelete = dm
+                        } label: {
+                            Label("删除模型", systemImage: "trash")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
                     }
                     .padding(14)
                     .background(
@@ -93,6 +113,21 @@ struct DownloadedModelsView: View {
             Button("确定", role: .cancel) { errorMessage = nil }
         } message: {
             Text(errorMessage ?? "")
+        }
+        .alert("删除模型", isPresented: Binding(get: { pendingDelete != nil },
+                                                set: { if !$0 { pendingDelete = nil } })) {
+            Button("取消", role: .cancel) { pendingDelete = nil }
+            Button("删除", role: .destructive) {
+                if let dm = pendingDelete {
+                    do { try model.delete(dm.id) }
+                    catch { errorMessage = error.localizedDescription }
+                }
+                pendingDelete = nil
+            }
+        } message: {
+            if let dm = pendingDelete {
+                Text("确定要删除「\(dm.directoryName)」吗？删除后需要重新下载。")
+            }
         }
     }
 }

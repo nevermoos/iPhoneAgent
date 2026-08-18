@@ -10,7 +10,7 @@ import Foundation
     @Published private(set) var progress: [String: DownloadProgress] = [:]
     @Published private(set) var downloaded: [DownloadedModel] = []
     @Published private(set) var enabledModelID: String?
-    @Published private(set) var engineDisplayName: String = MockModelEngine().displayName
+    @Published private(set) var engineDisplayName: String = "未启用本地模型"
     @Published var notice: String?
 
     let downloader: ModelDownloading
@@ -32,7 +32,7 @@ import Foundation
                 .appendingPathComponent("models", isDirectory: true)
             ?? fileManager.temporaryDirectory.appendingPathComponent("models")
         self.modelsRoot = root
-        self.engineDisplayName = MockModelEngine().displayName
+        self.engineDisplayName = "未启用本地模型"
         self.loadPersisted()
         self.syncEngineLabel()
     }
@@ -146,26 +146,27 @@ import Foundation
     // MARK: - 启用 / 禁用
 
     func enable(_ id: String) throws {
+        // 启用操作只应改变"启用标记"，绝不允许删除/移除任何已下载模型。
+        // 只要模型在 downloaded 列表里就照常启用；权重目录缺失或 MLX 未链接
+        // 只在 notice 中提示，真正的加载错误推迟到推理时再报，杜绝"启用=删除"的观感。
         guard let model = downloaded.first(where: { $0.id == id }) else {
+            // 列表里没有该模型（理论上 UI 不会触发，因为按钮只对 downloaded 里的模型渲染）。
+            // 此处仍抛错以便上层感知，但绝不会删除任何文件。
             throw AgentError.invalidArgument("模型 \(id) 不存在或未下载")
         }
-        // 关键修正：启用操作只应改变“启用标记”，绝不允许删除/移除任何已下载模型。
-        // 之前若权重目录校验失败会直接 throw，用户在 UI 上看到报错、又觉得模型“没了”，
-        // 误以为启用把模型删掉了。这里改为：只要模型在 downloaded 列表里就照常启用，
-        // 即使权重目录暂时不可见也只给出警告，真正的加载错误推迟到推理时再报。
-        if enabledModelID == id { return }
+        if enabledModelID == id { return }   // 已启用，幂等返回
         var next = downloaded
         for i in next.indices { next[i].isEnabled = (next[i].id == id) }
         downloaded = next
         enabledModelID = id
-        if weightsPath(for: id) != nil {
-            if isMLXLinked {
-                notice = "已启用 \(model.directoryName)。MLX 已链接，新对话将使用真实端侧推理。"
-            } else {
-                notice = "已启用 \(model.directoryName)。如需真实端侧推理，请在 Xcode 添加 mlx-swift-lm 包并勾选 MLXLLM/MLXLMCommon；否则对话将回退到离线演示引擎。"
-            }
+        EngineSettings.shared.active = .local(modelID: id)
+        // 给出明确的成功反馈，并区分推理可用性。
+        if isMLXLinked, weightsPath(for: id) != nil {
+            notice = "已启用「\(model.directoryName)」。新对话将使用该模型进行端侧推理。"
+        } else if weightsPath(for: id) == nil {
+            notice = "已启用「\(model.directoryName)」，但未找到权重目录，推理时可能会失败，请确认模型文件完整。"
         } else {
-            notice = "已启用 \(model.directoryName)，但未找到权重目录，推理时可能会失败，请确认模型文件完整。"
+            notice = "已启用「\(model.directoryName)」。当前构建未集成 MLX 推理内核，本地模型暂无法运行；请在 Xcode 添加 mlx-swift-lm 与 swift-transformers 并勾选 MLXLLM/MLXLMCommon/Tokenizers。"
         }
         persistEnabled()
         persistDownloaded()
@@ -174,6 +175,9 @@ import Foundation
 
     func disable(_ id: String) {
         if enabledModelID == id { enabledModelID = nil }
+        if case .local(let activeID) = EngineSettings.shared.active, activeID == id {
+            EngineSettings.shared.active = .apple
+        }
         var next = downloaded
         if let idx = next.firstIndex(where: { $0.id == id }) { next[idx].isEnabled = false }
         downloaded = next
@@ -236,7 +240,7 @@ import Foundation
         if let id = enabledModelID, isDownloaded(id), let path = weightsPath(for: id) {
             engineDisplayName = GemmaMLXEngine(weightsPath: path).displayName
         } else {
-            engineDisplayName = MockModelEngine().displayName
+            engineDisplayName = "未启用本地模型"
         }
     }
 }

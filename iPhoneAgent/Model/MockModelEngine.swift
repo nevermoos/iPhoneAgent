@@ -1,12 +1,13 @@
 // iPhoneAgent · Model Layer
-// 确定性离线回退引擎：依据工具回填的数据生成自然语言结论，逐词流式返回。
-// 不读取任何权重 / 设备框架，保证工程开箱可编译、可运行、可测试。
+// 仅供单元测试使用的确定性回退引擎：依据工具回填的数据生成自然语言结论，逐词流式返回。
+// 注意：它不再是 App 运行时可选的「演示引擎」——App 运行时只运行真实端侧推理
+// （Apple 端侧 / 已下载的本地模型），未配置时由 AppEnvironment 解析为「不可用」。
 
 import Foundation
 
 struct MockModelEngine: LocalModelEngine {
     let id = "mock"
-    let displayName = "Mock（离线演示引擎）"
+    let displayName = "Mock（测试用回退引擎）"
 
     func isReady() async -> Bool { true }
 

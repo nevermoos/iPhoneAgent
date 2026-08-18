@@ -157,7 +157,7 @@ struct GemmaMLXEngine: LocalModelEngine {
     func generate(messages: [ModelMessage], config: ModelConfig) -> AsyncThrowingStream<ModelChunk, Error> {
         AsyncThrowingStream { continuation in
             continuation.finish(throwing: AgentError.engineUnavailable(
-                "MLX 本地引擎未启用（未链接 mlx-swift-lm），将回退到演示引擎。"
+                "MLX 本地引擎未启用（未链接 mlx-swift-lm），无法运行本地模型。请在 Xcode 集成后重试。"
             ))
         }
     }

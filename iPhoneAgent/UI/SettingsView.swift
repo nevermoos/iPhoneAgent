@@ -32,6 +32,26 @@ struct SettingsView: View {
 
     private var engineStatus: EngineStatus { AppEnvironment.shared.effectiveEngineStatus }
 
+    private let modelManager = ModelManager.shared
+
+    /// 绑定「推理引擎」选择：切换本地模型时同步启用该模型。
+    private var activeBinding: Binding<ActiveEngine> {
+        Binding(
+            get: { EngineSettings.shared.active },
+            set: { newValue in
+                EngineSettings.shared.active = newValue
+                if case .local(let id) = newValue {
+                    try? modelManager.enable(id)
+                }
+            }
+        )
+    }
+
+    private func localModelLabel(_ dm: DownloadedModel) -> String {
+        let size = ByteCountFormatter.string(fromByteCount: dm.sizeBytes, countStyle: .file)
+        return "\(dm.directoryName)（\(size)）"
+    }
+
     var body: some View {
         List {
             Section("本地模型") {
@@ -54,26 +74,26 @@ struct SettingsView: View {
             }
 
             Section("推理引擎") {
-                Picker("选择引擎", selection: Binding(
-                    get: { EngineSettings.shared.selected },
-                    set: { EngineSettings.shared.selected = $0 }
-                )) {
-                    ForEach(EngineSelection.allCases) { sel in
-                        Text(sel.displayName).tag(sel)
+                Picker("选择引擎", selection: activeBinding) {
+                    if EngineSettings.shared.appleAvailable {
+                        Text("Apple 端侧模型（设备内置）").tag(ActiveEngine.apple)
+                    }
+                    ForEach(modelManager.downloaded) { dm in
+                        Text(localModelLabel(dm)).tag(ActiveEngine.local(modelID: dm.id))
                     }
                 }
                 .pickerStyle(.inline)
 
-                // 生效引擎状态（可能因回退而与选择不同）
+                // 生效引擎状态
                 HStack(spacing: 8) {
                     Circle()
-                        .fill(engineStatus.isFallback ? Theme.warning : Theme.success)
+                        .fill(engineStatus.isOperational ? Theme.success : Theme.warning)
                         .frame(width: 8, height: 8)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(engineStatus.isFallback ? "生效：\(engineStatus.displayName)（回退）" : "生效：\(engineStatus.displayName)")
+                        Text("生效：\(engineStatus.displayName)")
                             .font(Theme.fontSubheadline)
                             .foregroundStyle(Theme.textPrimary)
-                        if case .fallback(_, let reason) = engineStatus {
+                        if let reason = engineStatus.reason {
                             Text(reason)
                                 .font(Theme.fontCaption2)
                                 .foregroundStyle(Theme.textTertiary)
@@ -81,9 +101,20 @@ struct SettingsView: View {
                     }
                 }
 
+                if modelManager.downloaded.isEmpty {
+                    Label {
+                        Text("尚未下载本地模型。请先到「本地模型」下载并启用一个模型，即可在此选择它作为推理引擎。")
+                            .font(Theme.fontCaption)
+                            .foregroundStyle(Theme.textSecondary)
+                    } icon: {
+                        Image(systemName: "info.circle")
+                            .foregroundStyle(Theme.textTertiary)
+                    }
+                }
+
                 if !isMLXLinked {
                     Label {
-                        Text("MLX 包未链接：选择 Gemma 引擎需在 Xcode 添加 mlx-swift-lm 包并勾选 MLXLLM/MLXLMCommon。未链接前 Gemma 将回退到 Apple 端侧或演示引擎。")
+                        Text("当前构建未集成 MLX 推理内核：选择本地模型需在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers。")
                             .font(Theme.fontCaption)
                             .foregroundStyle(Theme.textSecondary)
                     } icon: {

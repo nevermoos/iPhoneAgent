@@ -1,5 +1,6 @@
 // iPhoneAgent · Model Layer
-// 本地模型引擎的可插拔抽象：默认使用 MockModelEngine，可切换 GemmaMLXEngine。
+// 本地模型引擎的可插拔抽象：可切换 GemmaMLXEngine / AppleOnDeviceEngine；
+// 应用不再提供演示引擎，未配置时由调用方决定如何提示用户。
 
 import Foundation
 
