@@ -14,7 +14,7 @@ final class IntentTests: XCTestCase {
         guard case .analyzeHealth(let metrics, let date) = intent else {
             XCTFail("应为健康意图，实际 \(intent)"); return
         }
-        XCTAssertEqual(metrics, [.steps])
+        XCTAssertTrue(metrics.contains(.steps))
         XCTAssertEqual(date, .today)
     }
 

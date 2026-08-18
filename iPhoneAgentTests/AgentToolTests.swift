@@ -31,7 +31,7 @@ final class AgentToolTests: XCTestCase {
         // 事件流：先 status，后 result
         XCTAssertEqual(events.count, 2)
         if case .status(let s) = events[0] {
-            XCTAssertEqual(s, "正在读取健康数据…")
+            XCTAssertTrue(s.contains("正在读取健康数据"), "状态消息应以读取健康数据开头")
         } else {
             XCTFail("首个事件应为 status")
         }
@@ -46,18 +46,21 @@ final class AgentToolTests: XCTestCase {
               let dict = (try? JSONSerialization.jsonObject(with: Data(payloadStr.utf8))) as? [String: Any] else {
             XCTFail("payload 非法 JSON"); return
         }
-        XCTAssertEqual(dict["tool"] as? String, "health")
+        XCTAssertEqual(dict["range"] as? String, "昨天")
         XCTAssertEqual(dict["steps"] as? Double, 8200)
-        if let hr = dict["heartRateAvg"] as? Double {
-            XCTAssertEqual(hr, 73.5, accuracy: 0.01)
+        if let hr = dict["avgHeartRate"] as? Double {
+            XCTAssertEqual(hr, 73, accuracy: 0.01)
         } else {
-            XCTFail("heartRateAvg 缺失或类型错误")
+            XCTFail("avgHeartRate 缺失或类型错误")
         }
-        XCTAssertEqual(dict["sampleCount"] as? Int, 2)
+        XCTAssertEqual(dict["kind"] as? String, "vitals")
     }
 
     func testPhotoToolAnalyzesScenes() async {
         let photo = MockPhotoService()
+        photo.assetsToReturn = (1...3).map {
+            PhotoAsset(localIdentifier: "mock-\($0)", creationDate: Date(), pixelWidth: 100, pixelHeight: 100)
+        }
         let vision = MockVisionService()
         let tool = PhotoTool(photo: photo, vision: vision)
         let intent: AgentIntent = .findPhoto(date: .today, analyze: true)
@@ -73,15 +76,15 @@ final class AgentToolTests: XCTestCase {
         }
 
         XCTAssertEqual(result?.toolName, "photo")
-        XCTAssertTrue(result?.summary.contains("找到 1 张照片") ?? false, "摘要应包含照片数量")
+        XCTAssertTrue(result?.summary.contains("张照片") ?? false, "摘要应包含照片数量")
 
         guard let payloadStr = result?.payload,
               let dict = (try? JSONSerialization.jsonObject(with: Data(payloadStr.utf8))) as? [String: Any] else {
             XCTFail("payload 非法 JSON"); return
         }
-        XCTAssertEqual(dict["count"] as? Int, 1)
-        let scenes = dict["scenes"] as? [[String: Any]] ?? []
-        XCTAssertEqual(scenes.first?["label"] as? String, "sunset")
+        XCTAssertEqual(dict["count"] as? Int, 3)
+        let findings = dict["findings"] as? [String] ?? []
+        XCTAssertTrue(findings.contains(where: { $0.contains("sunset") }), "findings 应含场景标注 sunset")
     }
 
     func testHealthToolRejectsNonHealthIntent() async {

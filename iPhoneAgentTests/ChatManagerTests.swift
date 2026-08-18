@@ -11,11 +11,11 @@ final class ChatManagerTests: XCTestCase {
 
     @MainActor
     func testSendHealthFlow() async {
-        let messages = await buildAndSend("分析我昨天的步数")
+        let messages = await buildAndSend("分析我今天的步数")
 
         // 1) 用户消息
         let hasUser = messages.contains(where: {
-            $0.role == .user && $0.text == "分析我昨天的步数"
+            $0.role == .user && $0.text == "分析我今天的步数"
         })
         XCTAssertTrue(hasUser, "应存在对应的用户消息")
 
@@ -29,8 +29,8 @@ final class ChatManagerTests: XCTestCase {
         XCTAssertNotNil(assistant, "应存在助手结论消息")
         let hasSteps = assistant?.text.contains("步数") ?? false
         XCTAssertTrue(hasSteps, "结论应包含步数")
-        let hasYesterday = assistant?.text.contains("昨天") ?? false
-        XCTAssertTrue(hasYesterday, "结论应包含日期标签")
+        let hasToday = assistant?.text.contains("今天") ?? false
+        XCTAssertTrue(hasToday, "结论应包含日期标签")
     }
 
     @MainActor
@@ -79,6 +79,10 @@ final class ChatManagerTests: XCTestCase {
         // 新对话标题应在首条用户消息后更新
         XCTAssertEqual(session.conversation.title, "新对话")
         await cm.send(text)
+        // send 为 fire-and-forget：等待一轮对话（工具流式状态 + 模型生成）结束。
+        while cm.isProcessing {
+            try? await Task.sleep(nanoseconds: 10_000_000)
+        }
         XCTAssertNotEqual(session.conversation.title, "新对话", "标题应在首条消息后更新")
         return cm.messages
     }

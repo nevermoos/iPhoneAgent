@@ -10,7 +10,7 @@ final class ModelEngineTests: XCTestCase {
         let ready = await engine.isReady()
         XCTAssertTrue(ready)
 
-        let payload: [String: Any] = ["tool": "health", "date": "昨天", "steps": 8200, "heartRateAvg": 73.5]
+        let payload: [String: Any] = ["tool": "health", "kind": "vitals", "range": "昨天", "steps": 8200, "heartRateAvg": 73.5]
         let json = try! JSONSerialization.data(withJSONObject: payload)
         let messages = [
             ModelMessage(role: .system, content: "sys"),
