@@ -1,5 +1,6 @@
 // iPhoneAgent · UI Layer
-// 设置页：本地模型 / 推理引擎（含生效状态与 MLX 接入提示）/ 本地数据 / 外观 / 关于。
+// 设置（设计稿 04）：居中标题「设置」、分组白色卡片行，保留推理引擎 / 外观 /
+// 数据权限 / 本地模型等全部功能。
 
 import SwiftUI
 
@@ -31,155 +32,213 @@ struct SettingsView: View {
     }
 
     private var engineStatus: EngineStatus { AppEnvironment.shared.effectiveEngineStatus }
-
     private let modelManager = ModelManager.shared
 
-    /// 绑定「推理引擎」选择：切换本地模型时同步启用该模型。
     private var activeBinding: Binding<ActiveEngine> {
         Binding(
             get: { EngineSettings.shared.active },
             set: { newValue in
                 EngineSettings.shared.active = newValue
-                if case .local(let id) = newValue {
-                    try? modelManager.enable(id)
-                }
+                if case .local(let id) = newValue { try? modelManager.enable(id) }
             }
         )
     }
 
-    private func localModelLabel(_ dm: DownloadedModel) -> String {
-        let size = ByteCountFormatter.string(fromByteCount: dm.sizeBytes, countStyle: .file)
-        return "\(dm.directoryName)（\(size)）"
-    }
-
     var body: some View {
         List {
-            Section("本地模型") {
-                NavigationLink {
-                    ModelCatalogView()
-                } label: {
-                    Label {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("管理本地模型下载")
-                                .foregroundStyle(Theme.textPrimary)
-                            Text("下载、启用与管理端侧推理模型（MLX 4-bit）")
-                                .font(Theme.fontCaption)
-                                .foregroundStyle(Theme.textSecondary)
-                        }
-                    } icon: {
-                        Image(systemName: "cpu")
-                            .foregroundStyle(Theme.accent)
-                    }
-                }
-            }
-
-            Section("推理引擎") {
-                Picker("选择引擎", selection: activeBinding) {
-                    if EngineSettings.shared.appleAvailable {
-                        Text("Apple 端侧模型（设备内置）").tag(ActiveEngine.apple)
-                    }
-                    ForEach(modelManager.downloaded) { dm in
-                        Text(localModelLabel(dm)).tag(ActiveEngine.local(modelID: dm.id))
-                    }
-                }
-                .pickerStyle(.inline)
-
-                // 生效引擎状态
-                HStack(spacing: 8) {
-                    Circle()
-                        .fill(engineStatus.isOperational ? Theme.success : Theme.warning)
-                        .frame(width: 8, height: 8)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("生效：\(engineStatus.displayName)")
-                            .font(Theme.fontSubheadline)
-                            .foregroundStyle(Theme.textPrimary)
-                        if let reason = engineStatus.reason {
-                            Text(reason)
-                                .font(Theme.fontCaption2)
-                                .foregroundStyle(Theme.textTertiary)
-                        }
-                    }
-                }
-
-                if modelManager.downloaded.isEmpty {
-                    Label {
-                        Text("尚未下载本地模型。请先到「本地模型」下载并启用一个模型，即可在此选择它作为推理引擎。")
-                            .font(Theme.fontCaption)
-                            .foregroundStyle(Theme.textSecondary)
-                    } icon: {
-                        Image(systemName: "info.circle")
-                            .foregroundStyle(Theme.textTertiary)
-                    }
-                }
-
-                if !isMLXLinked {
-                    Label {
-                        Text("当前构建未集成 MLX 推理内核：选择本地模型需在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers。")
-                            .font(Theme.fontCaption)
-                            .foregroundStyle(Theme.textSecondary)
-                    } icon: {
-                        Image(systemName: "exclamationmark.triangle.fill")
-                            .foregroundStyle(Theme.warning)
-                    }
-                }
-
-                if !EngineSettings.shared.appleAvailable {
-                    Label {
-                        Text("Apple 端侧模型需 iOS 26+ 并开启 Apple Intelligence。")
-                            .font(Theme.fontCaption)
-                            .foregroundStyle(Theme.textSecondary)
-                    } icon: {
-                        Image(systemName: "info.circle")
-                            .foregroundStyle(Theme.textTertiary)
-                    }
-                }
-            }
-
-            Section("外观") {
-                Picker("配色", selection: Binding(
-                    get: { appearanceRaw },
-                    set: { appearanceRaw = $0 }
-                )) {
-                    ForEach(AppearanceMode.allCases) { mode in
-                        Text(mode.displayName).tag(mode.rawValue)
-                    }
-                }
-                .pickerStyle(.segmented)
-            }
-
-            Section("本地数据") {
-                NavigationLink {
+            Section {
+                navRow(icon: "lock.shield", tint: Theme.accent, title: "数据权限", value: nil) {
                     PermissionsView()
-                } label: {
-                    Label {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("数据权限（健康 / 照片 / 位置）")
-                                .foregroundStyle(Theme.textPrimary)
-                            Text("授予后本地 AI 才能分析端侧数据")
-                                .font(Theme.fontCaption)
-                                .foregroundStyle(Theme.textSecondary)
-                        }
-                    } icon: {
-                        Image(systemName: "lock.shield")
-                            .foregroundStyle(Theme.accent)
-                    }
                 }
-            }
+                navRow(icon: "cpu", tint: Theme.accent, title: "本地模型", value: nil) {
+                    ModelCatalogView()
+                }
+            } header: { SectionHeader(title: "通用") }
 
-            Section("关于") {
-                HStack {
-                    Text("版本")
-                    Spacer()
-                    Text("1.0")
-                        .foregroundStyle(Theme.textSecondary)
+            Section {
+                engineCard
+            } header: { SectionHeader(title: "推理引擎") }
+
+            Section {
+                appearanceCard
+            } header: { SectionHeader(title: "外观") }
+
+            Section {
+                navRow(icon: "icloud.and.arrow.down", tint: Theme.accent,
+                       title: "已下载模型", value: "\(modelManager.downloaded.count)") {
+                    DownloadedModelsView()
                 }
-                NavigationLink("隐私") {
-                    Text("本应用优先在设备本地完成分析与推理，健康与照片数据不会上传云端。")
-                        .padding(Theme.spacing)
-                        .navigationTitle("隐私")
+            } header: { SectionHeader(title: "本地数据") }
+
+            Section {
+                infoRow(icon: "info.circle", tint: Theme.textSecondary, title: "版本", value: "1.0")
+                navRow(icon: "lock.shield", tint: Theme.accent,
+                       title: "隐私说明", value: "数据本地处理") {
+                    privacyView
                 }
+            } header: { SectionHeader(title: "关于") }
+
+            Section {
+                Text("iPhoneAgent · 完全在设备本地运行的智能体")
+                    .font(Theme.fontFootnote)
+                    .foregroundStyle(Theme.textTertiary)
+                    .frame(maxWidth: .infinity, alignment: .center)
             }
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .background(Theme.background)
         .navigationTitle("设置")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    // MARK: - 行
+
+    private let inset = EdgeInsets(top: 7, leading: 20, bottom: 7, trailing: 20)
+
+    private var chevron: some View {
+        Image(systemName: "chevron.right")
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundStyle(Theme.textTertiary)
+            .frame(width: 20, height: 20)
+    }
+
+    private func navRow<Content: View>(
+        icon: String, tint: Color, title: String, value: String?,
+        @ViewBuilder destination: () -> Content
+    ) -> some View {
+        NavigationLink(destination: destination) {
+            HStack(spacing: 12) {
+                IconTile(systemName: icon, tint: tint)
+                Text(title).font(Theme.fontHeadline).foregroundStyle(Theme.textPrimary)
+                Spacer()
+                if let value {
+                    Text(value)
+                        .font(Theme.fontCaption)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                chevron
+            }
+            .padding(14)
+            .surfaceCard(radius: Theme.radiusRow, elevation: .card)
+        }
+        .listRowSeparator(.hidden)
+        .listRowInsets(inset)
+    }
+
+    private func infoRow(icon: String, tint: Color, title: String, value: String) -> some View {
+        HStack(spacing: 12) {
+            IconTile(systemName: icon, tint: tint)
+            Text(title).font(Theme.fontHeadline).foregroundStyle(Theme.textPrimary)
+            Spacer()
+            Text(value)
+                .font(Theme.fontCaption)
+                .foregroundStyle(Theme.textSecondary)
+        }
+        .padding(14)
+        .surfaceCard(radius: Theme.radiusRow, elevation: .card)
+        .listRowSeparator(.hidden)
+        .listRowInsets(inset)
+    }
+
+    // MARK: - 推理引擎卡
+
+    private var engineCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                IconTile(systemName: "cpu", tint: Theme.accent)
+                Text("推理引擎").font(Theme.fontHeadline).foregroundStyle(Theme.textPrimary)
+                Spacer()
+                statusBadge
+            }
+
+            Picker("推理引擎", selection: activeBinding) {
+                if EngineSettings.shared.appleAvailable {
+                    Text("Apple 端侧模型（设备内置）").tag(ActiveEngine.apple)
+                }
+                ForEach(modelManager.downloaded) { dm in
+                    Text("\(dm.directoryName)（\(Self.sizeString(dm.sizeBytes))）")
+                        .tag(ActiveEngine.local(modelID: dm.id))
+                }
+            }
+            .pickerStyle(.menu)
+            .tint(Theme.accent)
+
+            if let reason = engineStatus.reason {
+                Text(reason)
+                    .font(Theme.fontCaption2)
+                    .foregroundStyle(Theme.textTertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if !isMLXLinked {
+                Text("当前构建未集成 MLX 推理内核：选择本地模型需在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers。")
+                    .font(Theme.fontCaption2)
+                    .foregroundStyle(Theme.textTertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if !EngineSettings.shared.appleAvailable {
+                Text("Apple 端侧模型需 iOS 26+ 并开启 Apple Intelligence。")
+                    .font(Theme.fontCaption2)
+                    .foregroundStyle(Theme.textTertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(14)
+        .surfaceCard(radius: Theme.radiusRow, elevation: .card)
+        .listRowSeparator(.hidden)
+        .listRowInsets(inset)
+    }
+
+    private var statusBadge: some View {
+        HStack(spacing: 5) {
+            Circle()
+                .fill(engineStatus.isOperational ? Theme.success : Theme.warning)
+                .frame(width: 6, height: 6)
+            Text(engineStatus.isOperational ? "可用" : "不可用")
+                .font(Theme.fontCaption)
+                .foregroundStyle(engineStatus.isOperational ? Theme.success : Theme.warning)
+        }
+    }
+
+    // MARK: - 外观卡
+
+    private var appearanceCard: some View {
+        HStack(spacing: 10) {
+            IconTile(systemName: "paintbrush", tint: Theme.accent2)
+            Text("外观").font(Theme.fontHeadline).foregroundStyle(Theme.textPrimary)
+            Spacer()
+            Picker("外观", selection: $appearanceRaw) {
+                ForEach(AppearanceMode.allCases) { mode in
+                    Text(mode.displayName).tag(mode.rawValue)
+                }
+            }
+            .pickerStyle(.segmented)
+            .fixedSize()
+        }
+        .padding(14)
+        .surfaceCard(radius: Theme.radiusRow, elevation: .card)
+        .listRowSeparator(.hidden)
+        .listRowInsets(inset)
+    }
+
+    private var privacyView: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("隐私说明").font(Theme.fontTitle).foregroundStyle(Theme.textPrimary)
+                Text("iPhoneAgent 所有推理与数据分析均在你的设备本地完成。我们不会上传你的健康、照片、位置等任何隐私数据。你可以在「数据权限」中随时撤销授权。")
+                    .font(Theme.fontBody)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(Theme.spacing)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(Theme.background)
+        .navigationTitle("隐私说明")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private static func sizeString(_ bytes: Int64) -> String {
+        ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
     }
 }

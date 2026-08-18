@@ -1,6 +1,6 @@
 // iPhoneAgent · UI Layer
-// 聊天主页：空态英雄态（居中问候 + 建议 chips），有消息则为流式转录。
-// 参考 Noema 的 ChatView 交互逻辑（英雄态、建议、停止/重生成）。
+// 聊天主页：空态英雄态（应用图标 + 问候 + 引擎状态 + 建议 chips），
+// 有消息则为流式转录（工具调用卡 + 消息气泡）。视觉还原设计稿 02 / 03。
 
 import SwiftUI
 
@@ -63,21 +63,27 @@ struct ChatView: View {
         .onChange(of: manager.messages) { _, _ in scrollToBottom() }
     }
 
-    // MARK: - 英雄态（空对话）
+    // MARK: - 英雄态（空对话，设计稿 02）
 
     private var hero: some View {
         ScrollView {
             VStack(spacing: 22) {
                 Spacer(minLength: 36)
+                // 应用图标切片（圆角方块 + 渐变 + 图标）
                 Image(systemName: "sparkles")
-                    .font(.system(size: 40, weight: .light))
-                    .foregroundStyle(Theme.accentGradient)
-                    .frame(width: 84, height: 84)
-                    .background(Theme.accentSoft, in: Circle())
+                    .font(.system(size: 34, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 80, height: 80)
+                    .background(
+                        Theme.accentGradient,
+                        in: RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    )
+                    .shadow(color: Theme.accent.opacity(0.25), radius: 16, y: 6)
 
-                VStack(spacing: 6) {
+                VStack(spacing: 8) {
                     Text("你的端侧 AI 助手")
                         .font(Theme.fontTitle)
+                        .foregroundStyle(Theme.textPrimary)
                     Text("所有推理都在本机完成，可分析你的健康、照片与位置，数据不出设备。")
                         .font(Theme.fontBody)
                         .foregroundStyle(Theme.textSecondary)
@@ -90,7 +96,7 @@ struct ChatView: View {
                 suggestionChips
                 Spacer(minLength: 36)
             }
-            .padding()
+            .padding(.horizontal, Theme.spacing)
             .frame(maxWidth: .infinity)
         }
     }
@@ -99,9 +105,10 @@ struct ChatView: View {
         VStack(spacing: 10) {
             ForEach(Self.suggestions, id: \.self) { s in
                 Button { send(s) } label: {
-                    HStack(spacing: 10) {
+                    HStack(spacing: 12) {
                         Image(systemName: Self.icon(for: s))
-                            .foregroundStyle(Theme.accent)
+                            .foregroundStyle(Self.iconTint(for: s))
+                            .font(.system(size: 18, weight: .medium))
                             .frame(width: 22)
                         Text(s)
                             .foregroundStyle(Theme.textPrimary)
@@ -109,17 +116,17 @@ struct ChatView: View {
                         Spacer()
                         Image(systemName: "arrow.up.right")
                             .foregroundStyle(Theme.textTertiary)
-                            .font(.footnote)
+                            .font(.system(size: 14, weight: .semibold))
                     }
-                    .padding(12)
-                    .glassPill(cornerRadius: Theme.radius)
+                    .padding(14)
+                    .glassPill(cornerRadius: Theme.radiusBubble)
                 }
             }
         }
-        .padding(.horizontal)
+        .padding(.horizontal, 2)
     }
 
-    // MARK: - 转录（有消息）
+    // MARK: - 转录（有消息，设计稿 03）
 
     private var transcript: some View {
         ScrollViewReader { proxy in
@@ -150,13 +157,12 @@ struct ChatView: View {
         }
     }
 
-    // MARK: - 引擎状态徽标
+    // MARK: - 引擎状态徽标（设计稿 EngineChip）
 
-    /// 英雄态下的小徽标：实时引擎名 + 状态色点。
     private var engineStatusChip: some View {
         HStack(spacing: 6) {
             Circle()
-                .fill(engineStatus.isOperational ? Theme.success : Theme.warning)
+                .fill(engineStatus.isOperational ? Theme.success : Theme.danger)
                 .frame(width: 7, height: 7)
             Text(engineStatus.displayName)
                 .font(Theme.fontCaption)
@@ -164,15 +170,18 @@ struct ChatView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
-        .background(Theme.quietSurface, in: Capsule())
+        .background(
+            engineStatus.isOperational ? Theme.accentSoft : Theme.dangerTint,
+            in: Capsule()
+        )
     }
 
-    /// 转录顶部的引擎提示条：当引擎不可用时提示用户（点击可跳设置切换引擎）。
+    /// 转录顶部的引擎提示条：当引擎不可用时提示用户。
     private var fallbackBanner: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 10) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(Theme.warning)
-                .font(.caption)
+                .font(.system(size: 16, weight: .medium))
             VStack(alignment: .leading, spacing: 2) {
                 Text(engineStatus.displayName)
                     .font(Theme.fontCaption)
@@ -186,8 +195,8 @@ struct ChatView: View {
             }
             Spacer()
         }
-        .padding(10)
-        .cardSurface(cornerRadius: Theme.radiusControl)
+        .padding(12)
+        .surfaceCard(radius: Theme.radiusRow, elevation: .card)
     }
 
     // MARK: - 行为
@@ -224,5 +233,12 @@ struct ChatView: View {
         if suggestion.contains("照片") { return "photo.on.rectangle.angled" }
         if suggestion.contains("位置") || suggestion.contains("哪里") { return "location.fill" }
         return "chart.bar.fill"
+    }
+
+    static func iconTint(for suggestion: String) -> Color {
+        if suggestion.contains("健康") { return Theme.danger }
+        if suggestion.contains("照片") { return Theme.photoBlue }
+        if suggestion.contains("位置") || suggestion.contains("哪里") { return Theme.statusGreen }
+        return Theme.accent
     }
 }
