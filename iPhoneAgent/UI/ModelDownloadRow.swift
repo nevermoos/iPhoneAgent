@@ -31,8 +31,8 @@ struct ModelDownloadRow: View {
                 actionButton
             }
 
-            if let note = item.minDeviceNote, !note.isEmpty {
-                Text(note)
+            if !item.minDeviceNote.isEmpty {
+                Text(item.minDeviceNote)
                     .font(Theme.fontCaption2)
                     .foregroundStyle(Theme.textTertiary)
                     .fixedSize(horizontal: false, vertical: true)

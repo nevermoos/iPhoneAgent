@@ -107,6 +107,13 @@ struct PermissionsView: View {
 }
 
 extension PermissionKind {
+    var icon: String {
+        switch self {
+        case .health: return "heart.fill"
+        case .photoLibrary: return "photo.fill"
+        case .location: return "location.fill"
+        }
+    }
     var title: String {
         switch self {
         case .health: return "健康"

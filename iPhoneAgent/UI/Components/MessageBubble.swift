@@ -16,7 +16,7 @@ struct MessageBubble: View {
         switch message.role {
         case .user:
             HStack { Spacer(); bubbleContentUser }
-        case .assistant:
+        case .assistant, .system, .tool:
             HStack { bubbleContentAssistant; Spacer() }
         }
     }
