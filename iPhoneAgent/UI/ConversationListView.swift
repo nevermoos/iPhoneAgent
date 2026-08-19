@@ -26,8 +26,8 @@ struct ConversationListView: View {
                         .listRowBackground(Color.clear)
                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                             Button(role: .destructive) {
-                                if let idx = conversations.wrappedValue.firstIndex(where: { $0.id == conv.wrappedValue.id }) {
-                                    conversations.wrappedValue.remove(at: idx)
+                                if let idx = conversations.firstIndex(where: { $0.id == conv.id }) {
+                                    conversations.remove(at: idx)
                                 }
                             } label: { Label("删除", systemImage: "trash") }
                         }

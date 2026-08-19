@@ -7,29 +7,29 @@ struct ToolCallView: View {
     let info: ToolCallInfo
 
     private var isFinished: Bool {
-        if case .finished = info.state { return true }
+        if case .done = info.status { return true }
         return false
     }
 
     private var statusColor: Color {
-        switch info.state {
+        switch info.status {
         case .running: return Theme.accent
-        case .finished: return Theme.success
+        case .done: return Theme.success
         case .failed: return Theme.danger
         }
     }
 
     private var statusIcon: String {
-        switch info.state {
+        switch info.status {
         case .running: return "ellipsis"
-        case .finished: return "checkmark.circle.fill"
+        case .done: return "checkmark.circle.fill"
         case .failed: return "exclamationmark.circle.fill"
         }
     }
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
-            if case .running = info.state {
+            if case .running = info.status {
                 ProgressView()
                     .progressViewStyle(.circular)
                     .scaleEffect(0.8)
@@ -43,7 +43,7 @@ struct ToolCallView: View {
                 Text(title)
                     .font(Theme.fontCaption)
                     .foregroundStyle(Theme.textPrimary)
-                if let detail = info.detail {
+                if let detail = info.summary {
                     Text(detail)
                         .font(Theme.fontCaption)
                         .foregroundStyle(Theme.textSecondary)
@@ -63,10 +63,10 @@ struct ToolCallView: View {
     }
 
     private var title: String {
-        switch info.state {
-        case .running: return info.label
-        case .finished: return info.label
-        case .failed: return info.label
+        switch info.status {
+        case .running: return info.toolName
+        case .done: return info.toolName
+        case .failed: return info.toolName
         }
     }
 }

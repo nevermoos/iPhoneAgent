@@ -3,7 +3,7 @@
 
 import Foundation
 
-struct Message: Codable, Identifiable, Equatable, Sendable {
+struct Message: Codable, Identifiable, Equatable, Hashable, Sendable {
     let id: UUID
     let role: ModelRole
     var text: String
@@ -21,7 +21,7 @@ struct Message: Codable, Identifiable, Equatable, Sendable {
     }
 }
 
-struct ToolCallInfo: Codable, Equatable, Sendable {
+struct ToolCallInfo: Codable, Equatable, Hashable, Sendable {
     let toolName: String
     var status: ToolStatus
     var summary: String?
@@ -33,13 +33,13 @@ struct ToolCallInfo: Codable, Equatable, Sendable {
     }
 }
 
-enum ToolStatus: String, Codable, Sendable {
+enum ToolStatus: String, Codable, Equatable, Hashable, Sendable {
     case running
     case done
     case failed
 }
 
-struct Conversation: Codable, Identifiable, Sendable {
+struct Conversation: Codable, Identifiable, Equatable, Hashable, Sendable {
     let id: UUID
     var title: String
     let createdAt: Date
@@ -53,5 +53,20 @@ struct Conversation: Codable, Identifiable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.messages = messages
+    }
+
+    /// 用于列表卡片展示的相对日期文案（基于最近更新时间）。
+    var relativeDate: String {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = .short
+        return formatter.localizedString(for: updatedAt, relativeTo: Date())
+    }
+
+    /// 列表卡片的预览文本：取最后一条非空消息文本，无则用占位符。
+    var previewText: String {
+        if let last = messages.last, !last.text.isEmpty {
+            return last.text
+        }
+        return "开始新的对话"
     }
 }
