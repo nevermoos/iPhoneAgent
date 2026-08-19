@@ -14,34 +14,51 @@ final class ModelCatalogTests: XCTestCase {
         XCTAssertEqual(e2b.provider, .gemma)
         XCTAssertEqual(e2b.id, "gemma-4-e2b-4bit")
         XCTAssertEqual(e2b.repo, "mlx-community/gemma-4-e2b-4bit")
-        XCTAssertEqual(e2b.sizeBytes, 2_500_000_000)
+        // 真实 LFS 总大小（来自 HF tree API），与目录 expectedFiles 总和一致。
+        XCTAssertEqual(e2b.sizeBytes, 3_633_289_214)
 
         let e4b = ModelCatalog.e4b
         XCTAssertEqual(e4b.provider, .gemma)
         XCTAssertEqual(e4b.id, "gemma-4-e4b-4bit")
         XCTAssertEqual(e4b.repo, "mlx-community/gemma-4-e4b-4bit")
-        XCTAssertEqual(e4b.sizeBytes, 3_600_000_000)
+        XCTAssertEqual(e4b.sizeBytes, 5_249_818_212)
 
         let qwen06 = ModelCatalog.qwen06
         XCTAssertEqual(qwen06.provider, .qwen)
         XCTAssertEqual(qwen06.id, "Qwen3-0.6B-4bit")
         XCTAssertEqual(qwen06.repo, "mlx-community/Qwen3-0.6B-4bit")
-        XCTAssertEqual(qwen06.sizeBytes, 335_000_000)
+        XCTAssertEqual(qwen06.sizeBytes, 353_414_397)
 
         let qwen17 = ModelCatalog.qwen17
         XCTAssertEqual(qwen17.provider, .qwen)
         XCTAssertEqual(qwen17.id, "Qwen3-1.7B-4bit")
-        XCTAssertEqual(qwen17.sizeBytes, 968_000_000)
+        XCTAssertEqual(qwen17.sizeBytes, 986_644_023)
 
         let qwen4 = ModelCatalog.qwen4
         XCTAssertEqual(qwen4.provider, .qwen)
         XCTAssertEqual(qwen4.id, "Qwen3-4B-4bit")
-        XCTAssertEqual(qwen4.sizeBytes, 2_400_000_000)
+        XCTAssertEqual(qwen4.sizeBytes, 2_281_551_120)
 
         let qwen35 = ModelCatalog.qwen35
         XCTAssertEqual(qwen35.provider, .qwen)
         XCTAssertEqual(qwen35.id, "Qwen3.5-4B-MLX-4bit")
-        XCTAssertEqual(qwen35.sizeBytes, 3_060_000_000)
+        XCTAssertEqual(qwen35.sizeBytes, 3_057_417_826)
+    }
+
+    /// 保证 catalog 内每个 item 的 expectedFiles 都包含 MLX 必需的关键文件。
+    /// 这是「离线优先、即使网络失败也能正确下载一个完整模型」的兜底前提。
+    func testExpectedFilesContainCriticalOnes() {
+        for item in ModelCatalog.all {
+            let names = Set(item.expectedFiles.map(\.path))
+            XCTAssertTrue(names.contains("config.json"),
+                          "\(item.id) expectedFiles 缺少 config.json")
+            XCTAssertTrue(names.contains(where: { $0.hasSuffix(".safetensors") }),
+                          "\(item.id) expectedFiles 缺少 *.safetensors")
+            let hasTokenizer = names.contains("tokenizer.json")
+                || names.contains("tokenizer.model")
+                || names.contains("tokenizer_config.json")
+            XCTAssertTrue(hasTokenizer, "\(item.id) expectedFiles 缺少词元文件")
+        }
     }
 
     func testModelIDFromRepo() {

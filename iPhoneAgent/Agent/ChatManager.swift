@@ -161,8 +161,22 @@ final class ChatManager: ObservableObject {
             }
         } catch {
             guard !Task.isCancelled else { return }
+            // 把原始报错用更易懂的方式呈现给用户；尤其是 MLX 加载失败（config.json/tokenizer/权重）
+            // 和 NoopEngine / engineUnavailable 时，给出可操作的引导文案。
             var copy = messages
-            copy[idx].text += "\n[生成失败：\(error.localizedDescription)]"
+            let hint = Self.actionableHint(for: error)
+            let nsErr = error as NSError
+            let baseDetail: String = {
+                if let d = (error as? LocalizedError)?.errorDescription, !d.isEmpty { return d }
+                let ns = (error as NSError).localizedDescription
+                return ns.isEmpty ? "未知错误（\(nsErr.domain) #\(nsErr.code)）" : ns
+            }()
+            var line = "[生成失败：\(baseDetail)"
+            if let hint {
+                line += "\n\(hint)"
+            }
+            line += "]"
+            copy[idx].text += "\n\(line)"
             messages = copy
         }
 
@@ -176,6 +190,32 @@ final class ChatManager: ObservableObject {
     }
 
     // MARK: - 内部辅助
+
+    /// 针对常见错误给出可操作的下一步提示，避免用户被 "MLX 模型加载失败：config.json"
+    /// 这类底层堆栈完全卡住。
+    static func actionableHint(for error: Error) -> String? {
+        let raw = (error as NSError).localizedDescription
+            + " " + ((error as? LocalizedError)?.errorDescription ?? "")
+        let lower = raw.lowercased()
+        if lower.contains("config.json") || lower.contains("tokenizer")
+            || lower.contains("safetensors") || lower.contains("weight") {
+            return "提示：模型文件可能不完整或未被正确识别。请到「设置 → 已下载模型」中删除该模型后重新下载，并确保 Wi-Fi 稳定、不要中断。"
+        }
+        if lower.contains("notconfigured") || lower.contains("未配置") {
+            return "提示：请到「设置 → 推理引擎」选择一个可用的引擎（Apple 端侧模型 或 已下载的本地模型）。"
+        }
+        if lower.contains("mlx") || lower.contains("未链接") || lower.contains("not linked") {
+            return "提示：当前构建未集成 MLX 推理内核。请在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers 包，并勾选 MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
+        }
+        if lower.contains("fileexists") || lower.contains("no such file") || lower.contains("模型缺失")
+            || lower.contains("权重") || lower.contains("权重目录") {
+            return "提示：找不到已下载的权重目录。请到「设置 → 已下载模型」确认模型文件完整，或删除后重新下载。"
+        }
+        if (error as? AgentError) != nil {
+            return "提示：请到「设置 → 推理引擎」选择另一可用引擎，或重新启用本地模型。"
+        }
+        return nil
+    }
 
     private func append(_ m: Message) {
         messages.append(m)

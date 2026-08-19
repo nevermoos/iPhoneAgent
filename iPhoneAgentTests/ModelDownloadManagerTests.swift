@@ -45,6 +45,26 @@ final class FailingHostsMockSession: URLSessionProtocol {
     }
 }
 
+/// 镜像返回 HTML 重定向页（mimeType=text/html），用于验证 parseTree 的 mime 校验。
+final class HTMLRedirectMockSession: URLSessionProtocol {
+    var isMock: Bool { true }
+    private(set) var createdTasks: [MockDownloadTask] = []
+    func data(from url: URL, timeout: TimeInterval) async throws -> (Data, URLResponse) {
+        try await data(from: url)
+    }
+    func data(from url: URL) async throws -> (Data, URLResponse) {
+        let html = "<html><body>redirecting…</body></html>".data(using: .utf8)!
+        let response = URLResponse(url: url, mimeType: "text/html",
+                                   expectedContentLength: html.count, textEncodingName: nil)
+        return (html, response)
+    }
+    func makeDownloadTask(url: URL, observer: DownloadProgressObserver) -> DownloadTaskProtocol {
+        let t = MockDownloadTask(identifier: createdTasks.count + 1, url: url, observer: observer)
+        createdTasks.append(t)
+        return t
+    }
+}
+
 @MainActor
 final class ModelDownloadManagerTests: XCTestCase {
     private var manager: URLSessionModelDownloadManager!
@@ -164,16 +184,57 @@ final class ModelDownloadManagerTests: XCTestCase {
         let session = FailingHostsMockSession()
         // 模拟国内墙了镜像（此处纯测兜底逻辑）：主 host 命中 failingHosts 抛网络错误。
         session.failingHosts = ["hf-mirror.com"]
-        // 备用 host（huggingface.co）成功返回一段合法 HF tree JSON。
-        let json = "[{\"path\":\"model.safetensors\",\"type\":\"file\",\"size\":1024,\"lfs\":{\"size\":1024}}]"
+        // 备用 host（huggingface.co）成功返回一段「完整 MLX 仓库」的 HF tree JSON：
+        // 必须含 config.json / tokenizer.json / *.safetensors，否则会被完整性预检拒收。
+        let json = """
+        [
+          {"path":"config.json","type":"file","size":937},
+          {"path":"tokenizer.json","type":"file","size":11422654,"lfs":{"size":11422654}},
+          {"path":"model.safetensors","type":"file","size":335450584,"lfs":{"size":335450584}}
+        ]
+        """
         session.nextData = json.data(using: .utf8)!
         let manager = URLSessionModelDownloadManager(session: session)
 
-        let files = try await manager.fetchFileList(repo: "mlx-community/gemma-4-e4b-4bit", branch: "main")
+        let files = try await manager.fetchFileList(repo: "mlx-community/Qwen3-0.6B-4bit", branch: "main")
 
-        XCTAssertEqual(files.count, 1)
-        XCTAssertEqual(files.first?.path, "model.safetensors")
-        XCTAssertEqual(files.first?.size, Int64(1024))
+        XCTAssertGreaterThanOrEqual(files.count, 3)
+        XCTAssertTrue(files.contains(where: { $0.path == "config.json" }))
+        XCTAssertTrue(files.contains(where: { $0.path == "tokenizer.json" }))
+        XCTAssertTrue(files.contains(where: { $0.path == "model.safetensors" }))
+    }
+
+    /// 即便备用 host 可达，但返回的清单缺少关键文件时，fetchFileList 应抛错让上层走静态兜底。
+    @MainActor func testFetchFileListThrowsWhenListIncomplete() async throws {
+        let session = FailingHostsMockSession()
+        // 没有 failingHosts（均可达），但 nextData 给的是不完整清单。
+        let json = """
+        [{"path":"model.safetensors","type":"file","size":1024,"lfs":{"size":1024}}]
+        """
+        session.nextData = json.data(using: .utf8)!
+        let manager = URLSessionModelDownloadManager(session: session)
+
+        var threw = false
+        do {
+            _ = try await manager.fetchFileList(repo: "mlx-community/Qwen3-0.6B-4bit", branch: "main")
+        } catch {
+            threw = true
+        }
+        XCTAssertTrue(threw, "清单缺少 config.json/tokenizer.json 时应抛出错误让上层兜底")
+    }
+
+    /// 即便备用 host 可达，但返回的是 HTML 重定向页（mimeType 非 json）时，应抛出明确错误。
+    @MainActor func testFetchFileListThrowsWhenNonJSON() async throws {
+        let session = HTMLRedirectMockSession()
+        let manager = URLSessionModelDownloadManager(session: session)
+
+        var threw = false
+        do {
+            _ = try await manager.fetchFileList(repo: "mlx-community/Qwen3-0.6B-4bit", branch: "main")
+        } catch {
+            threw = true
+        }
+        XCTAssertTrue(threw, "返回 HTML 重定向时应抛错（避免静默 fallback）")
     }
 
     /// 所有 host 均不可达时，fetchFileList 应向上抛出错误而非返回空结果。
@@ -229,5 +290,120 @@ final class ModelDownloadManagerTests: XCTestCase {
         let task2 = retrySession.createdTasks.dropFirst().first!
         XCTAssertNotEqual(task1.url.host, task2.url.host, "兜底应切换到不同的 host")
         if case .success = result! { } else { XCTFail("切到备用 host 后应成功，实际 \(String(describing: result))") }
+    }
+
+    // MARK: - atomic staging
+
+    /// 第一个文件失败时，destinationDir 必须**绝对不可见**任何残缺文件——
+    /// 必须只存在 staging 目录，atomic 提交没发生。
+    func testAtomicStagingDoesNotPolluteDestinationOnFailure() throws {
+        let fm = FileManager.default
+        let safeName = "dl-atomic-\(UUID().uuidString.prefix(8))"
+        let dest = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
+        // 清空父目录中可能残留的同名 staging
+        let parent = dest.deletingLastPathComponent()
+        if let names = try? fm.contentsOfDirectory(atPath: parent.path) {
+            for name in names where name.contains(safeName) {
+                try? fm.removeItem(at: parent.appendingPathComponent(name))
+            }
+        }
+
+        session.simulateError = NSError(domain: "mock", code: 42)
+        let item = makeItem()
+        let file = makeFile("config.json", size: 100)
+        let exp = expectation(description: "fail")
+        var result: Result<Void, Error>?
+        _ = manager.download(item: item, files: [file],
+            destinationDir: dest,
+            onProgress: { _ in },
+            onCompletion: { r in result = r; exp.fulfill() })
+        session.createdTasks.first?.simulate()
+        wait(for: [exp], timeout: 2)
+        if case .success = result! { XCTFail("模拟错误时应失败") }
+        // destination 不应存在（整批全部清理）
+        XCTAssertFalse(fm.fileExists(atPath: dest.path),
+                       "下载失败时不应让残缺目录出现在 destination 位置")
+        // staging 目录也不应残留
+        if let names = try? fm.contentsOfDirectory(atPath: parent.path) {
+            for name in names where name.contains(safeName) {
+                XCTAssertFalse(name.contains("staging-"),
+                               "staging 目录应在 abort 时被清理：\(name)")
+            }
+        }
+    }
+
+    /// 全部文件成功时，destination 应被 staging atomic promote 出来，staging 不应残留。
+    func testAtomicStagingPromotesOnSuccess() throws {
+        let fm = FileManager.default
+        let safeName = "dl-promote-\(UUID().uuidString.prefix(8))"
+        let dest = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
+        let parent = dest.deletingLastPathComponent()
+        if let names = try? fm.contentsOfDirectory(atPath: parent.path) {
+            for name in names where name.contains(safeName) {
+                try? fm.removeItem(at: parent.appendingPathComponent(name))
+            }
+        }
+
+        session.simulateTotalBytes = 100
+        let item = makeItem()
+        // 单文件：成功路径
+        let file = makeFile("model.safetensors", size: 100)
+        let exp = expectation(description: "completed")
+        var result: Result<Void, Error>?
+        _ = manager.download(item: item, files: [file],
+            destinationDir: dest,
+            onProgress: { _ in },
+            onCompletion: { r in result = r; exp.fulfill() })
+        session.createdTasks.first?.simulate()
+        wait(for: [exp], timeout: 2)
+        if case .success = result! { } else { XCTFail("应成功") }
+        XCTAssertTrue(fm.fileExists(atPath: dest.path), "成功后 destination 应存在")
+        // staging 不应残留
+        if let names = try? fm.contentsOfDirectory(atPath: parent.path) {
+            for name in names where name.contains(safeName) {
+                XCTAssertFalse(name.contains("staging-"),
+                               "成功后不应残留 staging 目录：\(name)")
+            }
+        }
+        // destination 中文件应可见
+        XCTAssertTrue(fm.fileExists(atPath: dest.appendingPathComponent("model.safetensors").path))
+    }
+
+    /// 开始下载前已存在的 destination 目录应被备份为 .bak-<n>，成功 promote 后被清掉。
+    func testAtomicStagingBacksUpPreviousDestination() throws {
+        let fm = FileManager.default
+        let safeName = "dl-backup-\(UUID().uuidString.prefix(8))"
+        let dest = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
+        let parent = dest.deletingLastPathComponent()
+        if let names = try? fm.contentsOfDirectory(atPath: parent.path) {
+            for name in names where name.contains(safeName) {
+                try? fm.removeItem(at: parent.appendingPathComponent(name))
+            }
+        }
+        // 预先写一个旧文件到 destination
+        try fm.createDirectory(at: dest, withIntermediateDirectories: true)
+        try "old".write(to: dest.appendingPathComponent("stale.txt"), atomically: true, encoding: .utf8)
+
+        session.simulateTotalBytes = 100
+        let item = makeItem()
+        let file = makeFile("model.safetensors", size: 100)
+        let exp = expectation(description: "completed")
+        var result: Result<Void, Error>?
+        _ = manager.download(item: item, files: [file], destinationDir: dest,
+            onProgress: { _ in },
+            onCompletion: { r in result = r; exp.fulfill() })
+        session.createdTasks.first?.simulate()
+        wait(for: [exp], timeout: 2)
+        if case .success = result! { } else { XCTFail("应成功") }
+        // 成功后 destination 应该只有新文件，不应再有 stale.txt
+        let staleExists = fm.fileExists(atPath: dest.appendingPathComponent("stale.txt").path)
+        XCTAssertFalse(staleExists, "应 atomic 覆盖旧目录而非并存")
+        XCTAssertTrue(fm.fileExists(atPath: dest.appendingPathComponent("model.safetensors").path))
+        // backup 应被清掉
+        if let names = try? fm.contentsOfDirectory(atPath: parent.path) {
+            for name in names where name.hasPrefix("\(safeName).bak-") {
+                XCTFail("成功后不应残留 backup：\(name)")
+            }
+        }
     }
 }

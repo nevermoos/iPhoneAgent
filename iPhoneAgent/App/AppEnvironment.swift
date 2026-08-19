@@ -51,24 +51,99 @@ final class AppEnvironment {
     /// 解析当前生效引擎与状态。激活引擎来自 EngineSettings.active：
     /// Apple 端侧（若可用）或某个已下载启用的本地模型（MLX 真实推理）。
     /// 任何不可用时返回占位引擎并给出原因，绝不回退到演示数据。
+    ///
+    /// 关键修复（针对先前「MLX 模型加载失败」误导性错误）：
+    /// ModelManager.enabledModelID 与 EngineSettings.shared.active 可能因为 UI 路径不同
+    /// （SettingsView picker 直接改 EngineSettings；DownloadedModelsView 开关经过 enable(id)）
+    /// 而短暂不一致。这里**优先以 ModelManager.enabledModelID 为准**，因为它本身代表
+    /// 「用户在已下载模型列表里点过启用」，这是更精准的激活事实。
+    /// EngineSettings.active 仅作为兜底（说明用户上次选的是哪个分类）。
+    ///
+    /// 完整性约束：启用本地模型前**必须**先校验关键文件（config.json / *.safetensors / 词元器）
+    /// 真实存在。否则即便权重目录存在，也返回 `.unsupported` 并给出「删除后重新下载」的明确指引——
+    /// 让用户在 UI 上看到的不再是「引擎可用」但推理必失败的假象。
     private func resolveEngine() -> (engine: LocalModelEngine, status: EngineStatus) {
+        // 1) 优先 ModelManager.enabledModelID（事实源）。
+        if let id = modelManager.enabledModelID,
+           modelManager.isDownloaded(id),
+           let path = modelManager.weightsPath(for: id) {
+            if let missing = firstMissingCriticalFile(at: path) {
+                // 关键修复：标记内存中的「启用态」与持久化都不应继续指向残缺模型；
+                // 主动清理 enable 持久化，避免下次启动再复活。
+                modelManager.disable(id)
+                return (NoopEngine(), .unsupported(reason:
+                    "已选中的本地模型「\(displayName(forModelID: id))」文件不完整（缺少 \(missing)）。" +
+                    "请到「设置 → 已下载模型」删除该模型后重新下载。"
+                ))
+            }
+            guard isMLXLinked else {
+                return (NoopEngine(), .unsupported(reason:
+                    "已启用「\(displayName(forModelID: id))」，但当前构建未集成 MLX 推理内核，无法运行本地模型。" +
+                    "请在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
+                ))
+            }
+            let name = displayName(forModelID: id)
+            return (GemmaMLXEngine(weightsPath: path), .active(name: name))
+        }
+
+        // 2) 兜底走 EngineSettings.active（首次启动 / 仅由 picker 修改 active 时）。
         switch EngineSettings.shared.active {
         case .apple:
             if let engine = makeAppleOnDeviceEngineIfAvailable() {
                 return (engine, .active(name: engine.displayName))
             }
-            return (NoopEngine(), .unavailable(reason: "当前设备不支持 Apple 端侧模型（需 iOS 26+ 并开启 Apple Intelligence）。请到「本地模型」下载并启用一个本地模型作为推理引擎。"))
+            return (NoopEngine(), .unavailable(reason:
+                "当前设备不支持 Apple 端侧模型（需 iOS 26+ 并开启 Apple Intelligence）。" +
+                "请到「本地模型」下载并启用一个本地模型作为推理引擎。"
+            ))
 
         case .local(let id):
             guard let path = modelManager.weightsPath(for: id) else {
-                return (NoopEngine(), .unavailable(reason: "所选本地模型文件缺失，请重新下载，或在「已下载模型」中重新启用。"))
+                return (NoopEngine(), .unavailable(reason:
+                    "已选中的本地模型「\(displayName(forModelID: id))」文件缺失，请重新下载，或在「已下载模型」中重新启用。"
+                ))
+            }
+            if let missing = firstMissingCriticalFile(at: path) {
+                modelManager.disable(id)
+                return (NoopEngine(), .unsupported(reason:
+                    "本地模型「\(displayName(forModelID: id))」文件不完整（缺少 \(missing)）。" +
+                    "请到「设置 → 已下载模型」删除该模型后重新下载。"
+                ))
             }
             guard isMLXLinked else {
-                return (NoopEngine(), .unsupported(reason: "当前构建未集成 MLX 推理内核，无法运行本地模型。请在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers 三个框架。"))
+                return (NoopEngine(), .unsupported(reason:
+                    "当前构建未集成 MLX 推理内核，无法运行本地模型。请在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
+                ))
             }
-            let name = modelManager.catalog.first(where: { $0.id == id })?.displayName ?? "MLX 本地模型"
+            let name = displayName(forModelID: id)
             return (GemmaMLXEngine(weightsPath: path), .active(name: name))
         }
+    }
+
+    /// 检查本地模型目录的 MLX 关键文件是否齐备：config.json / tokenizer.json（或同级）/ *.safetensors。
+    /// 返回首个缺失的关键文件名（用于给出明确引导）；都齐全返回 nil。
+    /// 此函数与 ModelManager.firstMissingCriticalFile 同语义，本处做镜像以减少耦合。
+    private func firstMissingCriticalFile(at directoryPath: String) -> String? {
+        let fm = FileManager.default
+        let dir = URL(fileURLWithPath: directoryPath, isDirectory: true)
+        if !fm.fileExists(atPath: dir.path) { return "权重目录" }
+        if !fm.fileExists(atPath: dir.appendingPathComponent("config.json").path) {
+            return "config.json"
+        }
+        let hasTokenizer = fm.fileExists(atPath: dir.appendingPathComponent("tokenizer.json").path)
+            || fm.fileExists(atPath: dir.appendingPathComponent("tokenizer.model").path)
+            || fm.fileExists(atPath: dir.appendingPathComponent("tokenizer_config.json").path)
+        if !hasTokenizer { return "tokenizer.json" }
+        let contents = (try? fm.contentsOfDirectory(atPath: dir.path)) ?? []
+        if !contents.contains(where: { $0.hasSuffix(".safetensors") }) {
+            return "*.safetensors"
+        }
+        return nil
+    }
+
+    /// 从 ModelManager 目录里查 id 对应的展示名；查不到则回退到「MLX 本地模型」。
+    private func displayName(forModelID id: String) -> String {
+        modelManager.catalog.first(where: { $0.id == id })?.displayName ?? "MLX 本地模型"
     }
 
     func newConversation() -> Conversation {

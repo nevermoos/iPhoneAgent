@@ -64,8 +64,21 @@ struct GemmaMLXEngine: LocalModelEngine {
     }
 
     private func resolvedURL() -> URL? {
+        // 关键修复：MLX 内部使用 `URL.relativePath` 拼 `for model '.../...'` 这条错误信息，
+        // 如果构造的 URL 是相对路径（如 `documents/models/<id>`），`relativePath` 会被截断为
+        // `models/<id>`，导致下游读取 config.json 失败而报错形如
+        // `Error reading 'config.json' for model 'models/<id>'`。
+        // 必须显式构造**绝对 file URL**，并以 isDirectory: true 声明语义。
         if let p = weightsPath, FileManager.default.fileExists(atPath: p) {
-            return URL(fileURLWithPath: p)
+            let absPath: String
+            if p.hasPrefix("/") {
+                absPath = p
+            } else {
+                // 兜底：极少情况下 weightsPath 传进来是相对路径（如测试代码），用当前工作目录补全。
+                absPath = (FileManager.default.currentDirectoryPath as NSString)
+                    .appendingPathComponent(p)
+            }
+            return URL(fileURLWithPath: absPath, isDirectory: true)
         }
         return defaultCandidates().first {
             FileManager.default.fileExists(atPath: $0.path)
@@ -231,6 +244,15 @@ private actor MLXRuntimeCache {
         if let heldContainer, loadedPath == url.path {
             return // 已加载同一路径
         }
+        // 关键修复：在调用 MLX 工厂前先在本地对目录做关键文件预检，给上层更友好的错误信息。
+        // MLX 内部用 `URL.relativePath` 拼 `for model '...'` 的错误前缀，若目录非法或残缺，
+        // 它抛出的 `Error reading 'config.json' for model 'models/<id>'` 不可读。
+        // 在此处预检 → 我们能抛「目录中缺少 config.json，请重新下载」之类的清晰引导。
+        do {
+            try Self.verifyLocalDirectory(url: url)
+        } catch {
+            throw AgentError.modelLoadFailed("MLX 模型加载失败：\(error.localizedDescription)")
+        }
         do {
             let container = try await LLMModelFactory.shared.loadContainer(
                 from: url,
@@ -240,6 +262,35 @@ private actor MLXRuntimeCache {
             self.loadedPath = url.path
         } catch {
             throw AgentError.modelLoadFailed("MLX 模型加载失败：\(error.localizedDescription)")
+        }
+    }
+
+    /// 校验目录内 MLX 必需的关键文件；任一缺失即抛清晰错误。
+    /// 仅依赖 Foundation/FILE API，不会触发 MLX 内部读取，对性能几乎无影响。
+    nonisolated private static func verifyLocalDirectory(url: URL) throws {
+        let fm = FileManager.default
+        guard fm.fileExists(atPath: url.path) else {
+            throw NSError(domain: "MLXLocal", code: 1, userInfo: [NSLocalizedDescriptionKey:
+                "权重目录不存在：\(url.path)。请重新下载该模型。"])
+        }
+        let config = url.appendingPathComponent("config.json")
+        if !fm.fileExists(atPath: config.path) {
+            throw NSError(domain: "MLXLocal", code: 2, userInfo: [NSLocalizedDescriptionKey:
+                "目录下缺少 config.json（\(config.path)）。该模型文件不完整，请删除后重新下载。"])
+        }
+        let tokenizer = url.appendingPathComponent("tokenizer.json")
+        let tokenizerConfig = url.appendingPathComponent("tokenizer_config.json")
+        let tokenizerModel = url.appendingPathComponent("tokenizer.model")
+        if !fm.fileExists(atPath: tokenizer.path)
+            && !fm.fileExists(atPath: tokenizerConfig.path)
+            && !fm.fileExists(atPath: tokenizerModel.path) {
+            throw NSError(domain: "MLXLocal", code: 3, userInfo: [NSLocalizedDescriptionKey:
+                "目录下缺少词元文件（tokenizer.json / tokenizer_config.json）。请重新下载该模型。"])
+        }
+        let contents = (try? fm.contentsOfDirectory(atPath: url.path)) ?? []
+        if !contents.contains(where: { $0.hasSuffix(".safetensors") }) {
+            throw NSError(domain: "MLXLocal", code: 4, userInfo: [NSLocalizedDescriptionKey:
+                "目录下缺少模型权重（*.safetensors）。请重新下载该模型。"])
         }
     }
 

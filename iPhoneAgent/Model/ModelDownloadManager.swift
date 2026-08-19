@@ -109,7 +109,11 @@ extension URLSession: URLSessionProtocol {
     let id: Int
     let item: ModelCatalogItem
     let files: [ModelFileEntry]
+    /// 用户期望的最终目录（下载完成且原子提交后，最终目录会变成这个名字）。
     let destinationDir: URL
+    /// 临时落盘目录：所有文件下载到此，全部成功后才被 promote 为 destinationDir。
+    /// 失败时直接清掉，不污染 destination，保证「目录下要么完整、要么不存在」。
+    let stagingDir: URL
     let host: String
     let hosts: [String]
     var hostIndex: Int
@@ -122,8 +126,10 @@ extension URLSession: URLSessionProtocol {
     var state: DownloadState
     var currentTask: DownloadTaskProtocol?
     var errorMessage: String?
+    var promotedFileURLs: [Int: URL] = [:] // fileIndex -> 已落 staging 的 URL
 
     init(id: Int, item: ModelCatalogItem, files: [ModelFileEntry], destinationDir: URL,
+         stagingDir: URL,
          host: String, hostIndex: Int, hosts: [String],
          onProgress: @escaping (DownloadProgress) -> Void, onCompletion: @escaping (Result<Void, Error>) -> Void,
          fileIndex: Int, baseReceived: Int64, fileReceived: Int64, total: Int64, state: DownloadState) {
@@ -131,6 +137,7 @@ extension URLSession: URLSessionProtocol {
         self.item = item
         self.files = files
         self.destinationDir = destinationDir
+        self.stagingDir = stagingDir
         self.host = host
         self.hosts = hosts
         self.hostIndex = hostIndex
@@ -183,6 +190,17 @@ extension URLSession: URLSessionProtocol {
         URL(string: "\(host)/api/models/\(repo)/tree/\(branch)")!
     }
 
+    /// `fetchFileList` 抛出的错误，便于上层做兜底决策。
+    struct FileListUnavailable: Error, LocalizedError {
+        let underlying: Error?
+        let summary: String
+        var errorDescription: String? { summary }
+        init(underlying: Error? = nil, summary: String) {
+            self.underlying = underlying
+            self.summary = summary
+        }
+    }
+
     func fetchFileList(repo: String, branch: String) async throws -> [ModelFileEntry] {
         try await fetchFileList(repo: repo, branch: branch, hosts: hosts)
     }
@@ -192,15 +210,24 @@ extension URLSession: URLSessionProtocol {
         for host in hosts {
             do {
                 let url = Self.treeURL(host: host, repo: repo, branch: branch)
-                let (data, _) = try await session.data(from: url)
+                let (data, response) = try await session.data(from: url)
+                // hf-mirror 在镜像异常/重定向时可能返回 HTML 重定向页或登录页；
+                // 如 mimeType 不含 json 或 CHTML 提示，直接视为不可用，让上层走静态清单。
+                if let mime = (response as? HTTPURLResponse)?.mimeType?.lowercased(),
+                   !mime.contains("json"),
+                   !mime.isEmpty {
+                    lastError = FileListUnavailable(summary:
+                        "模型镜像返回了非 JSON 响应（\(mime)），请检查网络或更换镜像后重试。")
+                    continue
+                }
                 lastResolvedHost = host
                 return try Self.parseTree(data: data, repo: repo)
             } catch {
                 lastError = error
             }
         }
-        throw lastError ?? NSError(domain: "ModelDownload", code: -1,
-            userInfo: [NSLocalizedDescriptionKey: "无法获取模型文件清单，请检查网络或模型镜像是否可用"])
+        throw FileListUnavailable(underlying: lastError, summary:
+            "无法获取模型文件清单。请检查网络或更换镜像后重试；若问题持续，可使用「设置 → 已下载模型」删除旧模型后重新下载。")
     }
 
     func probeHosts(_ hosts: [String], repo: String, branch: String) async -> [String] {
@@ -234,7 +261,28 @@ extension URLSession: URLSessionProtocol {
         let total = files.reduce(0) { $0 + ($1.size ?? 0) }
         let effective = hosts ?? self.hosts
         let host = lastResolvedHost ?? effective.first ?? ModelCatalog.fallbackHost
-        let ctx = DownloadContext(id: contextID, item: item, files: files, destinationDir: destinationDir,
+
+        // 关键修复（解决用户截图「下载失败：缺少关键文件 config.json」的真因）：
+        // 1) 把旧的、残缺的 `destinationDir` 重命名为 `.bak-<n>` 形式暂存，
+        //    不直接删除，万一本次下载也失败还能回滚。
+        // 2) 创建一个独立的 `stagingDir` 目录作为本次下载的真实落盘位置。
+        // 3) 全部文件都成功后才 atomic 把 staging 改名为 destinationDir（一次 rename），
+        //    任一文件失败就清理 staging，绝不污染 destinationDir——
+        //    这是「目录下要么完整、要么不存在」的强约束，杜绝半成品。
+        let fm = FileManager.default
+        if fm.fileExists(atPath: destinationDir.path) {
+            let backup = destinationDir.deletingLastPathComponent()
+                .appendingPathComponent("\(destinationDir.lastPathComponent).bak-\(Int(Date().timeIntervalSince1970))")
+            try? fm.removeItem(at: backup)
+            try? fm.moveItem(at: destinationDir, to: backup)
+        }
+        let stagingDir = destinationDir.deletingLastPathComponent()
+            .appendingPathComponent(".\(destinationDir.lastPathComponent).staging-\(contextID)", isDirectory: true)
+        try? fm.removeItem(at: stagingDir)
+        try? fm.createDirectory(at: stagingDir, withIntermediateDirectories: true)
+
+        let ctx = DownloadContext(id: contextID, item: item, files: files,
+                                  destinationDir: destinationDir, stagingDir: stagingDir,
                                   host: host, hostIndex: 0, hosts: effective,
                                   onProgress: onProgress, onCompletion: onCompletion,
                                   fileIndex: 0, baseReceived: 0, fileReceived: 0,
@@ -280,17 +328,49 @@ extension URLSession: URLSessionProtocol {
 
     private func finalize(contextID: Int, error: Error?) {
         guard let ctx = contexts[contextID] else { return }
+        let fm = FileManager.default
         if let error {
+            // finalize 收到 error 时也走 abort 路径——防止 staging 残留。
             ctx.state = .failed(error.localizedDescription)
-            ctx.errorMessage = error.localizedDescription
+            reportProgress(ctx)
+            try? fm.removeItem(at: ctx.stagingDir)
+            ctx.onCompletion?(.failure(error))
+            cleanup(contextID: contextID)
+            return
+        }
+        // 原子提交：staging -> destination。
+        // 用 moveItem（在同卷上）通常等价 rename。
+        let promoted: Bool
+        do {
+            // 此时 destinationDir 可能不存在（download 入口已把旧的 backup 到 .bak-*），先确保父目录存在。
+            try fm.createDirectory(at: ctx.destinationDir.deletingLastPathComponent(),
+                                   withIntermediateDirectories: true)
+            // 若 destination 已存在（极少数竞争），先删掉占位空目录，避免 move 冲突。
+            try? fm.removeItem(at: ctx.destinationDir)
+            try fm.moveItem(at: ctx.stagingDir, to: ctx.destinationDir)
+            promoted = true
+        } catch {
+            ctx.errorMessage = "提交 staging -> destination 失败：\(error.localizedDescription)"
+            try? fm.removeItem(at: ctx.stagingDir)
+            ctx.state = .failed(ctx.errorMessage ?? "提交失败")
             reportProgress(ctx)
             ctx.onCompletion?(.failure(error))
-        } else {
+            cleanup(contextID: contextID)
+            return
+        }
+        // 提交流程正确后清理 backup（之前 download 入口暂存的 .bak-*）。
+        let parent = ctx.destinationDir.deletingLastPathComponent()
+        if let names = try? fm.contentsOfDirectory(atPath: parent.path) {
+            for name in names where name.hasPrefix("\(ctx.destinationDir.lastPathComponent).bak-") {
+                try? fm.removeItem(at: parent.appendingPathComponent(name))
+            }
+        }
+        if promoted {
             ctx.state = .completed
             reportProgress(ctx)
             ctx.onCompletion?(.success(()))
+            cleanup(contextID: contextID)
         }
-        cleanup(contextID: contextID)
     }
 
     private func cleanup(contextID: Int) {
@@ -317,15 +397,22 @@ extension URLSession: URLSessionProtocol {
     }
 
     func downloadTaskDidFinish(identifier: Int, location: URL) {
+        // 把沙盒临时文件 move 到 staging 目录，而不是直接落到 destination——
+        // 这是「atomic staging」的关键一环：从 URLSession 拿到的临时文件 location 必须在
+        // didFinishDownloadingTo 中处理掉（系统会在返回前清理它），所以立刻 move 到 staging。
+        // 后续若整个 ctx 失败了，再清 staging；只有全部文件都成功 finalize 才会 promote staging → destination。
         guard let contextID = taskIdentifiersToContext[identifier], let ctx = contexts[contextID] else { return }
         let file = ctx.files[ctx.fileIndex]
-        let dest = ctx.destinationDir.appendingPathComponent(file.path)
-        try? FileManager.default.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try? FileManager.default.removeItem(at: dest)
+        let stagedURL = ctx.stagingDir.appendingPathComponent(file.path)
+        let fm = FileManager.default
         do {
-            try FileManager.default.moveItem(at: location, to: dest)
+            try fm.createDirectory(at: stagedURL.deletingLastPathComponent(),
+                                   withIntermediateDirectories: true)
+            try? fm.removeItem(at: stagedURL)
+            try fm.moveItem(at: location, to: stagedURL)
+            ctx.promotedFileURLs[ctx.fileIndex] = stagedURL
         } catch {
-            ctx.errorMessage = error.localizedDescription
+            ctx.errorMessage = "保存文件 \(file.path) 失败：\(error.localizedDescription)"
         }
     }
 
@@ -333,13 +420,14 @@ extension URLSession: URLSessionProtocol {
         guard let contextID = taskIdentifiersToContext[identifier], let ctx = contexts[contextID] else { return }
         taskIdentifiersToContext.removeValue(forKey: identifier)
         if let error {
-            if (error as NSError).domain == NSURLErrorDomain, (error as NSError).code == NSURLErrorCancelled {
+            let ns = error as NSError
+            if ns.domain == NSURLErrorDomain, ns.code == NSURLErrorCancelled {
                 ctx.state = .cancelled
             } else {
                 // 当前 host 失败：仅当为网络层错误（host 不可达 / 超时 / 被墙，对应 huggingface.co 的 000/ERR）
                 // 才回退到下一个镜像 host 重新下载同一文件；其它领域错误直接判失败，避免对应用层错误无意义重试，
                 // 同时保证既有测试（模拟非网络错误）行为不变。
-                let isNetworkError = (error as NSError).domain == NSURLErrorDomain
+                let isNetworkError = ns.domain == NSURLErrorDomain
                 if isNetworkError, ctx.hostIndex + 1 < ctx.hosts.count {
                     ctx.hostIndex += 1
                     ctx.fileReceived = 0
@@ -348,16 +436,17 @@ extension URLSession: URLSessionProtocol {
                     return
                 }
                 ctx.state = .failed(error.localizedDescription)
+                ctx.errorMessage = "下载文件 \(ctx.files[ctx.fileIndex].path) 失败：\(error.localizedDescription)"
             }
             reportProgress(ctx)
-            ctx.onCompletion?(.failure(error))
-            cleanup(contextID: contextID)
+            abortStagingAndFinish(contextID: contextID, error: error)
             return
         }
         ctx.baseReceived += max(0, ctx.fileReceived)
         ctx.fileIndex += 1
         ctx.fileReceived = 0
         if ctx.fileIndex >= ctx.files.count {
+            // 所有文件都已 success → promote staging 到 destination 并 finish。
             finalize(contextID: contextID, error: nil)
         } else {
             reportProgress(ctx)
@@ -365,11 +454,40 @@ extension URLSession: URLSessionProtocol {
         }
     }
 
+    /// 任意文件失败 → 清 staging（绝不污染 destination），并触发 onCompletion(.failure)。
+    private func abortStagingAndFinish(contextID: Int, error: Error) {
+        guard let ctx = contexts[contextID] else { return }
+        let fm = FileManager.default
+        try? fm.removeItem(at: ctx.stagingDir)
+        // 也要回滚用户备份目录（如果曾存在）：直接删除 .bak 暂存，
+        // 因为下载失败后保留 backup 会让 UI 误以为「曾经下载成功」，实际残缺。
+        let parent = ctx.destinationDir.deletingLastPathComponent()
+        if let names = try? fm.contentsOfDirectory(atPath: parent.path) {
+            for name in names where name.hasPrefix("\(ctx.destinationDir.lastPathComponent).bak-") {
+                try? fm.removeItem(at: parent.appendingPathComponent(name))
+            }
+        }
+        ctx.onCompletion?(.failure(error))
+        cleanup(contextID: contextID)
+    }
+
     // MARK: - HF tree API 解析
 
+    /// 解析 HF tree JSON。严格校验：必须是 JSON 数组且至少含 config.json。
+    /// 早先 fallthrough 到 `[]` 的实现，会让 ModelManager 走「只下 model.safetensors」的兜底，
+    /// 启用后 MLX 找不到 config.json 抛底层错——这就是用户截图里 "Error reading 'config.json'" 的根因。
     private static func parseTree(data: Data, repo: String) throws -> [ModelFileEntry] {
-        guard let arr = try JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return [] }
-        return arr.compactMap { dict in
+        let obj: Any
+        do { obj = try JSONSerialization.jsonObject(with: data) }
+        catch {
+            throw FileListUnavailable(underlying: error, summary:
+                "模型镜像返回的不是 JSON，已忽略。请更换网络/镜像后重试。")
+        }
+        guard let arr = obj as? [[String: Any]] else {
+            throw FileListUnavailable(summary:
+                "模型镜像返回的结构不符合 HF tree API，已忽略。请稍后重试或更换镜像。")
+        }
+        let entries: [ModelFileEntry] = arr.compactMap { dict in
             guard let path = dict["path"] as? String,
                   let type = dict["type"] as? String, type == "file" else { return nil }
             let size: Int64? = {
@@ -378,6 +496,21 @@ extension URLSession: URLSessionProtocol {
             }()
             return ModelFileEntry(id: "\(repo)/\(path)", path: path, size: size, isLFS: dict["lfs"] != nil)
         }
+        // 完整性校验：必须包含 config.json + 至少一个 .safetensors + tokenizer 文件之一。
+        // 否则视为不完整，让上层走静态清单（仍缺则报明确错误）。
+        let paths = Set(entries.map(\.path))
+        let hasConfig = paths.contains("config.json")
+            || paths.contains(where: { $0.hasSuffix("/config.json") })
+        let hasWeights = paths.contains(where: { $0.hasSuffix(".safetensors") })
+        let hasTokenizer = paths.contains("tokenizer.json")
+            || paths.contains("tokenizer.model")
+            || paths.contains("tokenizer_config.json")
+            || paths.contains(where: { $0.hasSuffix("/tokenizer.json") })
+        guard hasConfig, hasWeights, hasTokenizer else {
+            throw FileListUnavailable(summary:
+                "模型镜像返回的清单不完整（缺少 config.json / 权重 / 词元文件）。已忽略，请更换镜像或稍后重试。")
+        }
+        return entries
     }
 }
 

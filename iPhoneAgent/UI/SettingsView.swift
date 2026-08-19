@@ -36,10 +36,26 @@ struct SettingsView: View {
 
     private var activeBinding: Binding<ActiveEngine> {
         Binding(
-            get: { EngineSettings.shared.active },
+            get: {
+                // 优先显示「已启用」的本地模型，避免 picker 与开关不同步。
+                if let enabled = modelManager.enabledModelID,
+                   modelManager.isDownloaded(enabled) {
+                    return .local(modelID: enabled)
+                }
+                return EngineSettings.shared.active
+            },
             set: { newValue in
                 EngineSettings.shared.active = newValue
-                if case .local(let id) = newValue { try? modelManager.enable(id) }
+                switch newValue {
+                case .apple:
+                    // 切到 Apple：撤销任何本地模型启用态，让两套状态保持一致。
+                    if let enabledID = modelManager.enabledModelID {
+                        modelManager.disable(enabledID)
+                    }
+                case .local(let id):
+                    do { try modelManager.enable(id) }
+                    catch { modelManager.notice = "启用失败：\(error.localizedDescription)" }
+                }
             }
         )
     }

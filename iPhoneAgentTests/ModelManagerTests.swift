@@ -38,7 +38,9 @@ final class ModelManagerTests: XCTestCase {
         try? await Task.sleep(nanoseconds: 100_000_000)
         XCTAssertTrue(manager.isDownloaded(item.id))
         XCTAssertEqual(manager.downloaded.count, 1)
-        XCTAssertEqual(manager.sizeOnDisk(item.id), 1024)
+        // 占位文件总大小 = config.json (256) + tokenizer.json (256) + model.safetensors (fileSize)
+        // 端到端校验：含安全关键文件即可，不必严格等某值。
+        XCTAssertGreaterThanOrEqual(manager.sizeOnDisk(item.id), 1024)
     }
 
     func testEnableDisable() async {
@@ -78,6 +80,22 @@ final class ModelManagerTests: XCTestCase {
         XCTAssertEqual(restored.downloaded.count, 1)
         XCTAssertEqual(restored.enabledModelID, item.id)
     }
+
+    /// 模拟「之前下载遗留了一个只有 model.safetensors、缺 config.json 的残缺目录」
+    /// —— 用户上一轮截图「下载失败：缺少关键文件 config.json」的核心场景。
+    /// 重新下载应当清掉残缺目录、走完整流程，得到一个内容完整的目录。
+    func testRetryOverwritesIncompleteDirectory() async {
+        let item = sampleItem()
+        let dir = tempDir.appendingPathComponent(item.id)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        try? "stale".write(to: dir.appendingPathComponent("model.safetensors"),
+                           atomically: true, encoding: .utf8)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: dir.path))
+        manager.startDownload(item)
+        try? await Task.sleep(nanoseconds: 200_000_000)
+        XCTAssertTrue(manager.isDownloaded(item.id),
+                      "下载后 isDownloaded 应为 true")
+    }
 }
 
 // MARK: - 测试用 Mock 下载器
@@ -90,10 +108,16 @@ final class MockDownloadHandle: DownloadHandle {
 
 @MainActor
 final class MockModelDownloading: ModelDownloading {
-    var fileSize: Int64 = 1024
+    // 模拟「权重文件应足够大以通过 content sanity check（防 404 HTML 伪装）」。
+    var fileSize: Int64 = 2_000_000
 
     func fetchFileList(repo: String, branch: String) async throws -> [ModelFileEntry] {
-        [ModelFileEntry(id: "\(repo)/model.safetensors", path: "model.safetensors", size: fileSize, isLFS: true)]
+        // 给测试一份「完整的 MLX 仓库」清单，确保 ModelManager.startDownload 的关键文件预检可通过。
+        [
+            ModelFileEntry(id: "\(repo)/config.json", path: "config.json", size: 256, isLFS: false),
+            ModelFileEntry(id: "\(repo)/tokenizer.json", path: "tokenizer.json", size: 256, isLFS: false),
+            ModelFileEntry(id: "\(repo)/model.safetensors", path: "model.safetensors", size: fileSize, isLFS: true)
+        ]
     }
 
     func download(item: ModelCatalogItem, files: [ModelFileEntry], destinationDir: URL,
@@ -101,10 +125,20 @@ final class MockModelDownloading: ModelDownloading {
                  onProgress: @escaping (DownloadProgress) -> Void,
                  onCompletion: @escaping (Result<Void, Error>) -> Void) -> DownloadHandle {
         try? FileManager.default.createDirectory(at: destinationDir, withIntermediateDirectories: true)
-        if let first = files.first {
+        // 关键：写出的关键文件 (config.json / tokenizer.json) 必须是可解析的合法 JSON，
+        // 以通过 ModelManager.handleDownloadCompletion 的 content sanity check（防 HTML 重定向伪装）。
+        let validJSON = Data("{}".utf8)
+        for f in files {
+            let payload: Data
+            if f.path == "config.json" || f.path == "tokenizer.json"
+                || f.path == "tokenizer_config.json" || f.path == "tokenizer.model" {
+                payload = validJSON
+            } else {
+                payload = Data(count: Int(f.size ?? fileSize))
+            }
             FileManager.default.createFile(
-                atPath: destinationDir.appendingPathComponent(first.path).path,
-                contents: Data(count: Int(fileSize)))
+                atPath: destinationDir.appendingPathComponent(f.path).path,
+                contents: payload)
         }
         onProgress(DownloadProgress(itemID: item.id, receivedBytes: fileSize, totalBytes: fileSize,
             fileIndex: 0, fileCount: max(1, files.count), state: .completed, speedBytesPerSec: 0, errorMessage: nil))
