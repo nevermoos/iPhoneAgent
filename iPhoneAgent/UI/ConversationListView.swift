@@ -1,72 +1,88 @@
 // iPhoneAgent · UI Layer
-// 对话列表（设计稿 01）：顶部齿轮 + 铅笔操作栏、大标题「对话」、隐私说明卡、
-// 以及整宽白色对话卡片（图标底衬 + 标题/日期 + 摘要 + 右箭头）。
+// 对话列表（设计稿 01）：大标题「聊天」+ 右上角正圆新增按钮、隐私说明卡、
+// 整宽白色对话卡片（图标底衬 + 标题/日期 + 摘要，无右侧箭头）。
+// 点击卡片继续对话；长按可重命名 / 删除。
 
 import SwiftUI
 
 struct ConversationListView: View {
     @Binding var conversations: [Conversation]
-    var onOpen: ((Conversation) -> Void)? = nil
-    @State private var path = NavigationPath()
-    @State private var showNewChat = false
+    @State private var selected: Conversation?
+    @State private var renameTarget: Conversation?
+    @State private var renameText = ""
 
     var body: some View {
-        NavigationStack(path: $path) {
-            List {
-                // 隐私说明卡（设计稿 PrivacyCard）
-                privacyCard
-                    .listRowSeparator(.hidden)
-                    .listRowInsets(EdgeInsets(top: 4, leading: 20, bottom: 14, trailing: 20))
-                    .listRowBackground(Color.clear)
+        NavigationStack {
+            VStack(spacing: 0) {
+                // 顶部标题 + 新增按钮固定，不随列表滚动。
+                header
+                    .padding(.horizontal, Theme.spacing)
+                    .padding(.top, 4)
+                    .padding(.bottom, 12)
 
-                ForEach($conversations) { $conv in
-                    row(for: $conv)
-                        .listRowSeparator(.hidden)
-                        .listRowInsets(EdgeInsets(top: 7, leading: 20, bottom: 7, trailing: 20))
-                        .listRowBackground(Color.clear)
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                if let idx = conversations.firstIndex(where: { $0.id == conv.id }) {
-                                    conversations.remove(at: idx)
-                                }
-                            } label: { Label("删除", systemImage: "trash") }
+                ScrollView {
+                    VStack(spacing: 12) {
+                        privacyCard
+                        ForEach(conversations) { conv in
+                            row(for: conv)
                         }
+                    }
+                    .padding(.horizontal, Theme.spacing)
+                    .padding(.bottom, 24)
                 }
             }
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
-            .navigationTitle("对话")
-            .navigationBarTitleDisplayMode(.large)
-            .navigationDestination(for: Conversation.self) { conv in
+            .background(Theme.background.ignoresSafeArea())
+            .navigationTitle("聊天")
+            .toolbar(.hidden, for: .navigationBar)
+            // 一级页面显式显示底部 Tab 栏，返回时与页面同步出现。
+            .toolbar(.visible, for: .tabBar)
+            .navigationDestination(item: $selected) { conv in
                 ChatView(conversation: conv)
+                    .toolbar(.hidden, for: .tabBar)
             }
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    NavigationLink { SettingsView() } label: {
-                        Image(systemName: "gearshape")
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundStyle(Theme.textPrimary)
-                            .frame(width: 44, height: 44)
+            .alert("重命名对话", isPresented: Binding(
+                get: { renameTarget != nil },
+                set: { if !$0 { renameTarget = nil } }
+            )) {
+                TextField("对话名称", text: $renameText)
+                Button("取消", role: .cancel) { renameTarget = nil }
+                Button("保存") {
+                    if let target = renameTarget {
+                        rename(target, to: renameText)
                     }
+                    renameTarget = nil
                 }
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        let new = AppEnvironment.shared.newConversation()
-                        conversations.insert(new, at: 0)
-                        onOpen?(new)
-                    } label: {
-                        Image(systemName: "square.and.pencil")
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundStyle(Theme.textPrimary)
-                            .frame(width: 44, height: 44)
-                    }
-                }
+            } message: {
+                Text("为这段对话设置一个新的名称")
             }
         }
     }
 
+    // MARK: - 头部（与照片 / 人脉 / 设置页标题同一位置对齐）
+
+    private var header: some View {
+        HStack {
+            Text("聊天")
+                .font(Theme.fontLargeTitle)
+                .foregroundStyle(Theme.textPrimary)
+            Spacer()
+            Button {
+                newChat()
+            } label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(.black)
+                    .frame(width: 40, height: 40)
+                    .background(Color.white, in: Circle())
+                    .overlay(Circle().stroke(Theme.hairline, lineWidth: 0.8))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("新建对话")
+        }
+    }
+
     // MARK: - 隐私说明卡
+
     private var privacyCard: some View {
         HStack(spacing: 10) {
             Image(systemName: "lock.shield")
@@ -83,41 +99,80 @@ struct ConversationListView: View {
         .surfaceCard(radius: 14, elevation: .card)
     }
 
-    // MARK: - 对话卡片
-    private func row(for conv: Binding<Conversation>) -> some View {
-        NavigationLink {
-            ChatView(conversation: conv.wrappedValue)
+    // MARK: - 对话卡片（无箭头）
+
+    private func row(for conv: Conversation) -> some View {
+        Button {
+            selected = conv
         } label: {
             HStack(spacing: 12) {
-                IconTile(systemName: Self.iconName(for: conv.wrappedValue),
-                         tint: Self.iconTint(for: conv.wrappedValue))
+                IconTile(systemName: Self.iconName(for: conv),
+                         tint: Self.iconTint(for: conv))
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
-                        Text(conv.wrappedValue.title)
+                        Text(conv.title)
                             .font(Theme.fontHeadline)
                             .foregroundStyle(Theme.textPrimary)
                             .lineLimit(1)
                         Text("·")
                             .font(Theme.fontCaption)
                             .foregroundStyle(Theme.textTertiary)
-                        Text(conv.wrappedValue.relativeDate)
+                        Text(conv.relativeDate)
                             .font(Theme.fontCaption)
                             .foregroundStyle(Theme.textTertiary)
                         Spacer(minLength: 0)
                     }
-                    Text(conv.wrappedValue.previewText)
+                    Text(conv.previewText)
                         .font(Theme.fontCaption)
                         .foregroundStyle(Theme.textSecondary)
                         .lineLimit(2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
             .padding(14)
             .surfaceCard(radius: Theme.radiusCard, elevation: .card)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .contextMenu {
+            Button {
+                renameText = conv.title
+                renameTarget = conv
+            } label: { Label("重命名", systemImage: "pencil") }
+            Button(role: .destructive) {
+                deleteConversation(conv)
+            } label: { Label("删除", systemImage: "trash") }
+        }
+    }
+
+    // MARK: - 行为
+
+    private func newChat() {
+        let new = AppEnvironment.shared.newConversation()
+        try? AppEnvironment.shared.store.save(new)
+        conversations.insert(new, at: 0)
+        selected = new
+    }
+
+    private func deleteConversation(_ conv: Conversation) {
+        conversations.removeAll { $0.id == conv.id }
+        try? AppEnvironment.shared.store.delete(conv.id)
+    }
+
+    private func rename(_ conv: Conversation, to newTitle: String) {
+        let t = newTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { return }
+        var updated = conv
+        updated.title = t
+        updated.updatedAt = Date()
+        if let idx = conversations.firstIndex(where: { $0.id == conv.id }) {
+            conversations[idx] = updated
+        }
+        try? AppEnvironment.shared.store.save(updated)
     }
 
     // MARK: - 图标选择（按对话内容贴合设计稿三类切片）
+
     static func iconName(for conv: Conversation) -> String {
         let t = (conv.title + conv.previewText).lowercased()
         if t.contains("健康") || t.contains("步数") || t.contains("心率") || t.contains("睡眠") {

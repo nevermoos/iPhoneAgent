@@ -79,6 +79,22 @@ struct AnalysisPipeline {
         post(progress)
     }
 
+    /// 清空全部分析结果（照片分析 + 人脸记录 + 进度），用于「重新整理」全量重算。
+    /// 聚类结果（人物 / 场景 / 重复）由后续 `run` 的 `clusterAll` 重新生成并覆盖旧值。
+    func resetAll() async {
+        try? await photoRepo.deleteAll()
+        let p = await progressRepo.load()
+        let reset = AnalysisProgressValue(
+            singletonID: p.singletonID,
+            totalCount: 0,
+            processedCount: 0,
+            status: .idle,
+            lastProcessedLocalIdentifier: nil,
+            faceThresholdSnapshot: p.faceThresholdSnapshot
+        )
+        try? await progressRepo.save(reset)
+    }
+
     // MARK: - 单张处理
 
     private func processOne(_ localID: String) async {

@@ -18,6 +18,7 @@ struct ManualPersonAddView: View {
     @State private var nickname = ""
     @State private var role = ""
     @State private var region = ""
+    @State private var signature = ""
     @State private var remark = ""
     @State private var bio = ""
     @State private var momentTitle = ""
@@ -39,9 +40,8 @@ struct ManualPersonAddView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section("基本信息") {
+        Form {
+            Section("基本信息") {
                     PhotosPicker(selection: $avatarItem, matching: .images) {
                         HStack(spacing: 14) {
                             AvatarView(data: avatarData, name: name.isEmpty ? "?" : name)
@@ -63,6 +63,7 @@ struct ManualPersonAddView: View {
                     TextField("昵称 / 微信名（可选）", text: $nickname)
                     TextField("身份 / 职业（如 产品设计师）", text: $role)
                     TextField("地区（如 北京 朝阳）", text: $region)
+                    TextField("个性签名（可选）", text: $signature)
                 }
 
                 Section("标签") {
@@ -80,7 +81,9 @@ struct ManualPersonAddView: View {
                     TextField("渠道 / 地点（如 上海）", text: $momentChannel)
                 }
 
-                Section("备注") {
+                Section("简介与备注") {
+                    TextField("一句话简介（如 多年老友）", text: $bio, axis: .vertical)
+                        .lineLimit(2...4)
                     TextField("对这个人的印象…", text: $remark, axis: .vertical)
                         .lineLimit(3...6)
                 }
@@ -125,7 +128,6 @@ struct ManualPersonAddView: View {
                     }
                 }
             }
-        }
     }
 
     // MARK: - 保存
@@ -138,6 +140,7 @@ struct ManualPersonAddView: View {
             role: role.isEmpty ? nil : role,
             remark: remark.isEmpty ? nil : remark,
             region: region.isEmpty ? nil : region,
+            signature: signature.isEmpty ? nil : signature,
             bio: bio.isEmpty ? nil : bio,
             avatarData: avatarData,
             sourceType: .manual

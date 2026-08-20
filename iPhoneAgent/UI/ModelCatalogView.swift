@@ -1,11 +1,9 @@
 // iPhoneAgent · UI Layer
-// 本地模型目录（设计稿 06）：介绍卡 + 按供应商分组的模型卡片 + 已下载入口。
+// 本地模型目录（设计稿 06）：介绍卡 + 按供应商分组的模型卡片。
 
 import SwiftUI
 
 struct ModelCatalogView: View {
-    @ObservedObject var model = AppEnvironment.shared.modelManager
-
     var body: some View {
         List {
             Section {
@@ -23,28 +21,6 @@ struct ModelCatalogView: View {
                     }
                 } header: { SectionHeader(title: group.provider.displayName) }
             }
-
-            Section {
-                NavigationLink {
-                    DownloadedModelsView()
-                } label: {
-                    HStack(spacing: 12) {
-                        IconTile(systemName: "internaldrive", tint: Theme.accent)
-                        Text("管理已下载模型")
-                            .font(Theme.fontHeadline)
-                            .foregroundStyle(Theme.textPrimary)
-                        Spacer()
-                        Text("\(model.downloaded.count)")
-                            .font(Theme.fontCaption)
-                            .foregroundStyle(Theme.textSecondary)
-                    }
-                    .padding(14)
-                    .surfaceCard(radius: Theme.radiusRow, elevation: .card)
-                }
-                .buttonStyle(.plain)
-                .listRowSeparator(.hidden)
-                .listRowInsets(EdgeInsets(top: 7, leading: 20, bottom: 7, trailing: 20))
-            } header: { SectionHeader(title: "已下载") }
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)

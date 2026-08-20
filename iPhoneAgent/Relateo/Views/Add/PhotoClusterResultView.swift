@@ -49,7 +49,7 @@ struct PhotoClusterResultView: View {
                 .padding(.bottom, 120)
             }
             .scrollContentBackground(.hidden)
-        }, horizontalPadding: nil)
+        }, background: .custom(Color.appSurface), horizontalPadding: nil)
         .immersiveToolbar()
         .navigationTitle("聚类结果")
         .navigationBarTitleDisplayMode(.inline)
@@ -242,7 +242,13 @@ struct PhotoClusterResultView: View {
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
-        .background(.ultraThinMaterial)
+        .background(Color.appSurface)
+        .overlay(
+            Rectangle()
+                .fill(Color.appSeparator)
+                .frame(height: 0.5)
+                .frame(maxHeight: .infinity, alignment: .top)
+        )
     }
 
     private var totalMemberCount: Int {

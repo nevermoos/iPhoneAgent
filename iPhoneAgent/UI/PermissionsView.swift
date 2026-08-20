@@ -112,6 +112,7 @@ extension PermissionKind {
         case .health: return "heart.fill"
         case .photoLibrary: return "photo.fill"
         case .location: return "location.fill"
+        case .contacts: return "person.crop.rectangle.stack"
         }
     }
     var title: String {
@@ -119,6 +120,7 @@ extension PermissionKind {
         case .health: return "健康"
         case .photoLibrary: return "照片"
         case .location: return "位置"
+        case .contacts: return "通讯录"
         }
     }
     var subtitle: String {
@@ -126,6 +128,7 @@ extension PermissionKind {
         case .health: return "步数、心率、睡眠、运动"
         case .photoLibrary: return "相册检索与场景识别"
         case .location: return "常去地点与地理语义"
+        case .contacts: return "系统联系人导入与批量建档"
         }
     }
     var tint: Color {
@@ -133,6 +136,7 @@ extension PermissionKind {
         case .health: return Theme.danger
         case .photoLibrary: return Theme.photoBlue
         case .location: return Theme.statusGreen
+        case .contacts: return Theme.accent
         }
     }
 }

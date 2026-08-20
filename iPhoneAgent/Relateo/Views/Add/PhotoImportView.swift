@@ -9,7 +9,7 @@ struct PhotoImportView: View {
     @StateObject private var viewModel = PhotoImportViewModel()
 
     var body: some View {
-        FullScreenContainer {
+        FullScreenContainer(content: {
             Group {
                 switch viewModel.status {
                 case .idle, .requestingPermission:
@@ -35,7 +35,7 @@ struct PhotoImportView: View {
                     failureView
                 }
             }
-        }
+        }, background: .custom(Color.appSurface))
         .immersiveToolbar()
         .navigationTitle("相册人脸聚类")
         .task {

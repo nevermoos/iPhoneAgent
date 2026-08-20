@@ -63,6 +63,7 @@ final class ChatManager: ObservableObject {
         isProcessing = true
         toolStatus = nil
         append(Message(role: .user, text: trimmed, images: images))
+        persist()
 
         currentTask = Task { await runTurn(userText: trimmed, images: images) }
     }
@@ -99,7 +100,13 @@ final class ChatManager: ObservableObject {
             toolStatus = nil
         }
 
-        let intent = IntentParser().parse(userText)
+        var intent = IntentParser().parse(userText)
+        // 多模态场景：用户上传了图片、且文本命中「照片/截图」等关键词时，
+        // 这是对**上传图片**的提问（应交给多模态模型直接看图），
+        // 而不是查询系统相册；避免误触 Photo 工具把系统相册信息塞进上下文。
+        if !images.isEmpty, case .findPhoto = intent {
+            intent = .freeChat
+        }
         var toolResults: [ToolResult] = []
 
         switch intent {
@@ -237,6 +244,11 @@ final class ChatManager: ObservableObject {
     }
 
     private func persist() {
+        // 关键修复：先把手头最新的 @Published messages 写回 session.conversation，
+        // 再持久化到磁盘。否则之前保存的会话 messages 始终停留在「加载时那份」，
+        // 用户每次点进历史对话都会看到空对话（数据“丢失”）。
+        session.conversation.messages = messages
+        session.conversation.updatedAt = Date()
         do {
             try store.save(session.conversation)
         } catch {

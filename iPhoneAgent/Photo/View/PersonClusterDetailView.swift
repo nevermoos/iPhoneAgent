@@ -94,6 +94,7 @@ struct PersonClusterDetailView: View {
         .navigationDestination(for: PhotoDestination.self) { dest in
             if let asset = PhotoLibraryManager.shared.fetchAsset(localIdentifier: dest.localIdentifier) {
                 PhotoDetailView(asset: asset)
+                    .toolbar(.hidden, for: .tabBar)
             }
         }
         .task {

@@ -18,10 +18,10 @@ struct AddSourceView: View {
                                subtitle: "扫描相册人脸，自动分组并建档") {
                         PhotoImportView(path: $path)
                     }
-                    sourceCard(icon: "message.rectangle",
+                    sourceCard(icon: "text.bubble.fill",
                                tint: Color.appSuccess,
                                title: "微信截图导入",
-                               subtitle: "OCR 解析主页 / 聊天截图，提取关键信息") {
+                               subtitle: "端侧 AI 解析主页 / 聊天截图，提取关键信息") {
                         WeChatOCRImportView(path: $path)
                     }
                     sourceCard(icon: "person.crop.rectangle.stack",
@@ -36,16 +36,13 @@ struct AddSourceView: View {
                                subtitle: "自由添加人物、标签、关键时刻") {
                         ManualPersonAddView()
                     }
-
-                    // AI 智能补全大卡
-                    aiCompletionCard
                 }
                 .padding(.top, Spacing.xs)
                 .padding(.bottom, Spacing.xxl)
             }
         }
         .immersiveToolbar()
-        .navigationTitle("添加人脉")
+        .navigationTitle("添加人物")
     }
 
     // MARK: - 来源卡
@@ -55,7 +52,7 @@ struct AddSourceView: View {
                                            title: String,
                                            subtitle: String,
                                            @ViewBuilder destination: @escaping () -> Content) -> some View {
-        NavigationLink(destination: destination) {
+        NavigationLink(destination: destination().toolbar(.hidden, for: .tabBar)) {
             HStack(spacing: Spacing.md) {
                 Image(systemName: icon)
                     .font(.system(size: 24, weight: .semibold))
@@ -81,47 +78,6 @@ struct AddSourceView: View {
         .accessibilityLabel("\(title)，\(subtitle)")
     }
 
-    // MARK: - AI 智能补全卡
-
-    private var aiCompletionCard: some View {
-        NavigationLink(value: Route.aiAnalysisImport) {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                HStack(spacing: Spacing.xs) {
-                    Image(systemName: "sparkles")
-                        .font(.system(size: 18, weight: .semibold))
-                    Text("AI 智能补全")
-                        .font(.appHeadline)
-                }
-                .foregroundStyle(.white)
-
-                Text("从截图与对话提取信息，AI 自动补全字段")
-                    .font(.appSubhead)
-                    .foregroundStyle(.white.opacity(0.85))
-
-                HStack {
-                    Spacer()
-                    HStack(spacing: Spacing.xxs) {
-                        Text("AI 智能解析")
-                        Image(systemName: "arrow.right")
-                    }
-                    .font(.appSubhead.weight(.semibold))
-                    .foregroundStyle(Color.appPrimary)
-                    .padding(.horizontal, Spacing.lg)
-                    .padding(.vertical, Spacing.xs + 2)
-                    .background(Capsule().fill(Color.white))
-                }
-            }
-            .padding(Spacing.lg)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: Radius.xl, style: .continuous)
-                    .fill(Color.appPrimary.gradient)
-            )
-            .appShadow(.floating)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("AI 智能补全：从截图与对话提取信息")
-    }
 }
 
 #Preview {

@@ -1,12 +1,10 @@
 // iPhoneAgent · UI Layer
-// 根视图：导航到会话列表，按选择进入聊天。
+// 聊天 Tab 根视图：直接展示会话列表（列表内部自带 NavigationStack 导航到聊天页）。
 
 import SwiftUI
 
 struct ContentView: View {
     @State private var conversations: [Conversation] = []
-    @State private var selection: Conversation?
-    @State private var showChat = false
     @AppStorage("appearance") private var appearanceRaw = AppearanceMode.system.rawValue
 
     private var appearance: AppearanceMode {
@@ -14,23 +12,10 @@ struct ContentView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            ConversationListView(
-                conversations: $conversations,
-                onOpen: { conv in
-                    selection = conv
-                    showChat = true
-                }
-            )
-            .navigationDestination(isPresented: $showChat) {
-                if let conv = selection {
-                    ChatView(conversation: conv)
-                }
-            }
-        }
-        .tint(Theme.accent)
-        .preferredColorScheme(appearance.colorScheme)
-        .task { reload() }
+        ConversationListView(conversations: $conversations)
+            .tint(Theme.accent)
+            .preferredColorScheme(appearance.colorScheme)
+            .task { reload() }
     }
 
     private func reload() {

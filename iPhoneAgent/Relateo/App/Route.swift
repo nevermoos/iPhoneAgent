@@ -19,4 +19,6 @@ enum Route: Hashable {
     case relationshipGraph
     /// 设置页（人脉设置 Tab 内由人脉库顶栏齿轮进入）。
     case settings
+    /// 搜索人脉（在人脉库顶栏搜索 icon 跳转）。
+    case personSearch
 }

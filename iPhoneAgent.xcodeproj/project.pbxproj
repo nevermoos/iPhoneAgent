@@ -180,6 +180,12 @@
 		BEEFCAFE0000000000000066 /* Views/Library/PersonLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000065 /* Views/Library/PersonLibraryView.swift */; };
 		BEEFCAFE0000000000000068 /* Views/Library/PersonRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000067 /* Views/Library/PersonRowView.swift */; };
 		BEEFCAFE000000000000006A /* Views/Library/TagFilterBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000069 /* Views/Library/TagFilterBar.swift */; };
+		99B55DFFCE0ED69BE6F1E94C /* UI/SettingsHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C2D3E4F5A6B7C8D9E0F1A2 /* UI/SettingsHomeView.swift */; };
+		B92468C2BBCC01634568508C /* Photo/View/PhotoHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2D3E4F5A6B7C8D9E0F1A2B3 /* Photo/View/PhotoHomeView.swift */; };
+		0B4D209602AAB5A916E14CDF /* Relateo/Views/Library/PersonHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3E4F5A6B7C8D9E0F1A2B3C4 /* Relateo/Views/Library/PersonHomeView.swift */; };
+		68B598EDFB8F1CA33C285467 /* Relateo/Views/Detail/PersonHomeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F5A6B7C8D9E0F1A2B3C4D5 /* Relateo/Views/Detail/PersonHomeDetailView.swift */; };
+		828332E87CDBAA03001C2277 /* Relateo/Views/Library/PersonSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A6B7C8D9E0F1A2B3C4D5E6 /* Relateo/Views/Library/PersonSearchView.swift */; };
+		5867A1CB49BA3CFF7006D6EE /* Photo/View/AnalysisDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67EA7FDFD176F9BC772E3E76 /* Photo/View/AnalysisDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -366,6 +372,12 @@
 		BEEFCAFE0000000000000065 /* Views/Library/PersonLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Library/PersonLibraryView.swift; sourceTree = "<group>"; };
 		BEEFCAFE0000000000000067 /* Views/Library/PersonRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Library/PersonRowView.swift; sourceTree = "<group>"; };
 		BEEFCAFE0000000000000069 /* Views/Library/TagFilterBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Library/TagFilterBar.swift; sourceTree = "<group>"; };
+		A1C2D3E4F5A6B7C8D9E0F1A2 /* UI/SettingsHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/SettingsHomeView.swift; sourceTree = "<group>"; };
+		B2D3E4F5A6B7C8D9E0F1A2B3 /* Photo/View/PhotoHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/PhotoHomeView.swift; sourceTree = "<group>"; };
+		C3E4F5A6B7C8D9E0F1A2B3C4 /* Relateo/Views/Library/PersonHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonHomeView.swift; sourceTree = "<group>"; };
+		D4F5A6B7C8D9E0F1A2B3C4D5 /* Relateo/Views/Detail/PersonHomeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Detail/PersonHomeDetailView.swift; sourceTree = "<group>"; };
+		E5A6B7C8D9E0F1A2B3C4D5E6 /* Relateo/Views/Library/PersonSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonSearchView.swift; sourceTree = "<group>"; };
+		67EA7FDFD176F9BC772E3E76 /* Photo/View/AnalysisDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/AnalysisDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -448,6 +460,12 @@
 				FACEFEED000000000000006F /* UI/RootTabView.swift */,
 				FACEFEED0000000000000071 /* Photo */,
 				BEEFCAFE000000000000006B /* Relateo */,
+				D4F5A6B7C8D9E0F1A2B3C4D5 /* Relateo/Views/Detail/PersonHomeDetailView.swift */,
+				C3E4F5A6B7C8D9E0F1A2B3C4 /* Relateo/Views/Library/PersonHomeView.swift */,
+				E5A6B7C8D9E0F1A2B3C4D5E6 /* Relateo/Views/Library/PersonSearchView.swift */,
+				B2D3E4F5A6B7C8D9E0F1A2B3 /* Photo/View/PhotoHomeView.swift */,
+				A1C2D3E4F5A6B7C8D9E0F1A2 /* UI/SettingsHomeView.swift */,
+				67EA7FDFD176F9BC772E3E76 /* Photo/View/AnalysisDetailView.swift */,
 			);
 			path = iPhoneAgent;
 			sourceTree = "<group>";
@@ -903,6 +921,12 @@
 				BEEFCAFE0000000000000066 /* Views/Library/PersonLibraryView.swift in Sources */,
 				BEEFCAFE0000000000000068 /* Views/Library/PersonRowView.swift in Sources */,
 				BEEFCAFE000000000000006A /* Views/Library/TagFilterBar.swift in Sources */,
+				68B598EDFB8F1CA33C285467 /* Relateo/Views/Detail/PersonHomeDetailView.swift in Sources */,
+				0B4D209602AAB5A916E14CDF /* Relateo/Views/Library/PersonHomeView.swift in Sources */,
+				828332E87CDBAA03001C2277 /* Relateo/Views/Library/PersonSearchView.swift in Sources */,
+				B92468C2BBCC01634568508C /* Photo/View/PhotoHomeView.swift in Sources */,
+				99B55DFFCE0ED69BE6F1E94C /* UI/SettingsHomeView.swift in Sources */,
+				5867A1CB49BA3CFF7006D6EE /* Photo/View/AnalysisDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

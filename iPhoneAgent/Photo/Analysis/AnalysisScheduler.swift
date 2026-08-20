@@ -59,6 +59,21 @@ final class AnalysisScheduler: ObservableObject {
         queue.addOperation(op)
     }
 
+    /// 重新整理：清空已有分析结果后全量重算（供进度卡「重新整理」按钮调用）。
+    func restart() {
+        guard !isRunning else { return }
+        guard canRun() else { return }
+        isRunning = true
+        let op = AnalysisOperation(pipeline: pipeline, resetFirst: true)
+        op.completionBlock = { [weak self] in
+            DispatchQueue.main.async {
+                self?.isRunning = false
+                Task { await self?.reloadProgress() }
+            }
+        }
+        queue.addOperation(op)
+    }
+
     /// 暂停（挂起队列，进度记为 paused 以便续算）。
     func pause() {
         queue.isSuspended = true

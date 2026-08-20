@@ -31,13 +31,6 @@ struct ChatView: View {
         manager.messages.lastIndex(where: { $0.role == .assistant && $0.toolCall == nil })
     }
 
-    private var canRegenerate: Bool {
-        guard !manager.isProcessing else { return false }
-        let msgs = manager.messages
-        guard let last = msgs.last, last.role == .assistant, last.toolCall == nil else { return false }
-        return msgs.contains(where: { $0.role == .user })
-    }
-
     var body: some View {
         VStack(spacing: 0) {
             if isEmpty {
@@ -58,16 +51,6 @@ struct ChatView: View {
         .background(Theme.background.ignoresSafeArea())
         .navigationTitle(isEmpty ? "" : manager.session.conversation.title)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            if !isEmpty && canRegenerate {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { manager.regenerate() } label: {
-                        Image(systemName: "arrow.clockwise")
-                            .foregroundStyle(Theme.accent)
-                    }
-                }
-            }
-        }
         .onChange(of: manager.messages) { _, _ in scrollToBottom() }
     }
 

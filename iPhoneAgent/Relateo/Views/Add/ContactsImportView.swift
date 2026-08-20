@@ -11,7 +11,7 @@ struct ContactsImportView: View {
     @StateObject private var viewModel = ContactsImportViewModel()
 
     var body: some View {
-        FullScreenContainer {
+        FullScreenContainer(content: {
             Group {
                 switch viewModel.state {
                 case .idle, .requesting, .loading:
@@ -37,7 +37,7 @@ struct ContactsImportView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
-        }
+        }, background: .custom(Color.appSurface))
         .immersiveToolbar()
         .navigationTitle("通讯录导入")
         .task { await viewModel.requestAndFetch(contactsService: env.contactsService) }

@@ -4,6 +4,7 @@ import SwiftUI
 enum ContainerBackground {
     case color
     case material(Material = .ultraThinMaterial)
+    case custom(Color)
 }
 
 /// 全屏容器：将「全屏背景（越安全区铺满）」与「安全区内缩内容（可读可点）」彻底分离。
@@ -58,6 +59,8 @@ struct FullScreenContainer<Content: View>: View {
             Color.appBackground
         case .material(let m):
             Color.clear.background(m)
+        case .custom(let c):
+            c
         }
     }
 }
@@ -72,6 +75,8 @@ extension View {
             return AnyView(self.background(Color.appBackground.ignoresSafeArea(edges: .all)))
         case .material(let m):
             return AnyView(self.background(m))
+        case .custom(let c):
+            return AnyView(self.background(c.ignoresSafeArea(edges: .all)))
         }
     }
 

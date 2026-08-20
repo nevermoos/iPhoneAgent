@@ -1,14 +1,16 @@
 // iPhoneAgent · Services Layer
-// 统一权限申请与状态查询（HealthKit / PhotoKit）。
+// 统一权限申请与状态查询（HealthKit / PhotoKit / CoreLocation / Contacts）。
 
 import HealthKit
 import Photos
 import CoreLocation
+import Contacts
 
 enum PermissionKind: CaseIterable {
     case health
     case photoLibrary
     case location
+    case contacts
 }
 
 enum AuthorizationStatus: Sendable {
@@ -29,6 +31,16 @@ enum Permissions {
             try await PhotoService().requestAuthorization()
         case .location:
             try await LocationService().requestAuthorization()
+        case .contacts:
+            _ = try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Bool, Error>) in
+                CNContactStore().requestAccess(for: .contacts) { granted, error in
+                    if let error {
+                        cont.resume(throwing: AgentError.permissionDenied(error.localizedDescription))
+                    } else {
+                        cont.resume(returning: granted)
+                    }
+                }
+            }
         }
     }
 
@@ -63,6 +75,16 @@ enum Permissions {
             case .restricted: return .restricted
             case .denied: return .denied
             case .authorizedAlways, .authorizedWhenInUse: return .authorized
+            @unknown default: return .notDetermined
+            }
+        case .contacts:
+            let s = CNContactStore.authorizationStatus(for: .contacts)
+            switch s {
+            case .notDetermined: return .notDetermined
+            case .restricted: return .restricted
+            case .denied: return .denied
+            case .authorized: return .authorized
+            case .limited: return .limited
             @unknown default: return .notDetermined
             }
         }

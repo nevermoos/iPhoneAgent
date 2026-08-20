@@ -11,6 +11,8 @@ protocol PhotoAnalysisRepository {
     func unanalyzed(from all: [String]) async -> [String]
     /// 写入/更新单张照片分析结果与人脸记录。
     func upsert(_ value: PhotoAnalysisValue, faces: [FaceRecordValue], sceneLabels: [String]) async throws
+    /// 删除全部分析结果与人脸记录（用于「重新整理」全量重算）。
+    func deleteAll() async throws
     /// 提取所有人脸输入（用于人物聚类）。
     func fetchFaceInputs() async -> [FaceClusterInput]
     /// 提取所有照片的场景标签输入（用于场景分组）。
@@ -47,6 +49,16 @@ struct CoreDataPhotoAnalysisRepository: PhotoAnalysisRepository {
     func unanalyzed(from all: [String]) async -> [String] {
         let analyzed = await analyzedLocalIdentifiers()
         return all.filter { !analyzed.contains($0) }
+    }
+
+    func deleteAll() async throws {
+        try await controller.performBackgroundTask { context in
+            // 先删人脸记录，再删照片分析（显式双删，避免依赖未配置的级联规则）。
+            let faceReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
+            for f in try context.fetch(faceReq) { context.delete(f) }
+            let req: NSFetchRequest<PhotoAnalysis> = PhotoAnalysis.fetchRequest()
+            for p in try context.fetch(req) { context.delete(p) }
+        }
     }
 
     func upsert(_ value: PhotoAnalysisValue, faces: [FaceRecordValue], sceneLabels: [String]) async throws {

@@ -10,7 +10,7 @@ struct WeChatOCRImportView: View {
     @StateObject private var viewModel = WeChatOCRViewModel()
 
     var body: some View {
-        FullScreenContainer {
+        FullScreenContainer(content: {
             Group {
                 switch viewModel.state {
                 case .idle:
@@ -47,7 +47,7 @@ struct WeChatOCRImportView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
-        }
+        }, background: .custom(Color.appSurface))
         .immersiveToolbar()
         .navigationTitle("微信截图导入")
         .onChange(of: viewModel.selectedItem) { _, _ in

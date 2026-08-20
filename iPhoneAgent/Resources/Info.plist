@@ -32,6 +32,10 @@
 	<string>iPhoneAgent 可能需要将分析结果相关的图片保存到照片库。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>iPhoneAgent 需要访问你的照片库，以检索并分析指定日期的照片。</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>iPhoneAgent 需要访问你的位置信息，以分析常去地点与地理语义。</string>
+	<key>NSContactsUsageDescription</key>
+	<string>iPhoneAgent 需要访问你的通讯录，以导入并批量建联系人。</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchScreen</key>
