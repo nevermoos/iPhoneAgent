@@ -3,12 +3,17 @@
 // 有消息则为流式转录（工具调用卡 + 消息气泡）。视觉还原设计稿 02 / 03。
 
 import SwiftUI
+import PhotosUI
 
 struct ChatView: View {
     let conversation: Conversation
     @StateObject private var manager: ChatManager
     @State private var draft: String = ""
     @State private var scrollProxy: ScrollViewProxy?
+    /// 用户从相册选中的图片（降采样后的 JPEG Data）；nil 表示未选图。
+    @State private var pickedImage: Data?
+    /// PhotosPicker 选择项；onChange 时加载为 pickedImage。
+    @State private var photoSelection: PhotosPickerItem?
 
     @Namespace private var bottomID
 
@@ -42,6 +47,9 @@ struct ChatView: View {
             }
             ComposerBar(
                 text: $draft,
+                pickedImage: $pickedImage,
+                photoSelection: $photoSelection,
+                multimodalEnabled: multimodalEnabled,
                 isProcessing: manager.isProcessing,
                 onSend: { send() },
                 onStop: { manager.cancel() }
@@ -113,10 +121,7 @@ struct ChatView: View {
                         Text(s)
                             .foregroundStyle(Theme.textPrimary)
                             .font(Theme.fontBody)
-                        Spacer()
-                        Image(systemName: "arrow.up.right")
-                            .foregroundStyle(Theme.textTertiary)
-                            .font(.system(size: 14, weight: .semibold))
+                        Spacer(minLength: 0)
                     }
                     .padding(14)
                     .glassPill(cornerRadius: Theme.radiusBubble)
@@ -204,9 +209,22 @@ struct ChatView: View {
     private func send(_ text: String? = nil) {
         let content = (text ?? draft).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !content.isEmpty else { return }
+        let images = pickedImage.map { [$0] } ?? []
         draft = ""
-        Task { await manager.send(content) }
+        pickedImage = nil
+        photoSelection = nil
+        Task { await manager.send(content, images: images) }
         scrollToBottom()
+    }
+
+    /// 当前启用的端侧模型是否支持多模态（决定 ComposerBar「+」选图按钮显隐）。
+    /// 非多模态模型不带「+」按钮，避免用户选图后却被纯文本模型忽略。
+    private var multimodalEnabled: Bool {
+        guard let id = AppEnvironment.shared.modelManager.enabledModelID,
+              let item = ModelCatalog.all.first(where: { $0.id == id }) else {
+            return false
+        }
+        return item.isMultimodal
     }
 
     private func isStreaming(index: Int) -> Bool {

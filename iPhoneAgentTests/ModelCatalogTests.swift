@@ -6,9 +6,9 @@ import XCTest
 
 final class ModelCatalogTests: XCTestCase {
     func testCatalogStaticData() {
-        XCTAssertEqual(ModelCatalog.all.count, 6)
+        XCTAssertEqual(ModelCatalog.all.count, 7)
         XCTAssertEqual(ModelCatalog.gemmaModels.count, 2)
-        XCTAssertEqual(ModelCatalog.qwenModels.count, 4)
+        XCTAssertEqual(ModelCatalog.qwenModels.count, 5)
 
         let e2b = ModelCatalog.e2b
         XCTAssertEqual(e2b.provider, .gemma)
@@ -43,6 +43,21 @@ final class ModelCatalogTests: XCTestCase {
         XCTAssertEqual(qwen35.provider, .qwen)
         XCTAssertEqual(qwen35.id, "Qwen3.5-4B-MLX-4bit")
         XCTAssertEqual(qwen35.sizeBytes, 3_057_417_826)
+        XCTAssertTrue(qwen35.isMultimodal, "Qwen3.5-4B-Omni 应标记为多模态")
+
+        let qwen35_2b = ModelCatalog.qwen35_2b
+        XCTAssertEqual(qwen35_2b.provider, .qwen)
+        XCTAssertEqual(qwen35_2b.id, "Qwen3.5-2B-MLX-4bit")
+        XCTAssertEqual(qwen35_2b.repo, "mlx-community/Qwen3.5-2B-MLX-4bit")
+        // 真实 LFS 总大小（来自 HF tree API），与目录 expectedFiles 总和一致。
+        XCTAssertEqual(qwen35_2b.sizeBytes, 1_749_078_691)
+        XCTAssertTrue(qwen35_2b.isMultimodal, "Qwen3.5-2B-Omni 应标记为多模态")
+        // 多模态模型应包含视觉/视频预处理器配置。
+        let names = Set(qwen35_2b.expectedFiles.map(\.path))
+        XCTAssertTrue(names.contains("preprocessor_config.json"))
+        XCTAssertTrue(names.contains("processor_config.json"))
+        XCTAssertTrue(names.contains("video_preprocessor_config.json"))
+        XCTAssertTrue(names.contains("chat_template.jinja"))
     }
 
     /// 保证 catalog 内每个 item 的 expectedFiles 都包含 MLX 必需的关键文件。

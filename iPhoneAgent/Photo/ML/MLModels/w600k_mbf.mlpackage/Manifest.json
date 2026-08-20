@@ -1,0 +1,24 @@
+{
+    "fileFormatVersion": "1.0.0",
+    "itemInfoEntries": {
+        "0035303D-F189-48CC-9BCF-457EADA3340B": {
+            "author": "com.apple.CoreML",
+            "description": "External Metadata Overlay",
+            "name": "Metadata.json",
+            "path": "com.apple.CoreML/Metadata.json"
+        },
+        "92CA44F1-A54E-405A-B658-15A3F7BFC6F5": {
+            "author": "com.apple.CoreML",
+            "description": "External FeatureDescription Overlay",
+            "name": "FeatureDescriptions.json",
+            "path": "com.apple.CoreML/FeatureDescriptions.json"
+        },
+        "DCE5D1AA-97CE-4EA5-971D-8E7C9F15DEDB": {
+            "author": "com.apple.CoreML",
+            "description": "CoreML Model Specification",
+            "name": "w600k_mbf.mlmodel",
+            "path": "com.apple.CoreML/w600k_mbf.mlmodel"
+        }
+    },
+    "rootModelIdentifier": "DCE5D1AA-97CE-4EA5-971D-8E7C9F15DEDB"
+}

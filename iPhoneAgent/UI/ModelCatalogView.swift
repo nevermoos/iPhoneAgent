@@ -37,11 +37,11 @@ struct ModelCatalogView: View {
                         Text("\(model.downloaded.count)")
                             .font(Theme.fontCaption)
                             .foregroundStyle(Theme.textSecondary)
-                        chevron
                     }
                     .padding(14)
                     .surfaceCard(radius: Theme.radiusRow, elevation: .card)
                 }
+                .buttonStyle(.plain)
                 .listRowSeparator(.hidden)
                 .listRowInsets(EdgeInsets(top: 7, leading: 20, bottom: 7, trailing: 20))
             } header: { SectionHeader(title: "已下载") }
@@ -51,13 +51,6 @@ struct ModelCatalogView: View {
         .background(Theme.background)
         .navigationTitle("本地模型")
         .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private var chevron: some View {
-        Image(systemName: "chevron.right")
-            .font(.system(size: 14, weight: .semibold))
-            .foregroundStyle(Theme.textTertiary)
-            .frame(width: 20, height: 20)
     }
 
     private var introCard: some View {

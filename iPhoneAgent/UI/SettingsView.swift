@@ -26,6 +26,12 @@ enum AppearanceMode: String, CaseIterable, Identifiable {
 
 struct SettingsView: View {
     @AppStorage("appearance") private var appearanceRaw = AppearanceMode.system.rawValue
+    /// 思考模式开关（默认关闭）。
+    /// 无论开关是否开启，端侧推理输出都不显示思考过程（引擎层 ThinkFilter 会过滤
+    /// `⚙Input`...`</thought>` 区块，UI 直接呈现最终答案）。开关仅控制是否让模型
+    /// 生成思考内容：关闭 → 注入 `/no_think` 让模型尽量不生成 thinking（更省时省显存）；
+    /// 开启 → 让模型自由思考（可能更准确），但 UI 仍不显示思考过程。
+    @AppStorage("thinkingEnabled") private var thinkingEnabled = false
     private var appearance: AppearanceMode {
         get { AppearanceMode(rawValue: appearanceRaw) ?? .system }
         set { appearanceRaw = newValue.rawValue }
@@ -76,6 +82,10 @@ struct SettingsView: View {
             } header: { SectionHeader(title: "推理引擎") }
 
             Section {
+                thinkingCard
+            } header: { SectionHeader(title: "思考模式") }
+
+            Section {
                 appearanceCard
             } header: { SectionHeader(title: "外观") }
 
@@ -112,17 +122,12 @@ struct SettingsView: View {
 
     private let inset = EdgeInsets(top: 7, leading: 20, bottom: 7, trailing: 20)
 
-    private var chevron: some View {
-        Image(systemName: "chevron.right")
-            .font(.system(size: 14, weight: .semibold))
-            .foregroundStyle(Theme.textTertiary)
-            .frame(width: 20, height: 20)
-    }
-
     private func navRow<Content: View>(
         icon: String, tint: Color, title: String, value: String?,
         @ViewBuilder destination: () -> Content
     ) -> some View {
+        // 关键修复：去掉手动加的 chevron——NavigationLink 默认就有一个右侧箭头，
+        // 加上去会显示两个，视觉重复且不专业。只需在 label 里展示 icon / title / value。
         NavigationLink(destination: destination) {
             HStack(spacing: 12) {
                 IconTile(systemName: icon, tint: tint)
@@ -133,11 +138,11 @@ struct SettingsView: View {
                         .font(Theme.fontCaption)
                         .foregroundStyle(Theme.textSecondary)
                 }
-                chevron
             }
             .padding(14)
             .surfaceCard(radius: Theme.radiusRow, elevation: .card)
         }
+        .buttonStyle(.plain)
         .listRowSeparator(.hidden)
         .listRowInsets(inset)
     }
@@ -187,7 +192,7 @@ struct SettingsView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             if !isMLXLinked {
-                Text("当前构建未集成 MLX 推理内核：选择本地模型需在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers。")
+                Text(mlxUnavailableHint)
                     .font(Theme.fontCaption2)
                     .foregroundStyle(Theme.textTertiary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -205,6 +210,31 @@ struct SettingsView: View {
         .listRowInsets(inset)
     }
 
+    // MARK: - 思考模式卡
+
+    private var thinkingCard: some View {
+        HStack(spacing: 10) {
+            IconTile(systemName: "brain.head.profile", tint: Theme.accent2)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("思考模式")
+                    .font(Theme.fontHeadline)
+                    .foregroundStyle(Theme.textPrimary)
+                Text("关闭时推理更快更省显存；开启时模型可深入思考更准确。无论开关如何，输出均不显示思考过程，直接呈现结果。")
+                    .font(Theme.fontCaption2)
+                    .foregroundStyle(Theme.textTertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 8)
+            Toggle("", isOn: $thinkingEnabled)
+                .labelsHidden()
+                .tint(Theme.accent)
+        }
+        .padding(14)
+        .surfaceCard(radius: Theme.radiusRow, elevation: .card)
+        .listRowSeparator(.hidden)
+        .listRowInsets(inset)
+    }
+
     private var statusBadge: some View {
         HStack(spacing: 5) {
             Circle()
@@ -214,6 +244,15 @@ struct SettingsView: View {
                 .font(Theme.fontCaption)
                 .foregroundStyle(engineStatus.isOperational ? Theme.success : Theme.warning)
         }
+    }
+
+    /// MLX 不可用时的设置页提示文案（区分模拟器与未集成）。
+    private var mlxUnavailableHint: String {
+        #if targetEnvironment(simulator)
+        return "iOS 模拟器不支持 MLX 推理（Metal GPU 限制）。请连接 iPhone 真机使用本地模型。"
+        #else
+        return "当前构建未集成 MLX 推理内核：选择本地模型需在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers。"
+        #endif
     }
 
     // MARK: - 外观卡

@@ -28,6 +28,7 @@ classDiagram
         +system / user / assistant / tool
     }
     class MockModelEngine {
+        <<deprecated>>
         +String id
         +generate(...) AsyncThrowingStream~ModelChunk, Error~
     }
@@ -39,9 +40,14 @@ classDiagram
         +Bool isEnabled
         +generate(...) AsyncThrowingStream~ModelChunk, Error~
     }
+    class NoopEngine {
+        +String id
+        +generate(...) AsyncThrowingStream~ModelChunk, Error~
+    }
     MockModelEngine ..|> LocalModelEngine
     GemmaMLXEngine ..|> LocalModelEngine
     RemoteAPIClient ..|> LocalModelEngine
+    NoopEngine ..|> LocalModelEngine
     ModelMessage --> ModelRole
 
     %% ===== 服务层 =====
@@ -166,13 +172,27 @@ classDiagram
     IntentParser --> AgentIntent
 
     %% ===== UI 层 =====
+    class RootTabView
     class ContentView
     class ConversationListView
     class ChatView
     class MessageBubble
     class ToolCallView
     class ComposerBar
+    class AlbumListView
+    class PersonLibraryView
+    class SettingsView
+    class Route {
+        <<enum>>
+        +personDetail / personEdit / photoClusterResult
+        +aiAnalysisImport / addSource / relationshipGraph / settings
+    }
     class Theme
+    RootTabView --> ContentView
+    RootTabView --> AlbumListView
+    RootTabView --> PersonLibraryView
+    RootTabView --> SettingsView
+    RootTabView --> Route
     ChatView --> ChatManager
     ChatView --> MessageBubble
     ChatView --> ToolCallView
@@ -204,8 +224,22 @@ classDiagram
     %% ===== DI =====
     class AppEnvironment {
         <<@MainActor singleton>>
-        +LocalModelEngine modelEngine
+        +LocalModelEngine currentEngine
+        +EngineStatus effectiveEngineStatus
         +makeChatManager(Conversation?) ChatManager
+    }
+    class RelateoEnvironment {
+        <<@MainActor @Observable singleton>>
+        +ModelContainer modelContainer
+        +FaceClusterService faceClusterService
+        +OCRService ocrService
+        +ContactsImportService contactsService
+    }
+    class AppContainer {
+        <<singleton>>
+        +PersistenceController persistence
+        +AnalysisPipeline pipeline
+        +AnalysisScheduler scheduler
     }
     AppEnvironment --> LocalModelEngine
     AppEnvironment --> HealthServicing
@@ -213,3 +247,6 @@ classDiagram
     AppEnvironment --> VisionServicing
     AppEnvironment --> ToolDispatcher
     AppEnvironment --> ConversationStore
+    RelateoEnvironment --> FaceClusterService
+    AppContainer --> AnalysisPipeline
+    AppContainer --> AnalysisScheduler

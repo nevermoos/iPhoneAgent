@@ -13,12 +13,25 @@ import Foundation
     @Published private(set) var engineDisplayName: String = "未启用本地模型"
     @Published var notice: String?
 
+    /// 当前启用模型的后台预加载状态。UI 可据此展示「预加载中…」提示。
+    @Published private(set) var preloadState: PreloadState = .idle
+    /// 后台预加载任务的句柄，便于切模型时取消旧任务、避免重复加载浪费资源。
+    private var preloadTask: Task<Void, Never>?
+
     let downloader: ModelDownloading
 
     private let fileManager: FileManager
     private let defaults: UserDefaults
     private let modelsRoot: URL
     private var activeHandles: [String: DownloadHandle] = [:]
+
+    /// 后台预加载状态枚举。
+    enum PreloadState: Equatable {
+        case idle
+        case loading(modelID: String)
+        case ready(modelID: String)
+        case failed(modelID: String, message: String)
+    }
 
     init(downloader: ModelDownloading? = nil,
          fileManager: FileManager = .default,
@@ -35,6 +48,19 @@ import Foundation
         self.engineDisplayName = "未启用本地模型"
         self.loadPersisted()
         self.syncEngineLabel()
+        // app 启动后如果之前已启用本地模型，延迟几秒再在后台预加载：
+        // 1) 避开 app 启动期的内存峰值（SwiftUI 首帧渲染 + 各种初始化同时进行，
+        //    此时再叠加数 GB 的模型加载极易触发 jetsam OOM → 启动即闪退）；
+        // 2) 延迟后 app 已稳定，加载成功率更高；
+        // 3) 实际加载在 Task.detached 后台线程执行（见 startPreloadingEnabledModel），
+        //    不阻塞主线程，UI 无卡顿。
+        if enabledModelID != nil {
+            Task { [weak self] in
+                try? await Task.sleep(nanoseconds: 3_000_000_000) // 延迟 3 秒
+                guard let self, !Task.isCancelled else { return }
+                self.startPreloadingEnabledModel()
+            }
+        }
     }
 
     // MARK: - 下载编排
@@ -321,11 +347,73 @@ import Foundation
         } else if weightsPath(for: id) == nil {
             notice = "已启用「\(model.directoryName)」，但未找到权重目录，推理时可能会失败，请确认模型文件完整。"
         } else {
+            #if targetEnvironment(simulator)
+            notice = "已启用「\(model.directoryName)」。iOS 模拟器不支持 MLX 推理（Metal GPU 限制），请连接 iPhone 真机使用本地模型。"
+            #else
             notice = "已启用「\(model.directoryName)」。当前构建未集成 MLX 推理内核，本地模型暂无法运行；请在 Xcode 添加 mlx-swift-lm 与 swift-transformers 并勾选 MLXLLM/MLXLMCommon/Tokenizers。"
+            #endif
         }
         persistEnabled()
         persistDownloaded()
         syncEngineLabel()
+        // 4) 启动后台预加载：模型启用后立即在后台调用 MLX load 把 ModelContainer 缓存好，
+        // 用户进聊天界面第一次发消息时无需再等几秒到几十秒的加载时间（4-bit 大模型首次加载开销大）。
+        // preloader 内部会复用 MLXRuntimeCache actor，加载完成后 ChatManager 直接 isReady()=true 即可用。
+        startPreloadingEnabledModel()
+    }
+
+    // MARK: - 后台预加载
+
+    /// 启动后台预加载当前启用的模型。切模型时旧任务会被取消，避免重复加载浪费资源。
+    ///
+    /// 关键实现细节：用 `Task.detached(priority: .utility)` 而非普通 `Task { }`——
+    /// 普通创建的 Task 会继承当前 actor 上下文（ModelManager 是 @MainActor），
+    /// 加载流程的同步部分（构造、文件预检等）会占用主线程；而 `Task.detached`
+    /// 不继承任何 actor 上下文，整个加载流程在全局并发线程池的后台线程执行，
+    /// 主线程完全不被占用（用户要求「放在后台异步线程预加载」）。
+    /// 状态更新通过 `await MainActor.run` 回主线程（@Published 属性必须在 MainActor 上写）。
+    func startPreloadingEnabledModel() {
+        // 取消上一次仍在进行中的预加载
+        preloadTask?.cancel()
+
+        guard let id = enabledModelID,
+              let path = weightsPath(for: id) else {
+            preloadState = .idle
+            return
+        }
+
+        preloadState = .loading(modelID: id)
+        let modelID = id
+        preloadTask = Task.detached(priority: .utility) { [weak self] in
+            // 模拟器/未链接 MLX：load() 会立即抛 engineUnavailable，UI 走对应文案。
+            // 这里不吞错，捕获后写到 preloadState.failed 让上层展示。
+            do {
+                let engine = GemmaMLXEngine(weightsPath: path)
+                if !(await engine.isReady()) {
+                    try await engine.load()
+                }
+                guard !Task.isCancelled else { return }
+                await MainActor.run {
+                    self?.preloadState = .ready(modelID: modelID)
+                }
+            } catch is CancellationError {
+                // 被取消时静默，不覆盖状态（用户已切到新模型，会被新任务的 loading/ready 覆盖）
+                return
+            } catch {
+                guard !Task.isCancelled else { return }
+                let msg = (error as? AgentError)?.errorDescription ?? error.localizedDescription
+                await MainActor.run {
+                    self?.preloadState = .failed(modelID: modelID, message: msg)
+                }
+            }
+        }
+    }
+
+    /// 用户主动禁用 / 切换到 Apple 模型时调用：取消后台预加载任务，释放资源。
+    func cancelPreload() {
+        preloadTask?.cancel()
+        preloadTask = nil
+        preloadState = .idle
     }
 
     /// 检查模型目录下 MLX 加载所需的最关键文件：
@@ -360,6 +448,8 @@ import Foundation
         persistEnabled()
         persistDownloaded()
         syncEngineLabel()
+        // 取消该模型的后台预加载，避免无效加载浪费资源
+        cancelPreload()
     }
 
     // MARK: - 删除

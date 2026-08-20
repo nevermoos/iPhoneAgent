@@ -78,8 +78,7 @@ final class AppEnvironment {
             }
             guard isMLXLinked else {
                 return (NoopEngine(), .unsupported(reason:
-                    "已启用「\(displayName(forModelID: id))」，但当前构建未集成 MLX 推理内核，无法运行本地模型。" +
-                    "请在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
+                    Self.mlxUnavailableReason(modelName: displayName(forModelID: id))
                 ))
             }
             let name = displayName(forModelID: id)
@@ -112,7 +111,7 @@ final class AppEnvironment {
             }
             guard isMLXLinked else {
                 return (NoopEngine(), .unsupported(reason:
-                    "当前构建未集成 MLX 推理内核，无法运行本地模型。请在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
+                    Self.mlxUnavailableReason(modelName: displayName(forModelID: id))
                 ))
             }
             let name = displayName(forModelID: id)
@@ -144,6 +143,18 @@ final class AppEnvironment {
     /// 从 ModelManager 目录里查 id 对应的展示名；查不到则回退到「MLX 本地模型」。
     private func displayName(forModelID id: String) -> String {
         modelManager.catalog.first(where: { $0.id == id })?.displayName ?? "MLX 本地模型"
+    }
+
+    /// MLX 不可用时给用户的可操作原因（区分模拟器与未集成两种场景）。
+    private static func mlxUnavailableReason(modelName: String) -> String {
+        #if targetEnvironment(simulator)
+        _ = modelName
+        return "iOS 模拟器不支持 MLX 推理（Metal GPU 限制，MLX 后端在模拟器会崩溃）。" +
+               "请连接 iPhone 真机，在真机上运行即可使用本地模型。"
+        #else
+        return "已启用「\(modelName)」，但当前构建未集成 MLX 推理内核，无法运行本地模型。" +
+               "请在 Xcode 添加 mlx-swift-lm 与 huggingface/swift-transformers，并勾选 MLXLLM / MLXLMCommon / Tokenizers 三个框架。"
+        #endif
     }
 
     func newConversation() -> Conversation {

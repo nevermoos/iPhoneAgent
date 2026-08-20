@@ -6,5 +6,10 @@
 	<true/>
 	<key>com.apple.developer.healthkit.access</key>
 	<array/>
+	<!-- MLX 端侧大模型加载必备：允许 app 使用超过常规 jetsam 限制的内存。
+	     MLX 官方文档（running-on-ios.md）明确推荐加载多 GB 权重的 app 加此 entitlement，
+	     否则加载 gemma-4-e2b(3.6GB) 等大模型时会因内存超限被系统直接终止（启动即闪退）。 -->
+	<key>com.apple.developer.kernel.increased-memory-limit</key>
+	<true/>
 </dict>
 </plist>

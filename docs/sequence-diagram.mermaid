@@ -1,3 +1,21 @@
+%% ===== App 启动 / 首屏 Tab 入口 =====
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant App as iPhoneAgentApp
+    participant RT as RootTabView
+    participant PLM as PhotoLibraryManager
+    participant AC as AppContainer
+
+    U->>App: 启动 App
+    App->>App: init() 注册 BGProcessingTask（相册后台分析）
+    App->>RT: WindowGroup 渲染 RootTabView
+    RT->>RT: .task bootstrap()
+    RT->>PLM: requestAccess() 申请相册权限
+    PLM-->>RT: 授权结果
+    RT->>AC: progressRepo.load() 预热分析进度
+    RT-->>U: 显示底部 Tab 栏（默认「聊天」）
+
 %% ===== 功能1：健康分析 =====
 sequenceDiagram
     autonumber

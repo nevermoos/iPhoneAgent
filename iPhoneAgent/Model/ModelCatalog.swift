@@ -65,7 +65,7 @@ enum ModelCatalog {
     )
 
     // MARK: - 阿里千问 Qwen（移动端友好）
-    static let qwenModels: [ModelCatalogItem] = [qwen06, qwen17, qwen4, qwen35]
+    static let qwenModels: [ModelCatalogItem] = [qwen06, qwen17, qwen4, qwen35, qwen35_2b]
 
     static let qwen06 = ModelCatalogItem(
         id: "Qwen3-0.6B-4bit",
@@ -139,13 +139,14 @@ enum ModelCatalog {
     static let qwen35 = ModelCatalogItem(
         id: "Qwen3.5-4B-MLX-4bit",
         provider: .qwen,
-        displayName: "Qwen3.5 4B",
+        displayName: "Qwen3.5 4B Omni",
         repo: "mlx-community/Qwen3.5-4B-MLX-4bit",
         quantization: "4-bit MLX（多模态）",
         sizeBytes: 3_057_417_826,
         minDeviceNote: "最新一代 Qwen3.5 · 图文多模态",
         repoURL: URL(string: "\(primaryHost)/mlx-community/Qwen3.5-4B-MLX-4bit")!,
         collectionURL: qwenCollectionURL,
+        isMultimodal: true,
         expectedFiles: [
             ExpectedModelFile(path: "chat_template.jinja", sizeBytes: 7756),
             ExpectedModelFile(path: "config.json", sizeBytes: 3366),
@@ -157,6 +158,39 @@ enum ModelCatalog {
             ExpectedModelFile(path: "vocab.json", sizeBytes: 6_722_759),
             ExpectedModelFile(path: "model.safetensors.index.json", sizeBytes: 101_944),
             ExpectedModelFile(path: "model.safetensors", sizeBytes: 3_034_300_695, isLFS: true)
+        ]
+    )
+
+    /// Qwen3.5 2B Omni（端侧多模态 · MLX 4bit）。
+    ///
+    /// 这是阿里 Qwen3.5 系列的 2B 多模态版本，由 mlx-community 用 mlx-vlm 从
+    /// `Qwen/Qwen3.5-2B` 转换而来，包含视觉/视频预处理器配置（preprocessor_config.json /
+    /// processor_config.json / video_preprocessor_config.json）与原生 chat_template.jinja，
+    /// 支持 `enable_thinking` 开关与 `</think>` 思考标签格式。
+    ///
+    /// 体积约 1.75GB，是 Qwen3.5 多模态里移动端最轻量的选择。
+    static let qwen35_2b = ModelCatalogItem(
+        id: "Qwen3.5-2B-MLX-4bit",
+        provider: .qwen,
+        displayName: "Qwen3.5 2B Omni",
+        repo: "mlx-community/Qwen3.5-2B-MLX-4bit",
+        quantization: "4-bit MLX（多模态）",
+        sizeBytes: 1_749_078_691,
+        minDeviceNote: "最新一代 Qwen3.5 · 2B 多模态 · 移动端轻量首选",
+        repoURL: URL(string: "\(primaryHost)/mlx-community/Qwen3.5-2B-MLX-4bit")!,
+        collectionURL: qwenCollectionURL,
+        isMultimodal: true,
+        expectedFiles: [
+            ExpectedModelFile(path: "chat_template.jinja", sizeBytes: 7755),
+            ExpectedModelFile(path: "config.json", sizeBytes: 3113),
+            ExpectedModelFile(path: "preprocessor_config.json", sizeBytes: 390),
+            ExpectedModelFile(path: "processor_config.json", sizeBytes: 1300),
+            ExpectedModelFile(path: "video_preprocessor_config.json", sizeBytes: 385),
+            ExpectedModelFile(path: "tokenizer.json", sizeBytes: 19_989_343, isLFS: true),
+            ExpectedModelFile(path: "tokenizer_config.json", sizeBytes: 1139),
+            ExpectedModelFile(path: "vocab.json", sizeBytes: 6_722_759),
+            ExpectedModelFile(path: "model.safetensors.index.json", sizeBytes: 81_722),
+            ExpectedModelFile(path: "model.safetensors", sizeBytes: 1_722_271_785, isLFS: true)
         ]
     )
 

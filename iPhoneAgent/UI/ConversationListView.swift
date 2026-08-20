@@ -110,10 +110,6 @@ struct ConversationListView: View {
                         .foregroundStyle(Theme.textSecondary)
                         .lineLimit(2)
                 }
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Theme.textTertiary)
-                    .frame(width: 20, height: 20)
             }
             .padding(14)
             .surfaceCard(radius: Theme.radiusCard, elevation: .card)

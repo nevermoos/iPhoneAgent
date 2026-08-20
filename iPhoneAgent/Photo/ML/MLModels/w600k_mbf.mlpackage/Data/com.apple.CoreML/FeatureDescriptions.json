@@ -1,0 +1,18 @@
+{
+  "Inputs" : {
+    "input.1" : {
+      "MLFeatureShortDescription" : "MultiArray of shape (1, 0, 3, 112, 112). The first and second dimensions correspond to sequence and batch size, respectively"
+    }
+  },
+  "Outputs" : {
+    "516" : {
+      "MLFeatureShortDescription" : "MultiArray of shape (1, 1, 512, 1, 1). The first and second dimensions correspond to sequence and batch size, respectively"
+    }
+  },
+  "TrainingInputs" : {
+
+  },
+  "States" : {
+
+  }
+}

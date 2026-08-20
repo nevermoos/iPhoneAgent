@@ -32,8 +32,8 @@ iPhoneAgent 把"本地 AI 推理"和"本地隐私数据"连接起来，让你用
 ## 快速开始
 
 1. 用 Xcode 打开 `iPhoneAgent.xcodeproj`（部署目标 iOS 17.0+，建议真机或带隐私数据的模拟器）。
-2. 进入 **设置 → 数据权限**，分别授予 健康 / 照片 / 位置 权限。
-3. 进入 **模型**，下载并**启用**一个端侧模型（Google Gemma 或 阿里千问；默认无模型时使用离线演示引擎，可直接对话）。
+2. 进入底部 **人脉设置** Tab，点右上角齿轮进入 **设置 → 数据权限**，分别授予 健康 / 照片 / 位置 权限。
+3. 在 **人脉设置 → 设置 → 本地模型** 中，下载并**启用**一个端侧模型（Apple 端侧模型 iOS 26+，或下载 Gemma / Qwen 等 MLX 本地模型；未配置可用引擎时聊天会引导你去启用，不会返回演示数据）。
 4. 在对话页输入问题，或从快捷建议中选择一条本地数据分析示例开始。
 
 > 关于"启用模型"：启用操作**只切换当前推理引擎的标记**，不会删除任何已下载的模型权重。
@@ -85,8 +85,8 @@ docs/                        # 架构设计 / 产品需求 / 图表
 
 ## 技术架构要点
 
-- **模型可插拔**：统一协议 `LocalModelEngine`，默认 `MockModelEngine`，可切换 `GemmaMLXEngine`（MLX Swift，条件引入 `#if ENABLE_GEMMA_MLX`，权重不进仓库）。工程**开箱可编译、可真机运行**。
-- **工具编排不依赖原生 function-calling**：由 `IntentParser` + `ToolDispatcher` + `Tools` 在业务层完成，因此 Mock 确定性、可测试、可脱离设备框架跑通核心逻辑。
+- **模型可插拔**：统一协议 `LocalModelEngine`，运行时在 `AppleOnDeviceEngine`（iOS 26+ 设备内置）与 `GemmaMLXEngine`（MLX 本地权重）间解析；二者皆不可用时为 `NoopEngine`（给出引导，不返回演示数据）。MLX 以 SPM 包链接、`canImport(MLXLLM)` 运行时判定，Apple 端侧以 `canImport(FoundationModels)` 条件编译。
+- **工具编排不依赖原生 function-calling**：由 `IntentParser` + `ToolDispatcher` + `Tools` 在业务层完成，因此逻辑确定性、可测试、可脱离设备框架跑通核心逻辑。
 - **流式体验**：模型流式输出、工具状态（"正在读取健康数据…"）以 `AsyncThrowingStream` 逐条回报，UI 逐字渲染。
 - **测试友好**：`Services` 通过 `Servicing` 协议注入 Mock，`iPhoneAgentTests` 覆盖引擎、服务、工具、意图与对话编排。
 
@@ -96,6 +96,7 @@ docs/                        # 架构设计 / 产品需求 / 图表
 
 - `docs/system_design.md` —— 分层架构设计 + 任务分解（面向工程师）
 - `docs/prd.md` —— 产品需求文档（面向产品/需求）
+- `docs/interaction-design.md` —— 交互文档（导航结构 / 分 Tab 交互 / 屏幕清单）
 - `docs/class-diagram.mermaid` / `docs/sequence-diagram.mermaid` —— 类图与时序图
 
 ---

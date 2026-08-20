@@ -14,8 +14,11 @@
 | 关联工程 | `iPhoneAgent`（Swift/SwiftUI，分层架构：Model / Agent / Services / UI / Intents） |
 | 现有关键设施 | `AppEnvironment`（DI 容器）、`LocalModelEngine` 协议、`MockModelEngine`（默认）、`GemmaMLXEngine`（桩，含 `#if ENABLE_GEMMA_MLX` 守卫）、`ModelConfig.weightsPath`、`Theme.swift`、`ConversationListView`、`ContentView`、`AgentError` |
 
+### 导航说明（随首屏 Tab 化更新）
+本功能随「设置」页并入 **人脉设置 Tab**：用户进入底部「人脉设置」Tab，点人脉库顶栏的齿轮即可进入「设置」，再进入「本地模型 / 已下载模型」管理区。（原设计稿的「对话列表齿轮进入设置」路径仍作为兜底保留。）
+
 ### 原始需求复述
-在 App 内新增「设置」页面，用户启动后可在设置中进入「本地模型」管理区，完成：① 从模型目录展示可下载的 Google Gemma 4 本地模型（MLX 在 Apple Silicon/iOS 运行）；② 触发下载（从 HuggingFace 拉取权重分片 + tokenizer + config），含清晰进度、已下载/总大小、可取消/重试；③ 模型管理（已下载列表、占用存储、删除、标记启用）；④ 加载与启用（启用后对话引擎切到 `GemmaMLXEngine` 本地推理；未下载/未启用则回退 `MockModelEngine`）。
+在 App 内新增「设置」页面，用户启动后可在设置中进入「本地模型」管理区，完成：① 从模型目录展示可下载的 Google Gemma 4 本地模型（MLX 在 Apple Silicon/iOS 运行）；② 触发下载（从 HuggingFace 拉取权重分片 + tokenizer + config），含清晰进度、已下载/总大小、可取消/重试；③ 模型管理（已下载列表、占用存储、删除、标记启用）；④ 加载与启用（启用后对话引擎切到 `GemmaMLXEngine` 本地推理；未下载/未启用时由 `AppEnvironment` 解析为 `NoopEngine` 并给出引导，不回退演示数据）。
 
 **真实可用模型项（2026 已发布，来自联网检索）：**
 - **Gemma 4 E2B** — 4-bit MLX，约 2.5GB 下载，手机最适配，2B 有效参数

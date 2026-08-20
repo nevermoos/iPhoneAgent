@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model name="PhotoManager" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="21265" systemVersion="22G74" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="PhotoAnalysis" representedClassName="PhotoAnalysis" syncable="YES" codeGenerationStrategy="manual">
+        <attribute name="localIdentifier" optional="NO" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="analysisVersion" optional="YES" attributeType="Integer 32" defaultValueString="0" spotlightIndexable="NO"/>
+        <attribute name="featurePrint" optional="YES" attributeType="Binary" spotlightIndexable="NO"/>
+        <attribute name="faceEmbedding" optional="YES" attributeType="Binary" spotlightIndexable="NO"/>
+        <attribute name="perceptualHash" optional="YES" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="detectedFaceCount" optional="YES" attributeType="Integer 32" defaultValueString="0" spotlightIndexable="NO"/>
+        <attribute name="isAnalyzed" optional="YES" attributeType="Boolean" defaultValueString="NO" spotlightIndexable="NO"/>
+        <attribute name="analyzedAt" optional="YES" attributeType="Date" spotlightIndexable="NO"/>
+        <attribute name="duplicateGroupID" optional="YES" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="sceneLabelsCSV" optional="YES" attributeType="String" spotlightIndexable="NO"/>
+        <relationship name="faces" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="FaceRecord" inverseName="photo" inverseEntity="FaceRecord"/>
+        <relationship name="sceneTags" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="SceneTag" inverseName="photos" inverseEntity="SceneTag"/>
+        <relationship name="duplicateGroup" optional="YES" toMany="NO" maxCount="1" deletionRule="Nullify" destinationEntity="DuplicateGroup" inverseName="members" inverseEntity="DuplicateGroup"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <value expression="localIdentifier"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    <entity name="FaceRecord" representedClassName="FaceRecord" syncable="YES" codeGenerationStrategy="manual">
+        <attribute name="id" optional="NO" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="localIdentifier" optional="YES" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="bboxX" optional="YES" attributeType="Double" defaultValueString="0" spotlightIndexable="NO"/>
+        <attribute name="bboxY" optional="YES" attributeType="Double" defaultValueString="0" spotlightIndexable="NO"/>
+        <attribute name="bboxW" optional="YES" attributeType="Double" defaultValueString="0" spotlightIndexable="NO"/>
+        <attribute name="bboxH" optional="YES" attributeType="Double" defaultValueString="0" spotlightIndexable="NO"/>
+        <attribute name="embedding" optional="NO" attributeType="Binary" spotlightIndexable="NO"/>
+        <attribute name="personClusterID" optional="YES" attributeType="String" spotlightIndexable="NO"/>
+        <relationship name="photo" optional="YES" toMany="NO" maxCount="1" deletionRule="Nullify" destinationEntity="PhotoAnalysis" inverseName="faces" inverseEntity="PhotoAnalysis"/>
+        <relationship name="person" optional="YES" toMany="NO" maxCount="1" deletionRule="Nullify" destinationEntity="PersonCluster" inverseName="faces" inverseEntity="PersonCluster"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <value expression="id"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    <entity name="PersonCluster" representedClassName="PersonCluster" syncable="YES" codeGenerationStrategy="manual">
+        <attribute name="clusterID" optional="NO" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="displayName" optional="YES" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="representativeLocalIdentifier" optional="YES" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="isPinned" optional="YES" attributeType="Boolean" defaultValueString="NO" spotlightIndexable="NO"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" spotlightIndexable="NO"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" spotlightIndexable="NO"/>
+        <relationship name="faces" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="FaceRecord" inverseName="person" inverseEntity="FaceRecord"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <value expression="clusterID"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    <entity name="SceneTag" representedClassName="SceneTag" syncable="YES" codeGenerationStrategy="manual">
+        <attribute name="tagID" optional="NO" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="label" optional="NO" attributeType="String" spotlightIndexable="NO"/>
+        <relationship name="photos" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="PhotoAnalysis" inverseName="sceneTags" inverseEntity="PhotoAnalysis"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <value expression="tagID"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    <entity name="DuplicateGroup" representedClassName="DuplicateGroup" syncable="YES" codeGenerationStrategy="manual">
+        <attribute name="groupID" optional="NO" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="suggestedKeepLocalIdentifier" optional="YES" attributeType="String" spotlightIndexable="NO"/>
+        <relationship name="members" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="PhotoAnalysis" inverseName="duplicateGroup" inverseEntity="PhotoAnalysis"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <value expression="groupID"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    <entity name="AnalysisProgress" representedClassName="AnalysisProgress" syncable="YES" codeGenerationStrategy="manual">
+        <attribute name="singletonID" optional="NO" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="totalCount" optional="YES" attributeType="Integer 32" defaultValueString="0" spotlightIndexable="NO"/>
+        <attribute name="processedCount" optional="YES" attributeType="Integer 32" defaultValueString="0" spotlightIndexable="NO"/>
+        <attribute name="status" optional="YES" attributeType="String" defaultValueString="idle" spotlightIndexable="NO"/>
+        <attribute name="lastProcessedLocalIdentifier" optional="YES" attributeType="String" spotlightIndexable="NO"/>
+        <attribute name="startedAt" optional="YES" attributeType="Date" spotlightIndexable="NO"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" spotlightIndexable="NO"/>
+        <attribute name="faceThresholdSnapshot" optional="YES" attributeType="Double" defaultValueString="0.5" spotlightIndexable="NO"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <value expression="singletonID"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+</model>

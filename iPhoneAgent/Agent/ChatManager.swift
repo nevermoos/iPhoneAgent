@@ -55,15 +55,16 @@ final class ChatManager: ObservableObject {
     }
 
     /// 发送用户消息：追加用户气泡后异步执行一轮对话。
-    func send(_ text: String) {
+    /// images：用户附带的图片（JPEG Data），用于多模态提问；纯文本模型会忽略。
+    func send(_ text: String, images: [Data] = []) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !isProcessing else { return }
 
         isProcessing = true
         toolStatus = nil
-        append(Message(role: .user, text: trimmed))
+        append(Message(role: .user, text: trimmed, images: images))
 
-        currentTask = Task { await runTurn(userText: trimmed) }
+        currentTask = Task { await runTurn(userText: trimmed, images: images) }
     }
 
     /// 取消当前生成（停止按钮）。
@@ -92,7 +93,7 @@ final class ChatManager: ObservableObject {
 
     // MARK: - 一轮对话编排
 
-    private func runTurn(userText: String) async {
+    private func runTurn(userText: String, images: [Data] = []) async {
         defer {
             isProcessing = false
             toolStatus = nil
@@ -131,7 +132,7 @@ final class ChatManager: ObservableObject {
 
         var modelMessages: [ModelMessage] = [
             ModelMessage(role: .system, content: systemPrompt),
-            ModelMessage(role: .user, content: userText)
+            ModelMessage(role: .user, content: userText, images: images)
         ]
         for r in toolResults {
             modelMessages.append(ModelMessage(role: .tool, content: r.payload ?? r.summary, toolName: r.toolName))
@@ -150,7 +151,13 @@ final class ChatManager: ObservableObject {
             if !(await activeEngine.isReady()) {
                 try await activeEngine.load()
             }
-            for try await chunk in activeEngine.generate(messages: modelMessages, config: ModelConfig()) {
+            // 思考模式开关：读取持久化的 thinkingEnabled（@AppStorage，默认 false）。
+            // 无论开关如何，推理输出都不显示思考过程（GemmaMLXEngine 内 ThinkFilter 会
+            // 过滤 `⚙Input`...`</thought>` 区块）；开关仅决定是否注入 `/no_think` 让模型
+            // 尽量不生成 thinking。默认关闭 → 注入 `/no_think` 节省推理时间与显存。
+            let thinkingEnabled = (UserDefaults.standard.object(forKey: "thinkingEnabled") as? Bool) ?? false
+            for try await chunk in activeEngine.generate(messages: modelMessages,
+                                                        config: ModelConfig(enableThinking: thinkingEnabled)) {
                 guard !Task.isCancelled else { break }
                 if case .text(let s) = chunk {
                     // 重新赋值整个数组以触发 @Published，保证流式实时刷新。

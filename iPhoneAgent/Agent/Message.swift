@@ -10,14 +10,45 @@ struct Message: Codable, Identifiable, Equatable, Hashable, Sendable {
     /// 工具调用中间态（用于 UI 展示“正在读取…”）。
     var toolCall: ToolCallInfo?
     let createdAt: Date
+    /// 附带的图片（JPEG Data）。用户消息可携带图片，用于多模态提问；
+    /// 多模态模型（VLM）会把它转成 CIImage 喂给视觉塔，纯文本模型会忽略。
+    var images: [Data]
 
     init(id: UUID = UUID(), role: ModelRole, text: String,
-         toolCall: ToolCallInfo? = nil, createdAt: Date = Date()) {
+         toolCall: ToolCallInfo? = nil, createdAt: Date = Date(),
+         images: [Data] = []) {
         self.id = id
         self.role = role
         self.text = text
         self.toolCall = toolCall
         self.createdAt = createdAt
+        self.images = images
+    }
+
+    // MARK: - 自定义 Codable：images 字段向后兼容
+    // 旧对话存档没有 "images" 键 → 解码为空数组；编码时仅当非空才写入，保持存档简洁。
+    private enum CodingKeys: String, CodingKey {
+        case id, role, text, toolCall, createdAt, images
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        role = try c.decode(ModelRole.self, forKey: .role)
+        text = try c.decode(String.self, forKey: .text)
+        toolCall = try c.decodeIfPresent(ToolCallInfo.self, forKey: .toolCall)
+        createdAt = try c.decode(Date.self, forKey: .createdAt)
+        images = try c.decodeIfPresent([Data].self, forKey: .images) ?? []
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(role, forKey: .role)
+        try c.encode(text, forKey: .text)
+        try c.encodeIfPresent(toolCall, forKey: .toolCall)
+        try c.encode(createdAt, forKey: .createdAt)
+        if !images.isEmpty { try c.encode(images, forKey: .images) }
     }
 }
 

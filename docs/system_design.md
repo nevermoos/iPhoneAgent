@@ -12,9 +12,9 @@
 设计严格遵循团队已确认决策：
 
 - 四层 + Siri 意图层；单 App Target；手写 `project.pbxproj`。
-- 模型层为**可插拔协议** `LocalModelEngine`，默认 `MockModelEngine`，可切换 `GemmaMLXEngine`（MLX Swift，条件引入，权重不进仓库）。
-- 工具调用（健康/照片）由**业务逻辑层编排**（`IntentParser` + `ToolDispatcher` + `Tools`），不依赖模型原生 function-calling —— 这样 Mock 确定性、可测试、可脱离设备框架跑通核心逻辑。
-- 工程**开箱可编译、可真机运行**：默认不引入 MLX 包、不开启 `ENABLE_GEMMA_MLX`；测试 target 通过协议把 Services Mock 掉。
+- 模型层为**可插拔协议** `LocalModelEngine`，提供两类真实端侧引擎：**`AppleOnDeviceEngine`**（iOS 26+ Apple Foundation Models，零权重）与 **`GemmaMLXEngine`**（MLX 本地权重，4-bit 量化）；**不提供演示 / Mock 引擎**——未配置任何可用引擎时由 `AppEnvironment` 解析为 `NoopEngine`（直接抛错并给出引导），绝不返回伪造数据。
+- 工具调用（健康/照片/位置）由**业务逻辑层编排**（`IntentParser` + `ToolDispatcher` + `Tools`），不依赖模型原生 function-calling —— 这样逻辑确定性、可测试、可脱离设备框架跑通核心逻辑。
+- 工程**开箱可编译、可真机运行**：MLX 推理内核以 SPM 包（`ml-explore/mlx-swift-lm`、`huggingface/swift-transformers`）写入 `project.pbxproj`，运行时以 `canImport(MLXLLM)` / `isMLXLinked` 判定是否链接；未链接时 `GemmaMLXEngine` 退化为抛错桩；Apple 端侧引擎以 `canImport(FoundationModels)` 条件编译，旧 SDK 下整文件排除。测试 target 通过协议把 Services Mock 掉。
 
 配套图文件：
 - 类图：`docs/class-diagram.mermaid`
@@ -52,6 +52,23 @@
 - **意图层**：`AskAgentIntent`（`openAppWhenRun=true`）→ 通过 `AppEnvironment` 取/建 `ChatManager` → `send(prompt)`；`NewChatIntent`/`AnalyzeHealthIntent`/`FindPhotoIntent` 复用同一管线。
 
 ---
+
+## 1.4 三大子系统与首屏入口（iPhoneAgent / Photo / Relateo）
+
+工程已整合为三大子系统，统一由 `RootTabView`（首屏底部 Tab 栏）承载，三个 Tab：
+
+| Tab | 子系统 | 入口 / 主视图 | DI 容器 | 视觉 |
+|---|---|---|---|---|
+| 聊天 | 端侧 AI 对话（原 Agent/UI/Model/Services/Intents） | `ContentView` → `ConversationListView` → `ChatView` | `AppEnvironment`（单例，持有 ModelManager / Services / ToolDispatcher / ConversationStore） | 浅色（Theme） |
+| 相册 | 本地照片智能整理（原 PhotoManager 迁移） | `AlbumListView` 及其子页 | `AppContainer`（SwiftData `PersistenceController` + 仓储 + `AnalysisPipeline` + `AnalysisScheduler`） | 暗色（PMColor） |
+| 人脉设置 | 本地人脉关系库（原 relateo 迁移） | `PersonLibraryView`（主页）+ `SettingsView`（齿轮进入） | `RelateoEnvironment`（SwiftData `ModelContainer` + 本地服务单例） | 浅色（Relateo Tokens） |
+
+- **首屏即 Tab**：`iPhoneAgentApp` 的 `WindowGroup` 直接挂 `RootTabView`；默认停在「聊天」Tab。
+- **人脉库路由**：人脉设置 Tab 用单一 `NavigationStack` + `Route` 枚举（在 `RootTabView.destination(for:)` 统一注册），人脉库主页与所有子页（详情 / 编辑 / 添加 / 图谱 / 设置）走同一条栈。
+- **设置入口收敛**：设置页（`SettingsView`）不再作为独立 Tab，改由人脉库顶栏齿轮（`Route.settings`）进入；「聊天」Tab 的会话列表仍保留一个齿轮作为兜底入口。
+- **后台分析**：相册端侧分析在 `iPhoneAgentApp.init` 注册 `BGProcessingTask`，进入后台后断点续算 / 每日增量。
+
+> 详细交互见 `docs/interaction-design.md`；产品定义见 `docs/prd.md`。
 
 ## 2. 文件列表及相对路径（含所属层）
 
@@ -105,12 +122,15 @@
 ### UI 层 `UI/`
 | 文件 | 层 | 说明 |
 |---|---|---|
-| `iPhoneAgent/UI/ContentView.swift` | UI | `NavigationStack` 根，含“新建对话” |
+| `iPhoneAgent/UI/RootTabView.swift` | UI | 首屏底部 Tab 栏：聊天 / 相册 / 人脉设置；人脉设置 Tab 用 `Route` 统一路由 |
+| `iPhoneAgent/UI/ContentView.swift` | UI | 「聊天」Tab 根：`NavigationStack` → 会话列表 → 对话详情 |
 | `iPhoneAgent/UI/ConversationListView.swift` | UI | 会话列表，点击进入 `ChatView` |
 | `iPhoneAgent/UI/ChatView.swift` | UI | 消息列表 + 中间态 + 输入栏，绑定 `ChatManager` |
 | `iPhoneAgent/UI/Components/MessageBubble.swift` | UI | 消息气泡 |
 | `iPhoneAgent/UI/Components/ToolCallView.swift` | UI | 工具调用中间态（“正在读取健康数据…” + spinner/完成） |
 | `iPhoneAgent/UI/Components/ComposerBar.swift` | UI | 底部输入框 + 发送按钮 |
+
+> **Photo 子系统与 Relateo 子系统**文件较多（相册聚类 / 场景 / 重复清理 / 人脉导入 / OCR / 图谱等），目录为 `iPhoneAgent/Photo/...` 与 `iPhoneAgent/Relateo/...`，职责与入口已在 §1.4 汇总，此处不再逐文件罗列。
 
 ### Siri 意图层 `Intents/`（主 target）
 | 文件 | 层 | 说明 |
@@ -171,8 +191,8 @@ protocol LocalModelEngine: Sendable {
 }
 ```
 
-- `MockModelEngine`：`id="mock"`。构造函数 `init()`。`generate` 根据 messages 中 `tool` 回填内容，生成**确定性**结论并按词流式返回；不读权重、`load()` 为空实现。
-- `GemmaMLXEngine`：`#if ENABLE_GEMMA_MLX` 下 `import MLXLLM`（或 `MLX`），从 `config.weightsPath` 加载、逐 token 流式；`#else` 下为桩，`load()`/`generate` 抛 `AgentError.engineUnavailable`。
+- `MockModelEngine`：`id="mock"`。构造函数 `init()`。`generate` 根据 messages 中 `tool` 回填内容，生成**确定性**结论并按词流式返回；不读权重、`load()` 为空实现。**（已被弃用：不再接入活跃推理路径；活跃引擎为 `AppleOnDeviceEngine` 与 `GemmaMLXEngine`，不可用时为 `NoopEngine`。）**
+- `GemmaMLXEngine`：运行时 `canImport(MLXLLM)` 为真时 `import MLXLLM`，从 `config.weightsPath` 加载、逐 token 流式生成；未链接时退化为桩，`load()`/`generate` 抛 `AgentError.engineUnavailable`。
 - `RemoteAPIClient`：`init(baseURL:)`；默认 `isEnabled=false`；提供 `generate` 同签名（可选回退，默认关闭）。
 
 ### 3.2 数据服务层接口
@@ -451,10 +471,11 @@ graph TD
 | AppIntents | 系统（iOS 16+） | 无需 SPM | ✅ |
 | HealthKit / PhotoKit / Vision | 系统 | 无需 SPM | ✅ |
 | Foundation / UIKit | 系统 | 无需 SPM | ✅ |
-| **MLX Swift（`MLXLLM` / `MLX`）** | SPM：`github.com/ml-explore/mlx-swift` | Xcode Package Dependency（条件） | ❌ 默认不加；仅当开启 `ENABLE_GEMMA_MLX` 时加入 |
+| **MLX 本地推理（`mlx-swift-lm` / `MLXLLM` / `MLXLMCommon` / `Tokenizers` / `MLXVLM`）** | SPM：`github.com/ml-explore/mlx-swift-lm`、`github.com/huggingface/swift-transformers` | Xcode Package Dependency（已写入 `project.pbxproj`，iPhoneAgent target 勾选 MLXLLM / MLXLMCommon / Tokenizers / MLXVLM） | ✅ 已链接；运行时 `canImport(MLXLLM)` / `isMLXLinked` 判定，未链接时 `GemmaMLXEngine` 退化为桩 |
+| **Apple Foundation Models** | 系统框架（iOS 26+） | 无需 SPM；`AppleOnDeviceEngine.swift` 以 `canImport(FoundationModels)` 条件编译 | ✅ 设备内置，零权重；旧 SDK 下整文件排除 |
 | XCTest | 系统（测试 target） | 测试 target 自带 | ✅ |
 
-- **关键决策**：默认工程**不把 MLX 加入 Package Dependency**，并令 `ENABLE_GEMMA_MLX=NO`。这样空克隆即可编译运行。`GemmaMLXEngine.swift` 真实 MLX 代码以 `#if ENABLE_GEMMA_MLX` 守卫；开启该 flag 时，工程师再在 Xcode 中添加 MLX Swift 包并放入权重。
+- **关键决策**：MLX 包已写入 `project.pbxproj` 并默认链接；`GemmaMLXEngine.swift` 以 `canImport(MLXLLM)` 在运行时判定是否可用，未链接时退化为抛 `engineUnavailable` 的桩，保证空克隆仍可编译运行。Apple 端侧引擎以 `canImport(FoundationModels)` 条件编译，旧 SDK 整文件排除。
 - 远程回退 `RemoteAPIClient` 纯 `URLSession`，无第三方依赖，默认 `isEnabled=false`。
 
 ---
@@ -464,7 +485,7 @@ graph TD
 - **命名规范**：协议用 `XxxServicing` / `LocalModelEngine`；具体类 `XxxService` / `MockModelEngine` / `GemmaMLXEngine`；值类型 `XxxResult` / `XxxInput`；UI 组件 `XxxView` / `XxxBar`。
 - **统一错误**：所有层抛出 `AgentError`（见 §3.2）；UI 层捕获后转为友好提示，不向上抛系统错误。
 - **异步约定**：服务/工具/引擎方法均为 `async throws`；**UI 状态只在 `@MainActor` 修改**（`ChatManager`/`ChatView`）。跨隔离域传递的数据必须 `Sendable`（已用 `SceneClassification` 等包装 Vision 类型）。
-- **Mock 与真实切换点**：唯一入口在 `AppEnvironment` —— `#if ENABLE_GEMMA_MLX` 选 `GemmaMLXEngine()`，否则 `MockModelEngine()`；也可加 `UserDefaults` 运行时开关（仅当 flag 开且权重存在时允许切 Gemma）。**默认 = Mock**。
+- **引擎解析与切换点**：唯一入口在 `AppEnvironment.currentEngine`（计算属性），按 `EngineSettings.active` 与 `ModelManager.enabledModelID` 解析出 `AppleOnDeviceEngine` / `GemmaMLXEngine` / `NoopEngine`；`NoopEngine` 在二者皆不可用时抛出并给出引导（不回退演示数据）。`ChatManager` 每轮对话动态取 `currentEngine`，启用 / 切换模型后既有对话立即生效。
 - **持久化格式**：`ConversationStore` 用 `JSONEncoder` 写入 `FileManager.default.urls(for:.documentDirectory).appending("conversations/<id>.json")`；`Conversation` 为 `Codable`；读写失败抛 `AgentError.persistenceFailed`。
 - **流式回报**：工具状态/模型文本统一用 `AsyncThrowingStream`（`ToolEvent` / `ModelChunk`），UI 逐条消费，避免轮询。
 - **并发模型**：`ChatManager.send` 在 `@MainActor` 启动 `Task`，内部 `await` 调用非隔离的 Services/Tools（后台执行），仅在拿到结果后回到主线程更新 `messages/toolStatus`。

@@ -59,6 +59,20 @@ extension URLSessionProtocol {
 }
 
 /// 将真实 URLSessionDownloadTask 的 delegate 回调桥接到 DownloadProgressObserver。
+///
+/// 关键线程语义修复（解决「下载显示成功但 config.json 缺失」的真因）：
+/// `URLSessionDownloadDelegate.urlSession(_:downloadTask:didFinishDownloadingTo:)` 提供的
+/// `location` 是**临时文件**——「the delegate message returns 后系统会立即删除它」(Apple 文档原话)。
+/// 旧实现把 `location` 异步 `Task { @MainActor }` 派发给 observer，等 MainActor 真正执行
+/// `moveItem(at: location, ...)` 时，临时文件已被系统删除 → move 抛错被 catch 吃掉 →
+/// 文件实际丢失但下载流程仍判定「成功」→ staging promote 到 destination 后 sanity check
+/// 发现 config.json 缺失，弹出「下载不完整：缺少关键文件 config.json」。
+///
+/// 修复：在 `didFinishDownloadingTo` 中**同步**把临时文件 move 到一个由 taskIdentifier 唯一确定
+/// 的「中间暂存位置」（FileManager.default.temporaryDirectory 下），该位置不受 delegate
+/// 生命周期影响；随后把中间位置 URL 异步派发给 observer，observer 再 move 到 staging。
+/// 这样即便 `didCompleteWithError` 的 Task 先于 `didFinish` 的 Task 执行，文件也不会丢，
+/// observer 也能在 MainActor 上安全地完成 staging 落盘。
 private final class SessionBridge: NSObject, URLSessionDownloadDelegate {
     weak var observer: DownloadProgressObserver?
     var session: URLSession?
@@ -71,9 +85,22 @@ private final class SessionBridge: NSObject, URLSessionDownloadDelegate {
     }
 
     func urlSession(_ s: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        // 同步把系统临时文件搬到我们控制的中间暂存位置——必须在 delegate 方法返回前完成，
+        // 否则系统会删除 location 指向的文件。
         let id = downloadTask.taskIdentifier
+        let intermediate = FileManager.default.temporaryDirectory
+            .appendingPathComponent("hfdl-\(id)-\(UUID().uuidString).bin")
+        do {
+            try? FileManager.default.removeItem(at: intermediate)
+            try FileManager.default.moveItem(at: location, to: intermediate)
+        } catch {
+            // move 失败（极端罕见）：尝试 copy 兜底，仍失败则记一个 .failed 占位文件，
+            // observer 侧会在 didFinish 回调中检测文件大小为 0 时把它视为失败。
+            try? FileManager.default.removeItem(at: intermediate)
+            try? FileManager.default.copyItem(at: location, to: intermediate)
+        }
         Task { @MainActor [weak self] in
-            self?.observer?.downloadTaskDidFinish(identifier: id, location: location)
+            self?.observer?.downloadTaskDidFinish(identifier: id, location: intermediate)
         }
     }
 
@@ -397,11 +424,16 @@ extension URLSession: URLSessionProtocol {
     }
 
     func downloadTaskDidFinish(identifier: Int, location: URL) {
-        // 把沙盒临时文件 move 到 staging 目录，而不是直接落到 destination——
-        // 这是「atomic staging」的关键一环：从 URLSession 拿到的临时文件 location 必须在
-        // didFinishDownloadingTo 中处理掉（系统会在返回前清理它），所以立刻 move 到 staging。
-        // 后续若整个 ctx 失败了，再清 staging；只有全部文件都成功 finalize 才会 promote staging → destination。
-        guard let contextID = taskIdentifiersToContext[identifier], let ctx = contexts[contextID] else { return }
+        // 把中间暂存文件 move 到 staging 目录（而非直接落到 destination）——
+        // 这是「atomic staging」的关键一环：只有全部文件都成功落盘 staging 后，
+        // finalize 才会把 staging atomic promote 到 destination。
+        // 注意：location 现在指向 SessionBridge 已同步搬好的中间暂存文件，
+        // 不再是系统临时文件，所以这里即便异步执行也不会被系统删掉。
+        guard let contextID = taskIdentifiersToContext[identifier], let ctx = contexts[contextID] else {
+            // 上下文已不存在（可能整批已被取消/失败清理）：清理中间暂存文件后返回。
+            try? FileManager.default.removeItem(at: location)
+            return
+        }
         let file = ctx.files[ctx.fileIndex]
         let stagedURL = ctx.stagingDir.appendingPathComponent(file.path)
         let fm = FileManager.default
@@ -413,7 +445,14 @@ extension URLSession: URLSessionProtocol {
             ctx.promotedFileURLs[ctx.fileIndex] = stagedURL
         } catch {
             ctx.errorMessage = "保存文件 \(file.path) 失败：\(error.localizedDescription)"
+            // 关键修复：move 失败必须标记当前文件未落盘，否则 downloadTaskDidComplete
+            // 仍会判定「无 error → 推进 fileIndex」，最终 staging 缺文件、sanity check 报
+            // 「下载不完整：缺少关键文件 config.json」。这里只记标记，
+            // 真正的失败决策在 downloadTaskDidComplete 中统一处理（见下方）。
+            ctx.promotedFileURLs[ctx.fileIndex] = nil
         }
+        // 无论成败都清掉中间暂存文件（move 成功后 location 已不存在，removeItem 抛错被忽略）。
+        try? fm.removeItem(at: location)
     }
 
     func downloadTaskDidComplete(identifier: Int, error: Error?) {
@@ -440,6 +479,22 @@ extension URLSession: URLSessionProtocol {
             }
             reportProgress(ctx)
             abortStagingAndFinish(contextID: contextID, error: error)
+            return
+        }
+        // 关键修复：即便 URLSession 没有 error，也要校验当前文件是否真的成功落盘到 staging。
+        // 原实现直接 `fileIndex += 1` 推进，但 downloadTaskDidFinish 可能在 move 阶段失败
+        // （中间暂存文件被系统提前清理、磁盘满、权限等）——此时 staging 缺该文件，整批最终
+        // 「成功」promote 后 sanity check 才发现 config.json 缺失，弹「下载不完整」错误。
+        // 这里在推进前主动校验，move 失败即判整批失败，给用户准确的错误信息。
+        if ctx.promotedFileURLs[ctx.fileIndex] == nil {
+            let file = ctx.files[ctx.fileIndex]
+            let msg = ctx.errorMessage ?? "文件 \(file.path) 未能成功写入本地，请重试。"
+            ctx.state = .failed(msg)
+            ctx.errorMessage = msg
+            reportProgress(ctx)
+            abortStagingAndFinish(contextID: contextID,
+                                  error: NSError(domain: "iPhoneAgent.Download", code: -1,
+                                                 userInfo: [NSLocalizedDescriptionKey: msg]))
             return
         }
         ctx.baseReceived += max(0, ctx.fileReceived)

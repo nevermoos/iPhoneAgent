@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>iPhoneAgent · 整合设计原型</title>
+<style>
+  :root{
+    /* ===== 设计令牌 (Design Tokens) ===== */
+    --bg:#F3F4F8;
+    --surface:#FFFFFF;
+    --surface-2:#F7F8FB;
+    --surface-3:#EEF0F5;
+    --brand:#5C4DF0;
+    --brand-2:#A855F7;
+    --brand-grad:linear-gradient(135deg,#6E5CF5 0%,#A855F7 100%);
+    --brand-soft:rgba(92,77,240,.10);
+    --teal:#0EA5E9;
+    --teal-soft:rgba(14,165,233,.10);
+    --green:#10B981;
+    --green-soft:rgba(16,185,129,.10);
+    --amber:#F59E0B;
+    --amber-soft:rgba(245,158,11,.12);
+    --danger:#EF4444;
+    --danger-soft:rgba(239,68,68,.10);
+    --text:#15161D;
+    --text-2:#5B5F6B;
+    --text-3:#9AA0AC;
+    --border:#ECECF1;
+    --border-2:#F0F1F5;
+    --r-xl:24px;
+    --r-lg:20px;
+    --r-md:16px;
+    --r-sm:12px;
+    --r-pill:999px;
+    --shadow-sm:0 1px 2px rgba(20,22,29,.04),0 2px 8px rgba(20,22,29,.04);
+    --shadow-md:0 4px 16px rgba(20,22,29,.06),0 1px 3px rgba(20,22,29,.05);
+    --shadow-lg:0 12px 40px rgba(20,22,29,.10),0 4px 12px rgba(20,22,29,.06);
+    --shadow-brand:0 8px 24px rgba(108,92,245,.30);
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:var(--font);
+    background:radial-gradient(1200px 800px at 20% -10%,#E9E6FF 0%,transparent 55%),
+               radial-gradient(1000px 700px at 110% 10%,#E3F1FF 0%,transparent 50%),
+               #E8EAF0;
+    color:var(--text);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;padding:32px 16px;gap:28px;flex-wrap:wrap;
+  }
+
+  /* ===== 舞台 ===== */
+  .stage{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;justify-content:center;}
+
+  /* ===== 手机外壳 ===== */
+  .phone{
+    width:390px;height:844px;flex:none;
+    background:#0B0C10;border-radius:54px;padding:13px;
+    box-shadow:0 30px 80px rgba(20,22,29,.35),inset 0 0 0 2px #2a2c33;
+    position:relative;
+  }
+  .screen{
+    width:100%;height:100%;background:var(--bg);border-radius:42px;
+    position:relative;overflow:hidden;display:flex;flex-direction:column;
+  }
+
+  /* ===== 状态栏 ===== */
+  .statusbar{
+    height:54px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 26px 8px;font-size:15px;font-weight:600;color:var(--text);
+  }
+  .statusbar .sb-right{display:flex;align-items:center;gap:6px;}
+  .statusbar svg{display:block;}
+
+  /* ===== 内容滚动区 ===== */
+  .scroll{
+    flex:1;overflow-y:auto;overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .scroll::-webkit-scrollbar{display:none;}
+  .view{display:none;flex-direction:column;min-height:100%;}
+  .view.active{display:flex;animation:fade .28s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* ===== 通用容器 ===== */
+  .pad{padding:0 20px;}
+  .stack{display:flex;flex-direction:column;}
+  .gap8{gap:8px}.gap12{gap:12px}.gap16{gap:16px}.gap20{gap:20px}.gap24{gap:24px}
+  .row{display:flex;align-items:center;}
+  .between{justify-content:space-between;}
+  .center{justify-content:center;}
+  .wrap{display:flex;flex-wrap:wrap;}
+  .muted{color:var(--text-3);}
+  .t2{color:var(--text-2);}
+
+  /* ===== 头部 ===== */
+  .head{padding:6px 20px 14px;}
+  .head h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.5px;}
+  .head .sub{font-size:13px;color:var(--text-2);margin-top:4px;}
+
+  /* ===== 卡片 ===== */
+  .card{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);}
+
+  /* ===== 芯片 / 标签 ===== */
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);
+    font-size:13px;font-weight:500;color:var(--text-2);cursor:pointer;white-space:nowrap;
+  }
+  .chip.brand{background:var(--brand-soft);border-color:transparent;color:var(--brand);}
+  .chip.active{background:var(--brand-grad);color:#fff;border-color:transparent;box-shadow:var(--shadow-brand);}
+  .tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-pill);font-size:12px;font-weight:500;background:var(--surface-3);color:var(--text-2);}
+  .tag.brand{background:var(--brand-soft);color:var(--brand);}
+  .tag.teal{background:var(--teal-soft);color:var(--teal);}
+  .tag.green{background:var(--green-soft);color:var(--green);}
+  .tag.amber{background:var(--amber-soft);color:var(--amber);}
+
+  /* ===== 主按钮 ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;
+    border-radius:var(--r-md);font-size:15px;font-weight:600;cursor:pointer;border:none;
+    background:var(--brand-grad);color:#fff;box-shadow:var(--shadow-brand);transition:transform .12s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn.ghost{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm);border:1px solid var(--border);}
+  .btn.block{width:100%;}
+
+  /* ===== 底部 Tab 栏 (Pill) ===== */
+  .tabbar{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:12px 21px 26px;
+    display:flex;justify-content:center;
+    pointer-events:none;
+  }
+  .pill{
+    pointer-events:auto;height:62px;width:100%;border-radius:36px;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--border);box-shadow:var(--shadow-lg);
+    display:flex;align-items:center;padding:4px;gap:4px;
+  }
+  .tab{
+    flex:1;height:100%;border-radius:26px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--text-3);
+    transition:background .2s ease,color .2s ease;
+  }
+  .tab svg{width:20px;height:20px;}
+  .tab span{font-size:10px;font-weight:600;letter-spacing:.5px;}
+  .tab.active{background:var(--brand-grad);color:#fff;box-shadow:var(--shadow-brand);}
+
+  /* ===== 对话页 ===== */
+  .greet{padding:10px 20px 8px;}
+  .greet .hi{font-size:24px;font-weight:700;}
+  .greet .desc{font-size:13px;color:var(--text-2);margin-top:6px;line-height:1.5;}
+  .model-pill{
+    display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:var(--r-pill);
+    background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:600;margin-top:12px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-soft);}
+  .suggest{display:flex;gap:10px;overflow-x:auto;padding:14px 20px 4px;scrollbar-width:none;}
+  .suggest::-webkit-scrollbar{display:none;}
+  .suggest .chip{height:38px;padding:0 14px;font-size:13px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);}
+
+  .chat{display:flex;flex-direction:column;gap:14px;padding:16px 20px 110px;}
+  .bubble{max-width:82%;padding:12px 14px;border-radius:18px;font-size:14px;line-height:1.55;}
+  .bubble.user{align-self:flex-end;background:var(--brand-grad);color:#fff;border-bottom-right-radius:6px;}
+  .bubble.ai{align-self:flex-start;background:var(--surface);border:1px solid var(--border-2);border-bottom-left-radius:6px;box-shadow:var(--shadow-sm);}
+  .tool-status{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);
+    padding:8px 14px;font-size:12.5px;color:var(--text-2);box-shadow:var(--shadow-sm);
+  }
+  .spinner{width:14px;height:14px;border:2px solid var(--brand);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .metric-row{display:flex;gap:10px;margin-top:12px;}
+  .metric{flex:1;background:var(--surface-2);border-radius:var(--r-md);padding:12px;}
+  .metric .v{font-size:20px;font-weight:700;}
+  .metric .l{font-size:11px;color:var(--text-3);margin-top:2px;}
+  .metric .d{font-size:11px;font-weight:600;margin-top:4px;}
+
+  .inputbar{
+    position:absolute;left:0;right:0;bottom:96px;padding:0 16px;pointer-events:none;
+  }
+  .inputbar .box{
+    pointer-events:auto;display:flex;align-items:center;gap:10px;background:#fff;
+    border:1px solid var(--border);border-radius:var(--r-pill);padding:6px 6px 6px 16px;box-shadow:var(--shadow-md);
+  }
+  .inputbar input{flex:1;border:none;outline:none;font-size:14px;background:transparent;font-family:var(--font);color:var(--text);}
+  .send{width:38px;height:38px;border-radius:50%;background:var(--brand-grad);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-shadow:var(--shadow-brand);}
+  .send:active{transform:scale(.92);}
+
+  /* ===== 照片页 ===== */
+  .segment{display:flex;gap:4px;background:var(--surface-3);border-radius:var(--r-pill);padding:4px;margin:4px 20px 14px;}
+  .segment button{flex:1;border:none;height:34px;border-radius:var(--r-pill);background:transparent;font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer;font-family:var(--font);}
+  .segment button.active{background:#fff;color:var(--text);box-shadow:var(--shadow-sm);}
+
+  .cluster-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:4px 20px 110px;}
+  .face{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;}
+  .face .av{width:100%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:700;position:relative;box-shadow:var(--shadow-sm);}
+  .face .nm{font-size:12.5px;font-weight:600;text-align:center;}
+  .face .ct{font-size:11px;color:var(--text-3);margin-top:-4px;}
+  .face .pin{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);}
+
+  .scene-tag{display:flex;flex-wrap:wrap;gap:8px;padding:4px 20px 8px;}
+  .scene-card{display:flex;align-items:center;gap:12px;padding:12px;margin:0 20px 12px;cursor:pointer;}
+  .scene-card .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;}
+  .scene-card .nm{font-size:14px;font-weight:600;}
+  .scene-card .ct{font-size:12px;color:var(--text-3);margin-top:2px;}
+
+  .dup-group{margin:0 20px 14px;padding:14px;cursor:pointer;}
+  .dup-imgs{display:flex;gap:8px;margin-top:10px;}
+  .dup-imgs .ph{flex:1;aspect-ratio:1;border-radius:12px;}
+  .keep-badge{position:absolute;margin:6px;background:rgba(16,185,129,.95);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:var(--r-pill);}
+
+  .progress-card{margin:4px 20px 16px;padding:16px;background:var(--brand-grad);color:#fff;box-shadow:var(--shadow-brand);}
+  .progress-card .t{font-size:14px;font-weight:700;}
+  .progress-card .s{font-size:12px;opacity:.85;margin-top:4px;}
+  .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.3);margin-top:12px;overflow:hidden;}
+  .bar > i{display:block;height:100%;background:#fff;border-radius:99px;}
+
+  /* ===== 人脉页 ===== */
+  .search{display:flex;align-items:center;gap:8px;height:42px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-pill);padding:0 14px;margin:4px 20px 12px;color:var(--text-3);}
+  .search input{flex:1;border:none;outline:none;font-size:14px;background:transparent;font-family:var(--font);color:var(--text);}
+  .people-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:4px 20px 110px;}
+  .pcard{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .12s ease;}
+  .pcard:active{transform:scale(.98);}
+  .pcard .top{display:flex;align-items:center;gap:10px;}
+  .pcard .av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;flex:none;}
+  .pcard .nm{font-size:15px;font-weight:700;}
+  .pcard .src{font-size:11px;color:var(--text-3);margin-top:1px;}
+  .pcard .sum{font-size:12px;color:var(--text-2);line-height:1.5;margin-top:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .pcard .tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+
+  /* ===== 人物详情 ===== */
+  .detail-head{position:relative;padding:18px 20px;display:flex;flex-direction:column;align-items:center;}
+  .detail-head .av{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:32px;box-shadow:var(--shadow-md);}
+  .detail-head .nm{font-size:22px;font-weight:700;margin-top:12px;}
+  .detail-head .bio{font-size:13px;color:var(--text-2);margin-top:6px;text-align:center;line-height:1.5;}
+  .back{position:absolute;left:16px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-sm);}
+  .ai-card{margin:14px 20px;padding:16px;background:linear-gradient(135deg,#F5F3FF,#FBF2FF);border:1px solid #ECE6FF;border-radius:var(--r-lg);}
+  .ai-card .h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand);}
+  .ai-card .b{font-size:13.5px;color:var(--text);line-height:1.6;margin-top:10px;}
+  .section-t{font-size:13px;font-weight:700;color:var(--text-2);padding:4px 20px;margin-top:6px;}
+  .photos-strip{display:flex;gap:8px;padding:8px 20px 20px;overflow-x:auto;scrollbar-width:none;}
+  .photos-strip::-webkit-scrollbar{display:none;}
+  .photos-strip .ph{width:84px;height:84px;border-radius:14px;flex:none;}
+
+  /* ===== 图谱 ===== */
+  .graph-wrap{position:relative;margin:8px 12px 110px;height:560px;background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r-xl);box-shadow:var(--shadow-sm);overflow:hidden;}
+  .graph-wrap svg{width:100%;height:100%;}
+  .gnode{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;}
+  .gnode .av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;box-shadow:var(--shadow-md);border:2px solid #fff;}
+  .gnode.me .av{width:60px;height:60px;font-size:20px;background:var(--brand-grad);}
+  .gnode .lb{font-size:11px;font-weight:600;background:rgba(255,255,255,.9);padding:2px 8px;border-radius:99px;box-shadow:var(--shadow-sm);}
+
+  /* ===== 底部弹层 (添加来源) ===== */
+  .sheet-mask{position:absolute;inset:0;background:rgba(20,22,29,.35);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:20;}
+  .sheet-mask.open{opacity:1;pointer-events:auto;}
+  .sheet{
+    position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:28px 28px 42px 42px;
+    padding:20px 20px 34px;transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:21;box-shadow:var(--shadow-lg);
+  }
+  .sheet.open{transform:translateY(0);}
+  .sheet .grab{width:38px;height:5px;border-radius:99px;background:var(--border);margin:0 auto 16px;}
+  .source-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px;}
+  .source{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--border-2);cursor:pointer;}
+  .source .ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;}
+  .source .nm{font-size:14px;font-weight:700;}
+  .source .ds{font-size:11.5px;color:var(--text-3);line-height:1.4;}
+
+  /* ===== 模型页 ===== */
+  .storage{margin:4px 20px 14px;padding:16px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--border-2);box-shadow:var(--shadow-sm);}
+  .storage .row{justify-content:space-between;}
+  .storage .big{font-size:22px;font-weight:700;}
+  .storage .bar{height:8px;background:var(--surface-3);margin-top:12px;}
+  .storage .bar > i{background:var(--brand-grad);}
+  .model-item{display:flex;align-items:center;gap:14px;padding:14px;margin:0 20px 12px;}
+  .model-item .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;font-weight:700;font-size:15px;}
+  .model-item .nm{font-size:15px;font-weight:700;}
+  .model-item .meta{font-size:12px;color:var(--text-3);margin-top:2px;}
+  .model-item .act{margin-left:auto;}
+  .mini-btn{height:32px;padding:0 14px;border-radius:var(--r-pill);font-size:12.5px;font-weight:600;border:none;cursor:pointer;background:var(--brand-grad);color:#fff;}
+  .mini-btn.ghost{background:var(--surface-3);color:var(--text-2);}
+  .mini-btn.on{background:var(--green-soft);color:var(--green);}
+  .dl-bar{height:5px;background:var(--surface-3);border-radius:99px;margin-top:8px;overflow:hidden;width:90px;}
+  .dl-bar > i{display:block;height:100%;background:var(--brand-grad);}
+
+  /* ===== 设置页 ===== */
+  .group{margin:6px 20px 16px;}
+  .group .gh{font-size:12px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.6px;padding:0 4px 8px;}
+  .list{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);}
+  .li{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;}
+  .li + .li{border-top:1px solid var(--border-2);}
+  .li .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;}
+  .li .tx{flex:1;}
+  .li .tx .nm{font-size:14px;font-weight:600;}
+  .li .tx .ds{font-size:11.5px;color:var(--text-3);margin-top:1px;}
+  .li .st{font-size:12px;font-weight:600;}
+  .toggle{width:46px;height:28px;border-radius:99px;background:var(--surface-3);position:relative;cursor:pointer;transition:background .2s ease;flex:none;}
+  .toggle.on{background:var(--brand);}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform .2s ease;}
+  .toggle.on::after{transform:translateX(18px);}
+
+  /* ===== 右侧设计说明 ===== */
+  .notes{width:300px;flex:none;background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);padding:22px;box-shadow:var(--shadow-lg);}
+  .notes h2{font-size:17px;margin:0 0 4px;}
+  .notes .lead{font-size:12.5px;color:var(--text-2);line-height:1.6;margin-bottom:16px;}
+  .notes h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-3);margin:16px 0 8px;}
+  .notes ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.7;color:var(--text-2);}
+  .notes .tok{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0;}
+  .notes .sw{width:18px;height:18px;border-radius:6px;flex:none;}
+  .ia{font-size:12px;line-height:1.8;color:var(--text-2);}
+  .ia b{color:var(--text);}
+  @media (max-width:760px){.notes{display:none;}}
+
+  .typing::after{content:"▋";animation:blink 1s steps(1) infinite;color:var(--brand);}
+  @keyframes blink{50%{opacity:0;}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- 手机 -->
+  <div class="phone">
+    <div class="screen">
+      <!-- 状态栏 -->
+      <div class="statusbar">
+        <span id="clock">9:41</span>
+        <span class="sb-right">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#15161D"/><rect x="5" y="4.5" width="3" height="7.5" rx="1" fill="#15161D"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#15161D"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#15161D"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><path d="M8.5 2.5c2.1 0 4 0.8 5.4 2.1l1.2-1.3C13.4 1.6 11.1.5 8.5.5S3.6 1.6 1.9 3.3l1.2 1.3C4.5 3.3 6.4 2.5 8.5 2.5Z" fill="#15161D"/><path d="M8.5 6c1.1 0 2.1 0.4 2.9 1.1l1.2-1.3C11.5 4.9 10.1 4.3 8.5 4.3S5.5 4.9 4.4 5.8l1.2 1.3C6.4 6.4 7.4 6 8.5 6Z" fill="#15161D"/><circle cx="8.5" cy="9.5" r="1.6" fill="#15161D"/></svg>
+          <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="21" height="12" rx="3.5" stroke="#15161D" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#15161D"/><rect x="23" y="4" width="2" height="5" rx="1" fill="#15161D" opacity=".4"/></svg>
+        </span>
+      </div>
+
+      <!-- 视图容器 -->
+      <div class="scroll">
+        <div id="views"></div>
+      </div>
+
+      <!-- 对话输入条 -->
+      <div class="inputbar" id="inputbar" style="display:none">
+        <div class="box">
+          <input id="chatInput" placeholder="问问关于你设备上的事…" />
+          <div class="send" id="sendBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3.4 11.3 20.5 4 13 21l-2.6-7.1L3.4 11.3Z" fill="#fff"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部 Tab -->
+      <nav class="tabbar">
+        <div class="pill" id="pill"></div>
+      </nav>
+
+      <!-- 弹层 -->
+      <div class="sheet-mask" id="sheetMask"></div>
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </div>
+
+  <!-- 设计说明 -->
+  <aside class="notes">
+    <h2>iPhoneAgent · 整合设计</h2>
+    <div class="lead">将「端侧 AI 助手（iPhoneAgent）」与「相册智能（photo-manager）」「人脉经营（relateo）」整合为统一的本地 AI App。所有推理与数据均在设备端，零上传。</div>
+    <h3>信息架构</h3>
+    <div class="ia">
+      <b>对话</b> 本地 AI 中枢（健康/位置/照片/闲聊）<br/>
+      <b>照片</b> 人物聚类 · 场景 · 重复检测<br/>
+      <b>人脉</b> 人脉库 · 详情 · 图谱 · 添加来源<br/>
+      <b>模型</b> 端侧模型目录 / 下载 / 启用<br/>
+      <b>设置</b> 权限 · 隐私 · 关于
+    </div>
+    <h3>设计令牌</h3>
+    <div class="tok"><span class="sw" style="background:linear-gradient(135deg,#6E5CF5,#A855F7)"></span>Brand 主色 / 渐变</div>
+    <div class="tok"><span class="sw" style="background:#0EA5E9"></span>照片·场景 辅助色</div>
+    <div class="tok"><span class="sw" style="background:#10B981"></span>状态·保留 成功色</div>
+    <div class="tok"><span class="sw" style="background:#F59E0B"></span>警示·重复 提示色</div>
+    <div class="tok"><span class="sw" style="background:#F3F4F8"></span>背景 Surface/Bg</div>
+    <h3>交互亮点</h3>
+    <ul>
+      <li>底部悬浮 Pill Tab，激活态实色填充</li>
+      <li>对话工具态「正在读取…」流式反馈</li>
+      <li>照片三态分段 + 后台分析进度</li>
+      <li>人脉图谱「我」为中心可视化</li>
+      <li>模型下载实时进度 / 一键启用</li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+/* ============ 图标 ============ */
+const ICON = {
+  chat:'<svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  photos:'<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="10" r="1.8" fill="currentColor"/><path d="M5 17l4.5-4.5 3 3L16 12l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  relations:'<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 7.5a3 3 0 0 1 0 5.8M20 19c0-2.2-1.3-4-3.2-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  model:'<svg viewBox="0 0 24 24" fill="none"><rect x="7" y="7" width="10" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  plus:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  back:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#15161D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  graph:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.4" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="9" r="2.4" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="18" r="2.4" stroke="currentColor" stroke-width="1.8"/><path d="m8 7 8 1.5M7.5 8 8.5 15.5" stroke="currentColor" stroke-width="1.8"/></svg>',
+  spark:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" fill="currentColor"/></svg>',
+  health:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.5-7-9.5A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 7 3.5C19 15.5 12 20 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  album:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor"/><path d="M5 17l4.5-4.5 3 3L16 12l3 3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  pin:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.4 5.3L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.6-.7L12 3Z" fill="#5C4DF0"/></svg>',
+  wechat:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="9" cy="9.5" rx="6.5" ry="5" stroke="currentColor" stroke-width="1.8"/><ellipse cx="15.5" cy="15" rx="5.5" ry="4.5" stroke="currentColor" stroke-width="1.8"/></svg>',
+  contacts:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  manual:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  ai:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z" fill="currentColor"/></svg>'
+};
+
+/* ============ 数据 ============ */
+const PALETTES = ['linear-gradient(135deg,#6E5CF5,#A855F7)','linear-gradient(135deg,#0EA5E9,#22D3EE)','linear-gradient(135deg,#F59E0B,#FB923C)','linear-gradient(135deg,#10B981,#34D399)','linear-gradient(135deg,#EC4899,#F472B6)','linear-gradient(135deg,#6366F1,#818CF8)','linear-gradient(135deg,#F43F5E,#FB7185)','linear-gradient(135deg,#14B8A6,#2DD4BF)'];
+const PEOPLE = [
+  {name:'妈妈',src:'相册聚类',tags:['家人','高频联系'],sum:'近期互动频繁，偏好周末家庭聚会；可主动提醒母亲节/生日。',color:PALETTES[3],ph:4},
+  {name:'李伟',src:'微信截图',tags:['同事','项目A'],sum:'项目 A 对接人，最近沟通偏进度同步，建议周报前主动对齐。',color:PALETTES[0],ph:5},
+  {name:'张敏',src:'通讯录',tags:['大学同学'],sum:'多年好友，联系季节性较强；上次互动在春节，可考虑节假日问候。',color:PALETTES[4],ph:3},
+  {name:'王总',src:'相册聚类',tags:['客户','重要'],sum:'关键客户，合影多出现于商务场景；维系建议：季度拜访+行业资讯分享。',color:PALETTES[1],ph:6},
+  {name:'教练 Alex',src:'手动建卡',tags:['运动'],sum:'健身教练，每周三/六固定训练；可结合健康数据给训练反馈。',color:PALETTES[2],ph:4},
+  {name:'陈静',src:'微信截图',tags:['闺蜜'],sum:'密友，情感支持型关系；近期打卡地点重合度高，可约线下。',color:PALETTES[5],ph:5}
+];
+const FACES = [
+  {n:'我',c:PALETTES[0],ct:1,p:true},{n:'妈妈',c:PALETTES[3],ct:128},
+  {n:'李伟',c:PALETTES[0],ct:64},{n:'张敏',c:PALETTES[4],ct:42},
+  {n:'王总',c:PALETTES[1],ct:88},{n:'Alex',c:PALETTES[2],ct:53},
+  {n:'陈静',c:PALETTES[5],ct:71},{n:'未命名',c:PALETTES[6],ct:9},{n:'未命名',c:PALETTES[7],ct:6}
+];
+const SCENES = [
+  {n:'旅行',c:PALETTES[1],ct:'212 张',ic:'M3 17l5-6 4 4 3-3 6 7H3Z'},
+  {n:'美食',c:PALETTES[2],ct:'186 张',ic:'M5 4v16M5 8h9a3 3 0 0 1 0 6H5'},
+  {n:'人像',c:PALETTES[4],ct:'143 张',ic:'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 20c0-3.3 3.1-6 7-6s7 2.7 7 6'},
+  {n:'宠物',c:PALETTES[3],ct:'97 张',ic:'M6 10a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM18 10a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM4 14c0 4 4 6 8 6s8-2 8-6'},
+  {n:'文档',c:PALETTES[0],ct:'64 张',ic:'M7 3h7l4 4v14H7z'},
+  {n:'夜景',c:PALETTES[5],ct:'58 张',ic:'M12 3a5 5 0 0 0 5 5 5 5 0 0 0-5 5 5 5 0 0 0 0-10Z'}
+];
+const DUPES = [
+  {keep:'清晰度最高',c1:PALETTES[1],c2:PALETTES[2],c3:PALETTES[3],ct:3},
+  {keep:'尺寸最大',c1:PALETTES[4],c2:PALETTES[0],c3:PALETTES[5],ct:3},
+  {keep:'最新',c1:PALETTES[2],c2:PALETTES[3],c3:PALETTES[1],ct:2}
+];
+const MODELS = [
+  {n:'Gemma-3-1B',tag:'Gemma',size:'642 MB',status:'enabled'},
+  {n:'Qwen2.5-1.5B',tag:'Qwen',size:'980 MB',status:'downloaded'},
+  {n:'Gemma-3-4B',tag:'Gemma',size:'2.1 GB',status:'downloading',p:46},
+  {n:'Qwen2.5-3B',tag:'Qwen',size:'1.8 GB',status:'available'}
+];
+
+/* ============ 工具 ============ */
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (html)=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild;};
+const grad = (i)=>PALETTES[i%PALETTES.length];
+
+/* ============ 视图：对话 ============ */
+function viewChat(){
+  return `
+  <div class="view active" data-view="chat">
+    <div class="greet">
+      <div class="hi">你好，我是你的端侧 AI 伙伴</div>
+      <div class="desc">本地数据，本地推理，全程不上传。<br/>试试下方建议，或直接提问。</div>
+      <div class="model-pill"><span class="dot"></span>Gemma-3-1B · 已启用 · 离线运行</div>
+    </div>
+    <div class="suggest" id="suggest">
+      ${['我今天走了多少步？','昨晚睡了多久？','找找最近拍的照片','我在哪个城市？'].map(t=>`<div class="chip" data-q="${t}">${t}</div>`).join('')}
+    </div>
+    <div class="chat" id="chat"></div>
+  </div>`;
+}
+function appendUser(q){
+  const chat=$('#chat');
+  chat.appendChild(el(`<div class="bubble user">${q}</div>`));
+  chat.scrollTop=chat.scrollHeight;
+}
+function appendToolThen(text, after){
+  const chat=$('#chat');
+  const tool=el(`<div class="tool-status"><span class="spinner"></span>${text}</div>`);
+  chat.appendChild(tool); chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{ tool.remove(); after(); chat.scrollTop=chat.scrollHeight; }, 900);
+}
+function appendAIStream(text){
+  const chat=$('#chat');
+  const b=el(`<div class="bubble ai"><span class="typing"></span></div>`);
+  chat.appendChild(b); chat.scrollTop=chat.scrollHeight;
+  let i=0; const span=b.querySelector('.typing');
+  const t=setInterval(()=>{ span.textContent=text.slice(0,++i); chat.scrollTop=chat.scrollHeight; if(i>=text.length){clearInterval(t);} },18);
+}
+function runQuery(q){
+  appendUser(q);
+  if(q.includes('步')||q.includes('健康')){
+    appendToolThen('正在读取健康数据…',()=>{
+      appendAIStream('今天你共走了 8,642 步，略高于近 7 日均值（7,300）。心率静息 62 bpm，活动能量 410 kcal。整体状态不错，建议傍晚再走 1,500 步达标。');
+      const m=el(`<div class="metric-row">
+        <div class="metric"><div class="v">8,642</div><div class="l">步数</div><div class="d" style="color:var(--green)">↑ 18%</div></div>
+        <div class="metric"><div class="v">62</div><div class="l">静息心率</div><div class="d" style="color:var(--text-3)">正常</div></div>
+        <div class="metric"><div class="v">410</div><div class="l">活动能量</div><div class="d" style="color:var(--green)">↑ 9%</div></div>
+      </div>`);
+      $('#chat').appendChild(m); $('#chat').scrollTop=$('#chat').scrollHeight;
+    });
+  } else if(q.includes('睡')){
+    appendToolThen('正在读取睡眠数据…',()=>{
+      appendAIStream('昨晚睡眠 7 小时 12 分，深睡 1h48m、REM 1h30m。入睡偏晚（23:48），建议提前 30 分钟就寝以稳固作息。');
+    });
+  } else if(q.includes('照')||q.includes('照片')){
+    appendToolThen('正在检索相册并识别内容…',()=>{
+      appendAIStream('找到最近 14 天 36 张照片。其中以「旅行」「美食」为主：上周末杭州之行 21 张，餐厅打卡 9 张。要不要我按人物或场景帮你整理？');
+    });
+  } else if(q.includes('城市')||q.includes('哪')){
+    appendToolThen('正在获取定位…',()=>{
+      appendAIStream('你当前位于中国 · 上海市 黄浦区，坐标 31.23°N, 121.49°E。');
+    });
+  } else {
+    appendAIStream('这是一个完全在设备端运行的本地模型回答，你的数据不会被上传。有什么关于健康、照片或位置的问题，尽管问我～');
+  }
+}
+
+/* ============ 视图：照片 ============ */
+function viewPhotos(){
+  return `
+  <div class="view" data-view="photos">
+    <div class="head"><h1>照片</h1><div class="sub">端侧识别 · 人物 / 场景 / 重复，全部本地完成</div></div>
+    <div class="segment" id="seg">
+      <button class="active" data-s="face">人物</button>
+      <button data-s="scene">场景</button>
+      <button data-s="dup">重复</button>
+    </div>
+    <div id="photoBody"></div>
+  </div>`;
+}
+function photoFace(){
+  return `<div class="cluster-grid">${FACES.map((f,i)=>`
+    <div class="face" ${f.n!=='我'?'data-person="'+f.n+'"':''}>
+      <div class="av" style="background:${f.c}">${f.n[0]}
+        ${f.p?'<span class="pin">'+ICON.pin+'</span>':''}
+      </div>
+      <div class="nm">${f.n}</div>
+      <div class="ct">${f.ct} 张</div>
+    </div>`).join('')}</div>
+    <div class="progress-card">
+      <div class="t">后台分析中</div>
+      <div class="s">已处理 1,284 / 1,402 张 · 充电时自动续算</div>
+      <div class="bar"><i style="width:91%"></i></div>
+    </div>`;
+}
+function photoScene(){
+  return `<div class="scene-tag">${SCENES.map(s=>`<span class="tag ${['teal','amber','brand','green','brand','teal'][SCENES.indexOf(s)]}">${s.n}</span>`).join('')}</div>
+    ${SCENES.map((s,i)=>`<div class="scene-card card">
+      <div class="ic" style="background:${s.c}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="${s.ic}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+      <div><div class="nm">${s.n}</div><div class="ct">${s.ct} · 点击查看</div></div>
+    </div>`).join('')}`;
+}
+function photoDup(){
+  return `<div class="head" style="padding-top:0"><div class="sub" style="color:var(--text-3)">检测到 8 组相似 / 重复，已标注「建议保留」</div></div>
+    ${DUPES.map(d=>`
+    <div class="dup-group card">
+      <div class="row between"><span style="font-size:13px;font-weight:600;color:var(--text-2)">${d.ct} 张相似</span>
+      <span class="tag amber">建议保留：${d.keep}</span></div>
+      <div class="dup-imgs">${[d.c1,d.c2,d.c3].map((c,k)=>`<div class="ph" style="background:${c};position:relative">${k===0?'<span class="keep-badge">保留</span>':''}</div>`).join('')}</div>
+      <div class="row gap8" style="margin-top:12px"><div class="btn ghost block" style="height:38px;font-size:13px">对比</div><div class="btn block" style="height:38px;font-size:13px;background:var(--danger-soft);color:var(--danger);box-shadow:none">批量清理</div></div>
+    </div>`).join('')}`;
+}
+
+/* ============ 视图：人脉 ============ */
+function viewRelations(sub){
+  if(sub==='detail') return personDetail();
+  if(sub==='graph') return graphView();
+  return `
+  <div class="view" data-view="relations">
+    <div class="head"><h1>人脉</h1>
+      <div class="row between" style="margin-top:10px">
+        <div class="search" style="flex:1;margin:0">
+          ${ICON.search}<input placeholder="搜索人物 / 标签" />
+        </div>
+        <div class="btn" id="openAdd" style="width:44px;height:42px;flex:none;margin-left:10px;border-radius:14px">${ICON.plus}</div>
+      </div>
+    </div>
+    <div class="row gap8 pad" style="margin-bottom:12px">
+      <div class="chip active" data-f="all">全部</div>
+      <div class="chip" data-f="家人">家人</div>
+      <div class="chip" data-f="客户">客户</div>
+      <div class="chip" data-f="同事">同事</div>
+      <span class="chip brand" id="openGraph" style="margin-left:auto">${ICON.graph} 图谱</span>
+    </div>
+    <div class="people-grid" id="pgrid">${PEOPLE.map((p,i)=>personCard(p,i)).join('')}</div>
+  </div>`;
+}
+function personCard(p,i){
+  return `<div class="pcard" data-person="${p.name}">
+    <div class="top"><div class="av" style="background:${p.color}">${p.name[0]}</div>
+      <div><div class="nm">${p.name}</div><div class="src">来源 · ${p.src}</div></div></div>
+    <div class="sum">${p.sum}</div>
+    <div class="tags">${p.tags.map(t=>`<span class="tag ${['brand','teal','green'][p.tags.indexOf(t)%3]}">${t}</span>`).join('')}</div>
+  </div>`;
+}
+function personDetail(){
+  const p=PEOPLE.find(x=>x.name===state.person)||PEOPLE[0];
+  return `
+  <div class="view active" data-view="relations">
+    <div class="detail-head">
+      <div class="back" id="back">${ICON.back}</div>
+      <div class="av" style="background:${p.color}">${p.name[0]}</div>
+      <div class="nm">${p.name}</div>
+      <div class="bio">来源：${p.src} · 共 ${p.ph} 张关联照片</div>
+    </div>
+    <div class="row gap8 pad" style="margin-bottom:6px">${p.tags.map(t=>`<span class="tag ${['brand','teal','green'][p.tags.indexOf(t)%3]}">${t}</span>`).join('')}</div>
+    <div class="ai-card">
+      <div class="h">${ICON.spark} 本地 AI 总结</div>
+      <div class="b">${p.sum} 近期互动节奏稳定，建议结合日历设置轻量维系提醒，避免过度打扰。</div>
+    </div>
+    <div class="section-t">关联照片</div>
+    <div class="photos-strip">${Array.from({length:p.ph>6?6:p.ph}).map((_,k)=>`<div class="ph" style="background:${grad(k+p.name.length)}"></div>`).join('')}</div>
+    <div class="pad" style="padding-bottom:120px">
+      <div class="btn block">${ICON.spark} 生成关系洞察与维系建议</div>
+    </div>
+  </div>`;
+}
+function graphView(){
+  const pos=[[50,50],[20,28],[80,26],[16,70],[82,72],[50,16],[30,86],[72,88]];
+  const edges=[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7]];
+  const nodes=[{n:'我',me:true,c:PALETTES[0]},...FACES.slice(1,8).map(f=>({n:f.n,c:f.c}))];
+  return `
+  <div class="view active" data-view="relations">
+    <div class="head"><div class="row between"><h1>关系图谱</h1><div class="back" id="back" style="position:static">${ICON.back}</div></div>
+      <div class="sub">以「我」为中心，节点大小随信息丰度变化</div></div>
+    <div class="graph-wrap">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        ${edges.map(e=>`<line x1="${pos[e[0]][0]}" y1="${pos[e[0]][1]}" x2="${pos[e[1]][0]}" y2="${pos[e[1]][1]}" stroke="#E2E4EC" stroke-width="0.5"/>`).join('')}
+      </svg>
+      ${nodes.map((nd,i)=>`<div class="gnode ${nd.me?'me':''}" data-gperson="${nd.n==='我'?'':nd.n}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">
+        <div class="av" style="background:${nd.c}">${nd.n[0]}</div>
+        <div class="lb">${nd.n}</div>
+      </div>`).join('')}
+    </div>
+    <div class="pad" style="padding-bottom:120px"><div class="card" style="padding:14px;font-size:13px;color:var(--text-2);line-height:1.6">点选任意节点可查看该人物与关系网中相关人物的<b style="color:var(--brand)"> 关系洞察</b>。共享标签的人物之间自动连线。</div></div>
+  </div>`;
+}
+
+/* ============ 视图：模型 ============ */
+function viewModels(){
+  return `
+  <div class="view" data-view="models">
+    <div class="head"><h1>模型</h1><div class="sub">端侧模型目录 · 下载后离线运行</div></div>
+    <div class="storage card">
+      <div class="row between"><span class="t2" style="font-size:13px">已占用存储空间</span><span class="st" style="color:var(--brand);font-weight:700">3.7 GB / 64 GB</span></div>
+      <div class="big">3.7 GB</div>
+      <div class="bar"><i style="width:6%"></i></div>
+    </div>
+    <div id="mlist">${MODELS.map((m,i)=>modelItem(m,i)).join('')}</div>
+  </div>`;
+}
+function modelItem(m,i){
+  const act = m.status==='enabled' ? `<div class="mini-btn on">已启用</div>`
+    : m.status==='downloaded' ? `<div class="mini-btn ghost" data-enable="${i}">启用</div>`
+    : m.status==='downloading' ? `<div class="dl-bar"><i style="width:${m.p}%"></i></div>`
+    : `<div class="mini-btn" data-dl="${i}">下载</div>`;
+  return `<div class="model-item card" data-mi="${i}">
+    <div class="ic" style="background:${m.tag==='Gemma'?PALETTES[0]:PALETTES[1]}">${m.tag[0]}</div>
+    <div><div class="nm">${m.n}</div><div class="meta">${m.size}${m.status==='downloading'?' · 下载中 '+m.p+'%':''}</div></div>
+    <div class="act">${act}</div>
+  </div>`;
+}
+
+/* ============ 视图：设置 ============ */
+function viewSettings(){
+  const perm=(ic,c,n,ds,on)=>`<div class="li"><div class="ic" style="background:${c}">${ic}</div>
+    <div class="tx"><div class="nm">${n}</div><div class="ds">${ds}</div></div>
+    <div class="st" style="color:${on?'var(--green)':'var(--text-3)'};margin-right:8px">${on?'已授权':'未授权'}</div>
+    <div class="toggle ${on?'on':''}" data-perm></div></div>`;
+  return `
+  <div class="view" data-view="settings">
+    <div class="head"><h1>设置</h1><div class="sub">数据权限与隐私 · 全部本地处理</div></div>
+    <div class="group"><div class="gh">数据权限</div><div class="list">
+      ${perm(ICON.health,PALETTES[3],'健康','步数 / 心率 / 睡眠 / 运动',true)}
+      ${perm(ICON.album,PALETTES[1],'照片','相册检索与端侧视觉分析',true)}
+      ${perm(ICON.relations,PALETTES[4],'位置','当前位置与逆地理编码',false)}
+    </div></div>
+    <div class="group"><div class="gh">隐私</div><div class="list">
+      <div class="li"><div class="ic" style="background:var(--brand-grad)">${ICON.ai}</div><div class="tx"><div class="nm">端侧优先</div><div class="ds">模型与推理默认全部在设备本地</div></div></div>
+      <div class="li"><div class="ic" style="background:PALETTES[2]">${ICON.settings}</div><div class="tx"><div class="nm">数据不出设备</div><div class="ds">健康 / 位置 / 照片仅在本地读取分析</div></div></div>
+    </div></div>
+    <div class="group"><div class="gh">关于</div><div class="list">
+      <div class="li"><div class="tx"><div class="nm">版本</div><div class="ds">iPhoneAgent 整合版 1.0</div></div></div>
+      <div class="li"><div class="tx"><div class="nm">开源协议</div><div class="ds">仅供学习 / 端侧 AI 研究</div></div></div>
+    </div></div>
+    <div style="height:120px"></div>
+  </div>`;
+}
+
+/* ============ 底部弹层：添加来源 ============ */
+function sheetAdd(){
+  const src=[
+    {ic:ICON.album,c:PALETTES[0],n:'相册聚类',d:'人脸自动归组，一键导入为人脉'},
+    {ic:ICON.wechat,c:PALETTES[3],n:'微信截图',d:'解析姓名 / 微信号 / 标签'},
+    {ic:ICON.contacts,c:PALETTES[1],n:'通讯录',d:'按姓名去重批量建卡'},
+    {ic:ICON.manual,c:PALETTES[4],n:'手动建卡',d:'自由添加人物与字段'}
+  ];
+  return `<div class="grab"></div><div class="head" style="padding:0 0 4px"><h1 style="font-size:19px">添加人脉</h1><div class="sub">选择信息来源，全部本地处理</div></div>
+    <div class="source-grid">${src.map(s=>`<div class="source" data-src="${s.n}">
+      <div class="ic" style="background:${s.c}">${s.ic}</div>
+      <div class="nm">${s.n}</div><div class="ds">${s.d}</div></div>`).join('')}</div>
+    <div class="btn ghost block" id="closeSheet" style="margin-top:16px;height:44px">取消</div>`;
+}
+
+/* ============ Tab 栏 ============ */
+const TABS=[{k:'chat',n:'对话',ic:ICON.chat},{k:'photos',n:'照片',ic:ICON.photos},{k:'relations',n:'人脉',ic:ICON.relations},{k:'models',n:'模型',ic:ICON.model},{k:'settings',n:'设置',ic:ICON.settings}];
+
+/* ============ 状态与渲染 ============ */
+const state={tab:'chat',photoSeg:'face',person:null,relSub:'list',dlTimers:{}};
+const VIEWS={chat:viewChat,photos:viewPhotos,relations:viewRelations,models:viewModels,settings:viewSettings};
+
+function renderPill(){
+  $('#pill').innerHTML=TABS.map(t=>`<div class="tab ${state.tab===t.k?'active':''}" data-tab="${t.k}">${t.ic}<span>${t.n}</span></div>`).join('');
+}
+function renderView(){
+  const root=$('#views');
+  let html='';
+  // 始终挂载对话(用于输入条), 其他按需
+  if(state.tab==='chat') html=viewChat();
+  else if(state.tab==='photos') html=viewPhotos();
+  else if(state.tab==='relations') html=viewRelations(state.relSub);
+  else if(state.tab==='models') html=viewModels();
+  else if(state.tab==='settings') html=viewSettings();
+  root.innerHTML=html;
+  // 子视图交互初始化
+  if(state.tab==='photos'){ $('#photoBody').innerHTML = state.photoSeg==='face'?photoFace():state.photoSeg==='scene'?photoScene():photoDup(); }
+  if(state.tab==='chat'){ wireChat(); }
+  if(state.tab==='relations' && state.relSub==='list'){ wireRelations(); }
+  if(state.tab==='models'){ wireModels(); }
+  // 输入条显隐
+  $('#inputbar').style.display = (state.tab==='chat')?'block':'none';
+}
+function showView(tab,relSub){
+  state.tab=tab; state.relSub=relSub||'list'; state.person=null;
+  renderPill(); renderView();
+}
+
+/* ============ 事件绑定 ============ */
+function wireChat(){
+  $('#suggest').querySelectorAll('.chip').forEach(c=>c.onclick=()=>runQuery(c.dataset.q));
+  $('#sendBtn').onclick=()=>{const v=$('#chatInput').value.trim();if(v){runQuery(v);$('#chatInput').value='';}};
+  $('#chatInput').onkeydown=e=>{if(e.key==='Enter'){$('#sendBtn').click();}};
+}
+function wireRelations(){
+  $('#openAdd').onclick=openSheet;
+  $('#openGraph').onclick=()=>showView('relations','graph');
+  $('#pgrid').querySelectorAll('.pcard').forEach(c=>c.onclick=()=>{state.person=c.dataset.person;state.relSub='detail';renderView();wireDetail();});
+}
+function wireDetail(){
+  $('#back').onclick=()=>showView('relations','list');
+}
+function wireModels(){
+  $('#mlist').querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.dl; MODELS[i].status='downloading'; MODELS[i].p=0;
+    renderView(); wireModels();
+    const t=setInterval(()=>{MODELS[i].p+=Math.floor(Math.random()*9)+4; if(MODELS[i].p>=100){MODELS[i].p=100;MODELS[i].status='downloaded';clearInterval(t);renderView();wireModels();}},260);
+  });
+  $('#mlist').querySelectorAll('[data-enable]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.enable; MODELS.forEach(m=>m.status=m.status==='enabled'?'downloaded':m.status); MODELS[i].status='enabled'; renderView(); wireModels();
+  });
+}
+
+/* 添加来源弹层 */
+function openSheet(){$('#sheet').innerHTML=sheetAdd();$('#sheet').classList.add('open');$('#sheetMask').classList.add('open');
+  $('#closeSheet').onclick=closeSheet;
+  $('#sheet').querySelectorAll('.source').forEach(s=>s.onclick=()=>{s.style.outline='2px solid var(--brand)';setTimeout(closeSheet,500);});
+}
+function closeSheet(){$('#sheet').classList.remove('open');$('#sheetMask').classList.remove('open');}
+$('#sheetMask').onclick=closeSheet;
+
+/* 全局点击委托 */
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('[data-tab]'); if(tab){showView(tab.dataset.tab);return;}
+  const seg=e.target.closest('#seg button'); if(seg){state.photoSeg=seg.dataset.s;$('#seg').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===seg));$('#photoBody').innerHTML=state.photoSeg==='face'?photoFace():state.photoSeg==='scene'?photoScene():photoDup();return;}
+  const gnode=e.target.closest('[data-gperson]'); if(gnode){const n=gnode.dataset.gperson;if(n){state.person=n;state.relSub='detail';renderView();wireDetail();}return;}
+  const perm=e.target.closest('[data-perm]'); if(perm){perm.classList.toggle('on');const st=perm.previousElementSibling;const on=perm.classList.contains('on');st.textContent=on?'已授权':'未授权';st.style.color=on?'var(--green)':'var(--text-3)';return;}
+});
+
+/* 时钟 */
+function tick(){$('#clock').textContent=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}).replace(/^24/,'00');}
+tick();setInterval(tick,10000);
+
+/* 初始化 */
+renderPill();renderView();
+</script>
+</body>
+</html>

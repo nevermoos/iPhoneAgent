@@ -1,0 +1,107 @@
+// AnalysisScheduler.swift
+// 分析任务调度：串行 OperationQueue（低优先级），支持暂停/恢复、充电门控，驱动 AnalysisPipeline。
+
+import Combine
+import Foundation
+import UIKit
+
+final class AnalysisScheduler: ObservableObject {
+
+    let pipeline: AnalysisPipeline
+    let progressRepo: AnalysisProgressRepository
+    let settings: AppSettings
+
+    private let queue = OperationQueue()
+
+    @Published var isRunning = false
+    @Published var progress: AnalysisProgressValue
+
+    /// 订阅分析与进度通知的可取消令牌集合。
+    private var cancellables = Set<AnyCancellable>()
+
+    init(pipeline: AnalysisPipeline, progressRepo: AnalysisProgressRepository, settings: AppSettings) {
+        self.pipeline = pipeline
+        self.progressRepo = progressRepo
+        self.settings = settings
+        self.queue.maxConcurrentOperationCount = 1
+        self.queue.qualityOfService = .utility
+        self.queue.name = "com.weituo.artest.analysis"
+        self.progress = AnalysisProgressValue(
+            singletonID: "singleton", totalCount: 0, processedCount: 0,
+            status: .idle, lastProcessedLocalIdentifier: nil, faceThresholdSnapshot: 0.65
+        )
+
+        // 订阅管线进度通知：将最新进度实时写回 @Published progress（切主线程，
+        // 因为 SwiftUI 在主线程读取）。此前的进度条不动，正是因为调度器从未订阅该通知。
+        NotificationCenter.default.publisher(for: .analysisProgressDidUpdate)
+            .compactMap { $0.object as? AnalysisProgressValue }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] latest in
+                self?.progress = latest
+            }
+            .store(in: &cancellables)
+
+        Task { await reloadProgress() }
+    }
+
+    /// 开始分析（若已达上限或不可运行则忽略）。
+    func start() {
+        guard !isRunning else { return }
+        guard canRun() else { return }
+        isRunning = true
+        let op = AnalysisOperation(pipeline: pipeline)
+        op.completionBlock = { [weak self] in
+            DispatchQueue.main.async {
+                self?.isRunning = false
+                Task { await self?.reloadProgress() }
+            }
+        }
+        queue.addOperation(op)
+    }
+
+    /// 暂停（挂起队列，进度记为 paused 以便续算）。
+    func pause() {
+        queue.isSuspended = true
+        Task {
+            let loaded = await progressRepo.load()
+            let updated = AnalysisProgressValue(
+                singletonID: loaded.singletonID, totalCount: loaded.totalCount,
+                processedCount: loaded.processedCount, status: .paused,
+                lastProcessedLocalIdentifier: loaded.lastProcessedLocalIdentifier,
+                faceThresholdSnapshot: loaded.faceThresholdSnapshot
+            )
+            try? await progressRepo.save(updated)
+            await MainActor.run {
+                self.progress = updated
+                self.isRunning = false
+            }
+        }
+    }
+
+    /// 恢复。
+    func resume() {
+        guard canRun() else { return }
+        queue.isSuspended = false
+        start()
+    }
+
+    /// 是否允许运行（充电门控）。
+    private func canRun() -> Bool {
+        if settings.onlyAnalyzeWhenCharging {
+            let state = UIDevice.current.batteryState
+            return state == .charging || state == .full
+        }
+        return true
+    }
+
+    private func reloadProgress() async {
+        let p = await progressRepo.load()
+        await MainActor.run {
+            // 仅在当前进度仍处于「空闲/未启动」时才用持久化值覆盖。
+            // 若在 reload 完成前已有管线通知写入了更新鲜的进度（如测试或启动期即被触发），
+            // 则保留该值，避免被 CoreData 中的旧值/空值回写覆盖。
+            guard self.progress.status == .idle else { return }
+            self.progress = p
+        }
+    }
+}

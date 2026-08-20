@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A4B5C6D7E8F9A0B1C2D3E4F5 /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */; };
 		A5B6C7D8E9F0A1B2C3D4E5F6 /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */; };
+		A6B7C8D9E0F1A2B3C4D5E6F7 /* MLXVLM in Frameworks */ = {isa = PBXBuildFile; productRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* MLXVLM */; };
 		F3A4B5C6D7E8F9A0B1C2D3E4 /* Tokenizers in Frameworks */ = {isa = PBXBuildFile; productRef = F2A3B4C5D6E7F8A9B0C1D2E3 /* Tokenizers */; };
 		09957955A557DB66243D98A2 /* UI/Components/MessageBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C844959BD954B99F12DB75 /* UI/Components/MessageBubble.swift */; };
 		0E88C28294477A2E2B41AFD5 /* ModelEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7F0FF2BFFF62CCA97D1B605 /* ModelEngineTests.swift */; };
@@ -70,6 +71,115 @@
 		E5F60718293A4B5C6D7E8F0A /* Model/AppleOnDeviceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60718293A4B5C6D7E8F0A0B /* Model/AppleOnDeviceEngine.swift */; };
 		A1B2C3D4E5F60718293A4B5C /* UI/GlassPillStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F60718293A4B5C6D /* UI/GlassPillStyle.swift */; };
 		C3D4E5F60718293A4B5C6D7E /* UI/Components/MarkdownText.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5F60718293A4B5C6D7E8F /* UI/Components/MarkdownText.swift */; };
+		FACEFEED0000000000000002 /* App/AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000001 /* App/AppContainer.swift */; };
+		FACEFEED0000000000000004 /* App/AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000003 /* App/AppSettings.swift */; };
+		FACEFEED0000000000000006 /* App/BackgroundTaskConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000005 /* App/BackgroundTaskConfig.swift */; };
+		FACEFEED0000000000000008 /* Model/PhotoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000007 /* Model/PhotoModels.swift */; };
+		FACEFEED000000000000000A /* Model/AnalysisModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000009 /* Model/AnalysisModels.swift */; };
+		FACEFEED000000000000000C /* Model/CoreDataClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000000B /* Model/CoreDataClasses.swift */; };
+		FACEFEED000000000000000E /* Model/PhotoManager.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000000D /* Model/PhotoManager.xcdatamodeld */; };
+		FACEFEED0000000000000010 /* Controller/PhotoLibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000000F /* Controller/PhotoLibraryManager.swift */; };
+		FACEFEED0000000000000012 /* ML/Embedding.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000011 /* ML/Embedding.swift */; };
+		FACEFEED0000000000000014 /* ML/FaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000013 /* ML/FaceRecognizer.swift */; };
+		FACEFEED0000000000000016 /* ML/FeatureExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000015 /* ML/FeatureExtractor.swift */; };
+		FACEFEED0000000000000018 /* ML/SceneClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000017 /* ML/SceneClassifier.swift */; };
+		FACEFEED000000000000001A /* ML/CoreMLFaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000019 /* ML/CoreMLFaceRecognizer.swift */; };
+		FACEFEED000000000000001C /* ML/FaceAligner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000001B /* ML/FaceAligner.swift */; };
+		FACEFEED000000000000001E /* ML/VisionFaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000001D /* ML/VisionFaceRecognizer.swift */; };
+		FACEFEED0000000000000020 /* ML/CoreMLSceneClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000001F /* ML/CoreMLSceneClassifier.swift */; };
+		FACEFEED0000000000000022 /* ML/VisionFeatureExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000021 /* ML/VisionFeatureExtractor.swift */; };
+		FACEFEED0000000000000024 /* ML/MLModelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000023 /* ML/MLModelProvider.swift */; };
+		FACEFEED0000000000000026 /* ML/HeuristicSceneClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000025 /* ML/HeuristicSceneClassifier.swift */; };
+		FACEFEED0000000000000028 /* ML/MBFFaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000027 /* ML/MBFFaceRecognizer.swift */; };
+		FACEFEED000000000000002A /* ML/MLModels/w600k_mbf.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000029 /* ML/MLModels/w600k_mbf.mlpackage */; };
+		FACEFEED000000000000002C /* Clustering/PerceptualHash.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000002B /* Clustering/PerceptualHash.swift */; };
+		FACEFEED000000000000002E /* Clustering/FaceClusterer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000002D /* Clustering/FaceClusterer.swift */; };
+		FACEFEED0000000000000030 /* Clustering/FaceClusteringConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000002F /* Clustering/FaceClusteringConfig.swift */; };
+		FACEFEED0000000000000032 /* Clustering/FaceClusteringAlgorithm.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000031 /* Clustering/FaceClusteringAlgorithm.swift */; };
+		FACEFEED0000000000000034 /* Clustering/SceneGrouper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000033 /* Clustering/SceneGrouper.swift */; };
+		FACEFEED0000000000000036 /* Clustering/SimilarityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000035 /* Clustering/SimilarityDetector.swift */; };
+		FACEFEED0000000000000038 /* Persistence/PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000037 /* Persistence/PersistenceController.swift */; };
+		FACEFEED000000000000003A /* Persistence/Repositories/PhotoAnalysisRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000039 /* Persistence/Repositories/PhotoAnalysisRepository.swift */; };
+		FACEFEED000000000000003C /* Persistence/Repositories/PersonClusterRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000003B /* Persistence/Repositories/PersonClusterRepository.swift */; };
+		FACEFEED000000000000003E /* Persistence/Repositories/SceneTagRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000003D /* Persistence/Repositories/SceneTagRepository.swift */; };
+		FACEFEED0000000000000040 /* Persistence/Repositories/DuplicateRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000003F /* Persistence/Repositories/DuplicateRepository.swift */; };
+		FACEFEED0000000000000042 /* Persistence/Repositories/AnalysisProgressRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000041 /* Persistence/Repositories/AnalysisProgressRepository.swift */; };
+		FACEFEED0000000000000044 /* Analysis/AnalysisOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000043 /* Analysis/AnalysisOperation.swift */; };
+		FACEFEED0000000000000046 /* Analysis/AnalysisPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000045 /* Analysis/AnalysisPipeline.swift */; };
+		FACEFEED0000000000000048 /* Analysis/AnalysisScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000047 /* Analysis/AnalysisScheduler.swift */; };
+		FACEFEED000000000000004A /* Analysis/BackgroundAnalysisScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000049 /* Analysis/BackgroundAnalysisScheduler.swift */; };
+		FACEFEED000000000000004C /* ViewModels/PersonClusterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000004B /* ViewModels/PersonClusterViewModel.swift */; };
+		FACEFEED000000000000004E /* ViewModels/SceneTagViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000004D /* ViewModels/SceneTagViewModel.swift */; };
+		FACEFEED0000000000000050 /* ViewModels/DuplicateCleanupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000004F /* ViewModels/DuplicateCleanupViewModel.swift */; };
+		FACEFEED0000000000000052 /* ViewModels/PhotoDetailAnalysisViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000051 /* ViewModels/PhotoDetailAnalysisViewModel.swift */; };
+		FACEFEED0000000000000054 /* ViewModels/AnalysisProgressViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000053 /* ViewModels/AnalysisProgressViewModel.swift */; };
+		FACEFEED0000000000000056 /* View/AlbumListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000055 /* View/AlbumListView.swift */; };
+		FACEFEED0000000000000058 /* View/PhotoGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000057 /* View/PhotoGridView.swift */; };
+		FACEFEED000000000000005A /* View/PhotoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000059 /* View/PhotoDetailView.swift */; };
+		FACEFEED000000000000005C /* View/TagBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000005B /* View/TagBadge.swift */; };
+		FACEFEED000000000000005E /* View/EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000005D /* View/EmptyStateView.swift */; };
+		FACEFEED0000000000000060 /* View/PersonClusterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000005F /* View/PersonClusterView.swift */; };
+		FACEFEED0000000000000062 /* View/PersonClusterDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000061 /* View/PersonClusterDetailView.swift */; };
+		FACEFEED0000000000000064 /* View/SceneCategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000063 /* View/SceneCategoryView.swift */; };
+		FACEFEED0000000000000066 /* View/SceneAlbumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000065 /* View/SceneAlbumView.swift */; };
+		FACEFEED0000000000000068 /* View/AnalysisProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000067 /* View/AnalysisProgressView.swift */; };
+		FACEFEED000000000000006A /* View/DuplicateCleanupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED0000000000000069 /* View/DuplicateCleanupView.swift */; };
+		FACEFEED000000000000006C /* View/DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000006B /* View/DesignSystem.swift */; };
+		FACEFEED000000000000006E /* View/MergeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000006D /* View/MergeSheet.swift */; };
+		FACEFEED0000000000000070 /* UI/RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACEFEED000000000000006F /* UI/RootTabView.swift */; };
+		BEEFCAFE0000000000000002 /* App/RelateoEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000001 /* App/RelateoEnvironment.swift */; };
+		BEEFCAFE0000000000000004 /* App/Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000003 /* App/Route.swift */; };
+		BEEFCAFE0000000000000006 /* Design/RelateoDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000005 /* Design/RelateoDesignSystem.swift */; };
+		BEEFCAFE0000000000000008 /* Design/FullScreenContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000007 /* Design/FullScreenContainer.swift */; };
+		BEEFCAFE000000000000000A /* Design/Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000009 /* Design/Haptics.swift */; };
+		BEEFCAFE000000000000000C /* Design/SkeletonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000000B /* Design/SkeletonView.swift */; };
+		BEEFCAFE000000000000000E /* Design/Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000000D /* Design/Tokens.swift */; };
+		BEEFCAFE0000000000000010 /* Design/ViewModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000000F /* Design/ViewModifiers.swift */; };
+		BEEFCAFE0000000000000012 /* Features/RelationshipGraph/RelationshipGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000011 /* Features/RelationshipGraph/RelationshipGraphView.swift */; };
+		BEEFCAFE0000000000000014 /* Models/Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000013 /* Models/Enums.swift */; };
+		BEEFCAFE0000000000000016 /* Models/Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000015 /* Models/Person.swift */; };
+		BEEFCAFE0000000000000018 /* Models/PersonImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000017 /* Models/PersonImage.swift */; };
+		BEEFCAFE000000000000001A /* Models/PersonMoment.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000019 /* Models/PersonMoment.swift */; };
+		BEEFCAFE000000000000001C /* Models/SourceMeta.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000001B /* Models/SourceMeta.swift */; };
+		BEEFCAFE000000000000001E /* Models/Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000001D /* Models/Tag.swift */; };
+		BEEFCAFE0000000000000020 /* Services/AI/AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000001F /* Services/AI/AIService.swift */; };
+		BEEFCAFE0000000000000022 /* Services/AI/AITypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000021 /* Services/AI/AITypes.swift */; };
+		BEEFCAFE0000000000000024 /* Services/AI/LocalAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000023 /* Services/AI/LocalAIService.swift */; };
+		BEEFCAFE0000000000000026 /* Services/Contacts/ContactsImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000025 /* Services/Contacts/ContactsImportService.swift */; };
+		BEEFCAFE0000000000000028 /* Services/Contacts/LocalContactsImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000027 /* Services/Contacts/LocalContactsImportService.swift */; };
+		BEEFCAFE000000000000002A /* Services/FaceCluster/Clustering.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000029 /* Services/FaceCluster/Clustering.swift */; };
+		BEEFCAFE000000000000002C /* Services/FaceCluster/FaceClusterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000002B /* Services/FaceCluster/FaceClusterService.swift */; };
+		BEEFCAFE000000000000002E /* Services/FaceCluster/LocalFaceClusterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000002D /* Services/FaceCluster/LocalFaceClusterService.swift */; };
+		BEEFCAFE0000000000000030 /* Services/OCR/LocalOCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000002F /* Services/OCR/LocalOCRService.swift */; };
+		BEEFCAFE0000000000000032 /* Services/OCR/OCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000031 /* Services/OCR/OCRService.swift */; };
+		BEEFCAFE0000000000000034 /* Services/OCR/WeChatScreenshotParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000033 /* Services/OCR/WeChatScreenshotParser.swift */; };
+		BEEFCAFE0000000000000036 /* Services/Permissions/PermissionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000035 /* Services/Permissions/PermissionService.swift */; };
+		BEEFCAFE0000000000000038 /* Utilities/Errors.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000037 /* Utilities/Errors.swift */; };
+		BEEFCAFE000000000000003A /* Utilities/Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000039 /* Utilities/Extensions.swift */; };
+		BEEFCAFE000000000000003C /* Utilities/ImageUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000003B /* Utilities/ImageUtils.swift */; };
+		BEEFCAFE000000000000003E /* ViewModels/ContactsImportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000003D /* ViewModels/ContactsImportViewModel.swift */; };
+		BEEFCAFE0000000000000040 /* ViewModels/PersonDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000003F /* ViewModels/PersonDetailViewModel.swift */; };
+		BEEFCAFE0000000000000042 /* ViewModels/PersonLibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000041 /* ViewModels/PersonLibraryViewModel.swift */; };
+		BEEFCAFE0000000000000044 /* ViewModels/PhotoImportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000043 /* ViewModels/PhotoImportViewModel.swift */; };
+		BEEFCAFE0000000000000046 /* ViewModels/WeChatOCRViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000045 /* ViewModels/WeChatOCRViewModel.swift */; };
+		BEEFCAFE0000000000000048 /* Views/Add/AIAnalysisImporterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000047 /* Views/Add/AIAnalysisImporterView.swift */; };
+		BEEFCAFE000000000000004A /* Views/Add/AddSourceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000049 /* Views/Add/AddSourceView.swift */; };
+		BEEFCAFE000000000000004C /* Views/Add/ContactsImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000004B /* Views/Add/ContactsImportView.swift */; };
+		BEEFCAFE000000000000004E /* Views/Add/ManualPersonAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000004D /* Views/Add/ManualPersonAddView.swift */; };
+		BEEFCAFE0000000000000050 /* Views/Add/PhotoClusterResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000004F /* Views/Add/PhotoClusterResultView.swift */; };
+		BEEFCAFE0000000000000052 /* Views/Add/PhotoImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000051 /* Views/Add/PhotoImportView.swift */; };
+		BEEFCAFE0000000000000054 /* Views/Add/WeChatOCRImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000053 /* Views/Add/WeChatOCRImportView.swift */; };
+		BEEFCAFE0000000000000056 /* Views/Components/AvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000055 /* Views/Components/AvatarView.swift */; };
+		BEEFCAFE0000000000000058 /* Views/Components/LoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000057 /* Views/Components/LoadingOverlay.swift */; };
+		BEEFCAFE000000000000005A /* Views/Components/PermissionDeniedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000059 /* Views/Components/PermissionDeniedView.swift */; };
+		BEEFCAFE000000000000005C /* Views/Detail/ImageGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000005B /* Views/Detail/ImageGalleryView.swift */; };
+		BEEFCAFE000000000000005E /* Views/Detail/PersonDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000005D /* Views/Detail/PersonDetailView.swift */; };
+		BEEFCAFE0000000000000060 /* Views/Detail/PersonEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE000000000000005F /* Views/Detail/PersonEditView.swift */; };
+		BEEFCAFE0000000000000062 /* Views/Detail/TagEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000061 /* Views/Detail/TagEditorView.swift */; };
+		BEEFCAFE0000000000000064 /* Views/Library/PersonGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000063 /* Views/Library/PersonGridView.swift */; };
+		BEEFCAFE0000000000000066 /* Views/Library/PersonLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000065 /* Views/Library/PersonLibraryView.swift */; };
+		BEEFCAFE0000000000000068 /* Views/Library/PersonRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000067 /* Views/Library/PersonRowView.swift */; };
+		BEEFCAFE000000000000006A /* Views/Library/TagFilterBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEEFCAFE0000000000000069 /* Views/Library/TagFilterBar.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -147,6 +257,115 @@
 		F60718293A4B5C6D7E8F0A0B /* Model/AppleOnDeviceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/AppleOnDeviceEngine.swift; sourceTree = "<group>"; };
 		B2C3D4E5F60718293A4B5C6D /* UI/GlassPillStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/GlassPillStyle.swift; sourceTree = "<group>"; };
 		D4E5F60718293A4B5C6D7E8F /* UI/Components/MarkdownText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Components/MarkdownText.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000001 /* App/AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/AppContainer.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000003 /* App/AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/AppSettings.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000005 /* App/BackgroundTaskConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/BackgroundTaskConfig.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000007 /* Model/PhotoModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/PhotoModels.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000009 /* Model/AnalysisModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/AnalysisModels.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000000B /* Model/CoreDataClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/CoreDataClasses.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000000D /* Model/PhotoManager.xcdatamodeld */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodeld; path = Model/PhotoManager.xcdatamodeld; sourceTree = "<group>"; };
+		FACEFEED000000000000000F /* Controller/PhotoLibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controller/PhotoLibraryManager.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000011 /* ML/Embedding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/Embedding.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000013 /* ML/FaceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/FaceRecognizer.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000015 /* ML/FeatureExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/FeatureExtractor.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000017 /* ML/SceneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/SceneClassifier.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000019 /* ML/CoreMLFaceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/CoreMLFaceRecognizer.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000001B /* ML/FaceAligner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/FaceAligner.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000001D /* ML/VisionFaceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/VisionFaceRecognizer.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000001F /* ML/CoreMLSceneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/CoreMLSceneClassifier.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000021 /* ML/VisionFeatureExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/VisionFeatureExtractor.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000023 /* ML/MLModelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/MLModelProvider.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000025 /* ML/HeuristicSceneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/HeuristicSceneClassifier.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000027 /* ML/MBFFaceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ML/MBFFaceRecognizer.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000029 /* ML/MLModels/w600k_mbf.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; path = ML/MLModels/w600k_mbf.mlpackage; sourceTree = "<group>"; };
+		FACEFEED000000000000002B /* Clustering/PerceptualHash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clustering/PerceptualHash.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000002D /* Clustering/FaceClusterer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clustering/FaceClusterer.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000002F /* Clustering/FaceClusteringConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clustering/FaceClusteringConfig.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000031 /* Clustering/FaceClusteringAlgorithm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clustering/FaceClusteringAlgorithm.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000033 /* Clustering/SceneGrouper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clustering/SceneGrouper.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000035 /* Clustering/SimilarityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clustering/SimilarityDetector.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000037 /* Persistence/PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence/PersistenceController.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000039 /* Persistence/Repositories/PhotoAnalysisRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence/Repositories/PhotoAnalysisRepository.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000003B /* Persistence/Repositories/PersonClusterRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence/Repositories/PersonClusterRepository.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000003D /* Persistence/Repositories/SceneTagRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence/Repositories/SceneTagRepository.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000003F /* Persistence/Repositories/DuplicateRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence/Repositories/DuplicateRepository.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000041 /* Persistence/Repositories/AnalysisProgressRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence/Repositories/AnalysisProgressRepository.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000043 /* Analysis/AnalysisOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analysis/AnalysisOperation.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000045 /* Analysis/AnalysisPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analysis/AnalysisPipeline.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000047 /* Analysis/AnalysisScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analysis/AnalysisScheduler.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000049 /* Analysis/BackgroundAnalysisScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analysis/BackgroundAnalysisScheduler.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000004B /* ViewModels/PersonClusterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/PersonClusterViewModel.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000004D /* ViewModels/SceneTagViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/SceneTagViewModel.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000004F /* ViewModels/DuplicateCleanupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/DuplicateCleanupViewModel.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000051 /* ViewModels/PhotoDetailAnalysisViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/PhotoDetailAnalysisViewModel.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000053 /* ViewModels/AnalysisProgressViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/AnalysisProgressViewModel.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000055 /* View/AlbumListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/AlbumListView.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000057 /* View/PhotoGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/PhotoGridView.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000059 /* View/PhotoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/PhotoDetailView.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000005B /* View/TagBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/TagBadge.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000005D /* View/EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/EmptyStateView.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000005F /* View/PersonClusterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/PersonClusterView.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000061 /* View/PersonClusterDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/PersonClusterDetailView.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000063 /* View/SceneCategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/SceneCategoryView.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000065 /* View/SceneAlbumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/SceneAlbumView.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000067 /* View/AnalysisProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/AnalysisProgressView.swift; sourceTree = "<group>"; };
+		FACEFEED0000000000000069 /* View/DuplicateCleanupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/DuplicateCleanupView.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000006B /* View/DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/DesignSystem.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000006D /* View/MergeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View/MergeSheet.swift; sourceTree = "<group>"; };
+		FACEFEED000000000000006F /* UI/RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/RootTabView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000001 /* App/RelateoEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/RelateoEnvironment.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000003 /* App/Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Route.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000005 /* Design/RelateoDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/RelateoDesignSystem.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000007 /* Design/FullScreenContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/FullScreenContainer.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000009 /* Design/Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/Haptics.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000000B /* Design/SkeletonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/SkeletonView.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000000D /* Design/Tokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/Tokens.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000000F /* Design/ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/ViewModifiers.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000011 /* Features/RelationshipGraph/RelationshipGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/RelationshipGraph/RelationshipGraphView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000013 /* Models/Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Enums.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000015 /* Models/Person.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Person.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000017 /* Models/PersonImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/PersonImage.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000019 /* Models/PersonMoment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/PersonMoment.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000001B /* Models/SourceMeta.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/SourceMeta.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000001D /* Models/Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Tag.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000001F /* Services/AI/AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/AI/AIService.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000021 /* Services/AI/AITypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/AI/AITypes.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000023 /* Services/AI/LocalAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/AI/LocalAIService.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000025 /* Services/Contacts/ContactsImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Contacts/ContactsImportService.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000027 /* Services/Contacts/LocalContactsImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Contacts/LocalContactsImportService.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000029 /* Services/FaceCluster/Clustering.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/FaceCluster/Clustering.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000002B /* Services/FaceCluster/FaceClusterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/FaceCluster/FaceClusterService.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000002D /* Services/FaceCluster/LocalFaceClusterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/FaceCluster/LocalFaceClusterService.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000002F /* Services/OCR/LocalOCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/OCR/LocalOCRService.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000031 /* Services/OCR/OCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/OCR/OCRService.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000033 /* Services/OCR/WeChatScreenshotParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/OCR/WeChatScreenshotParser.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000035 /* Services/Permissions/PermissionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Permissions/PermissionService.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000037 /* Utilities/Errors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities/Errors.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000039 /* Utilities/Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities/Extensions.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000003B /* Utilities/ImageUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities/ImageUtils.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000003D /* ViewModels/ContactsImportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/ContactsImportViewModel.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000003F /* ViewModels/PersonDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/PersonDetailViewModel.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000041 /* ViewModels/PersonLibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/PersonLibraryViewModel.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000043 /* ViewModels/PhotoImportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/PhotoImportViewModel.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000045 /* ViewModels/WeChatOCRViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/WeChatOCRViewModel.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000047 /* Views/Add/AIAnalysisImporterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Add/AIAnalysisImporterView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000049 /* Views/Add/AddSourceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Add/AddSourceView.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000004B /* Views/Add/ContactsImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Add/ContactsImportView.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000004D /* Views/Add/ManualPersonAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Add/ManualPersonAddView.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000004F /* Views/Add/PhotoClusterResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Add/PhotoClusterResultView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000051 /* Views/Add/PhotoImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Add/PhotoImportView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000053 /* Views/Add/WeChatOCRImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Add/WeChatOCRImportView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000055 /* Views/Components/AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Components/AvatarView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000057 /* Views/Components/LoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Components/LoadingOverlay.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000059 /* Views/Components/PermissionDeniedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Components/PermissionDeniedView.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000005B /* Views/Detail/ImageGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Detail/ImageGalleryView.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000005D /* Views/Detail/PersonDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Detail/PersonDetailView.swift; sourceTree = "<group>"; };
+		BEEFCAFE000000000000005F /* Views/Detail/PersonEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Detail/PersonEditView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000061 /* Views/Detail/TagEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Detail/TagEditorView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000063 /* Views/Library/PersonGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Library/PersonGridView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000065 /* Views/Library/PersonLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Library/PersonLibraryView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000067 /* Views/Library/PersonRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Library/PersonRowView.swift; sourceTree = "<group>"; };
+		BEEFCAFE0000000000000069 /* Views/Library/TagFilterBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Library/TagFilterBar.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -156,6 +375,7 @@
 			files = (
 				A4B5C6D7E8F9A0B1C2D3E4F5 /* MLXLLM in Frameworks */,
 				A5B6C7D8E9F0A1B2C3D4E5F6 /* MLXLMCommon in Frameworks */,
+				A6B7C8D9E0F1A2B3C4D5E6F7 /* MLXVLM in Frameworks */,
 				F3A4B5C6D7E8F9A0B1C2D3E4 /* Tokenizers in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -225,6 +445,9 @@
 				f266564f17d027e5d8331667 /* UI/ModelDownloadRow.swift */,
 				dd8fa92c0ddcfe897717e8b8 /* UI/DownloadedModelsView.swift */,
 				3C4D5E6F708192A3B4C5D6E7 /* UI/PermissionsView.swift */,
+				FACEFEED000000000000006F /* UI/RootTabView.swift */,
+				FACEFEED0000000000000071 /* Photo */,
+				BEEFCAFE000000000000006B /* Relateo */,
 			);
 			path = iPhoneAgent;
 			sourceTree = "<group>";
@@ -264,6 +487,128 @@
 			path = iPhoneAgentTests;
 			sourceTree = "<group>";
 		};
+		FACEFEED0000000000000071 /* Photo */ = {
+			isa = PBXGroup;
+			children = (
+				FACEFEED0000000000000001 /* App/AppContainer.swift */,
+				FACEFEED0000000000000003 /* App/AppSettings.swift */,
+				FACEFEED0000000000000005 /* App/BackgroundTaskConfig.swift */,
+				FACEFEED0000000000000007 /* Model/PhotoModels.swift */,
+				FACEFEED0000000000000009 /* Model/AnalysisModels.swift */,
+				FACEFEED000000000000000B /* Model/CoreDataClasses.swift */,
+				FACEFEED000000000000000D /* Model/PhotoManager.xcdatamodeld */,
+				FACEFEED000000000000000F /* Controller/PhotoLibraryManager.swift */,
+				FACEFEED0000000000000011 /* ML/Embedding.swift */,
+				FACEFEED0000000000000013 /* ML/FaceRecognizer.swift */,
+				FACEFEED0000000000000015 /* ML/FeatureExtractor.swift */,
+				FACEFEED0000000000000017 /* ML/SceneClassifier.swift */,
+				FACEFEED0000000000000019 /* ML/CoreMLFaceRecognizer.swift */,
+				FACEFEED000000000000001B /* ML/FaceAligner.swift */,
+				FACEFEED000000000000001D /* ML/VisionFaceRecognizer.swift */,
+				FACEFEED000000000000001F /* ML/CoreMLSceneClassifier.swift */,
+				FACEFEED0000000000000021 /* ML/VisionFeatureExtractor.swift */,
+				FACEFEED0000000000000023 /* ML/MLModelProvider.swift */,
+				FACEFEED0000000000000025 /* ML/HeuristicSceneClassifier.swift */,
+				FACEFEED0000000000000027 /* ML/MBFFaceRecognizer.swift */,
+				FACEFEED0000000000000029 /* ML/MLModels/w600k_mbf.mlpackage */,
+				FACEFEED000000000000002B /* Clustering/PerceptualHash.swift */,
+				FACEFEED000000000000002D /* Clustering/FaceClusterer.swift */,
+				FACEFEED000000000000002F /* Clustering/FaceClusteringConfig.swift */,
+				FACEFEED0000000000000031 /* Clustering/FaceClusteringAlgorithm.swift */,
+				FACEFEED0000000000000033 /* Clustering/SceneGrouper.swift */,
+				FACEFEED0000000000000035 /* Clustering/SimilarityDetector.swift */,
+				FACEFEED0000000000000037 /* Persistence/PersistenceController.swift */,
+				FACEFEED0000000000000039 /* Persistence/Repositories/PhotoAnalysisRepository.swift */,
+				FACEFEED000000000000003B /* Persistence/Repositories/PersonClusterRepository.swift */,
+				FACEFEED000000000000003D /* Persistence/Repositories/SceneTagRepository.swift */,
+				FACEFEED000000000000003F /* Persistence/Repositories/DuplicateRepository.swift */,
+				FACEFEED0000000000000041 /* Persistence/Repositories/AnalysisProgressRepository.swift */,
+				FACEFEED0000000000000043 /* Analysis/AnalysisOperation.swift */,
+				FACEFEED0000000000000045 /* Analysis/AnalysisPipeline.swift */,
+				FACEFEED0000000000000047 /* Analysis/AnalysisScheduler.swift */,
+				FACEFEED0000000000000049 /* Analysis/BackgroundAnalysisScheduler.swift */,
+				FACEFEED000000000000004B /* ViewModels/PersonClusterViewModel.swift */,
+				FACEFEED000000000000004D /* ViewModels/SceneTagViewModel.swift */,
+				FACEFEED000000000000004F /* ViewModels/DuplicateCleanupViewModel.swift */,
+				FACEFEED0000000000000051 /* ViewModels/PhotoDetailAnalysisViewModel.swift */,
+				FACEFEED0000000000000053 /* ViewModels/AnalysisProgressViewModel.swift */,
+				FACEFEED0000000000000055 /* View/AlbumListView.swift */,
+				FACEFEED0000000000000057 /* View/PhotoGridView.swift */,
+				FACEFEED0000000000000059 /* View/PhotoDetailView.swift */,
+				FACEFEED000000000000005B /* View/TagBadge.swift */,
+				FACEFEED000000000000005D /* View/EmptyStateView.swift */,
+				FACEFEED000000000000005F /* View/PersonClusterView.swift */,
+				FACEFEED0000000000000061 /* View/PersonClusterDetailView.swift */,
+				FACEFEED0000000000000063 /* View/SceneCategoryView.swift */,
+				FACEFEED0000000000000065 /* View/SceneAlbumView.swift */,
+				FACEFEED0000000000000067 /* View/AnalysisProgressView.swift */,
+				FACEFEED0000000000000069 /* View/DuplicateCleanupView.swift */,
+				FACEFEED000000000000006B /* View/DesignSystem.swift */,
+				FACEFEED000000000000006D /* View/MergeSheet.swift */,
+			);
+			path = Photo;
+			sourceTree = "<group>";
+		};
+		BEEFCAFE000000000000006B /* Relateo */ = {
+			isa = PBXGroup;
+			children = (
+				BEEFCAFE0000000000000001 /* App/RelateoEnvironment.swift */,
+				BEEFCAFE0000000000000003 /* App/Route.swift */,
+				BEEFCAFE0000000000000005 /* Design/RelateoDesignSystem.swift */,
+				BEEFCAFE0000000000000007 /* Design/FullScreenContainer.swift */,
+				BEEFCAFE0000000000000009 /* Design/Haptics.swift */,
+				BEEFCAFE000000000000000B /* Design/SkeletonView.swift */,
+				BEEFCAFE000000000000000D /* Design/Tokens.swift */,
+				BEEFCAFE000000000000000F /* Design/ViewModifiers.swift */,
+				BEEFCAFE0000000000000011 /* Features/RelationshipGraph/RelationshipGraphView.swift */,
+				BEEFCAFE0000000000000013 /* Models/Enums.swift */,
+				BEEFCAFE0000000000000015 /* Models/Person.swift */,
+				BEEFCAFE0000000000000017 /* Models/PersonImage.swift */,
+				BEEFCAFE0000000000000019 /* Models/PersonMoment.swift */,
+				BEEFCAFE000000000000001B /* Models/SourceMeta.swift */,
+				BEEFCAFE000000000000001D /* Models/Tag.swift */,
+				BEEFCAFE000000000000001F /* Services/AI/AIService.swift */,
+				BEEFCAFE0000000000000021 /* Services/AI/AITypes.swift */,
+				BEEFCAFE0000000000000023 /* Services/AI/LocalAIService.swift */,
+				BEEFCAFE0000000000000025 /* Services/Contacts/ContactsImportService.swift */,
+				BEEFCAFE0000000000000027 /* Services/Contacts/LocalContactsImportService.swift */,
+				BEEFCAFE0000000000000029 /* Services/FaceCluster/Clustering.swift */,
+				BEEFCAFE000000000000002B /* Services/FaceCluster/FaceClusterService.swift */,
+				BEEFCAFE000000000000002D /* Services/FaceCluster/LocalFaceClusterService.swift */,
+				BEEFCAFE000000000000002F /* Services/OCR/LocalOCRService.swift */,
+				BEEFCAFE0000000000000031 /* Services/OCR/OCRService.swift */,
+				BEEFCAFE0000000000000033 /* Services/OCR/WeChatScreenshotParser.swift */,
+				BEEFCAFE0000000000000035 /* Services/Permissions/PermissionService.swift */,
+				BEEFCAFE0000000000000037 /* Utilities/Errors.swift */,
+				BEEFCAFE0000000000000039 /* Utilities/Extensions.swift */,
+				BEEFCAFE000000000000003B /* Utilities/ImageUtils.swift */,
+				BEEFCAFE000000000000003D /* ViewModels/ContactsImportViewModel.swift */,
+				BEEFCAFE000000000000003F /* ViewModels/PersonDetailViewModel.swift */,
+				BEEFCAFE0000000000000041 /* ViewModels/PersonLibraryViewModel.swift */,
+				BEEFCAFE0000000000000043 /* ViewModels/PhotoImportViewModel.swift */,
+				BEEFCAFE0000000000000045 /* ViewModels/WeChatOCRViewModel.swift */,
+				BEEFCAFE0000000000000047 /* Views/Add/AIAnalysisImporterView.swift */,
+				BEEFCAFE0000000000000049 /* Views/Add/AddSourceView.swift */,
+				BEEFCAFE000000000000004B /* Views/Add/ContactsImportView.swift */,
+				BEEFCAFE000000000000004D /* Views/Add/ManualPersonAddView.swift */,
+				BEEFCAFE000000000000004F /* Views/Add/PhotoClusterResultView.swift */,
+				BEEFCAFE0000000000000051 /* Views/Add/PhotoImportView.swift */,
+				BEEFCAFE0000000000000053 /* Views/Add/WeChatOCRImportView.swift */,
+				BEEFCAFE0000000000000055 /* Views/Components/AvatarView.swift */,
+				BEEFCAFE0000000000000057 /* Views/Components/LoadingOverlay.swift */,
+				BEEFCAFE0000000000000059 /* Views/Components/PermissionDeniedView.swift */,
+				BEEFCAFE000000000000005B /* Views/Detail/ImageGalleryView.swift */,
+				BEEFCAFE000000000000005D /* Views/Detail/PersonDetailView.swift */,
+				BEEFCAFE000000000000005F /* Views/Detail/PersonEditView.swift */,
+				BEEFCAFE0000000000000061 /* Views/Detail/TagEditorView.swift */,
+				BEEFCAFE0000000000000063 /* Views/Library/PersonGridView.swift */,
+				BEEFCAFE0000000000000065 /* Views/Library/PersonLibraryView.swift */,
+				BEEFCAFE0000000000000067 /* Views/Library/PersonRowView.swift */,
+				BEEFCAFE0000000000000069 /* Views/Library/TagFilterBar.swift */,
+			);
+			path = Relateo;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -271,6 +616,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 35E14DCF22373D6AD132024C /* Build configuration list for PBXNativeTarget "iPhoneAgent" */;
 			buildPhases = (
+				FACEFEED0000000000000072 /* Build InfoMap cluster library */,
 				507A349611DBB42F9CF9069B /* Sources */,
 				4C29BBC16528FEA9E858725B /* Resources */,
 				2D3446C63F9EEB9172CAE05B /* Frameworks */,
@@ -283,6 +629,7 @@
 			packageProductDependencies = (
 				A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */,
 				A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */,
+				A7B8C9D0E1F2A3B4C5D6E7F8 /* MLXVLM */,
 				F2A3B4C5D6E7F8A9B0C1D2E3 /* Tokenizers */,
 			);
 			productName = iPhoneAgent;
@@ -355,6 +702,27 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		FACEFEED0000000000000072 /* Build InfoMap cluster library */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/libinfomapcluster.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "sh \"${SRCROOT}/iPhoneAgent/Photo/Clustering/InfoMapLib/build_infomap.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		283236DFCBED01B817B33E02 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -426,6 +794,115 @@
 				1A2B3C4D5E6F708192A3B4C6 /* Services/LocationService.swift in Sources */,
 				2B3C4D5E6F708192A3B4C5D7 /* Agent/Tools/LocationTool.swift in Sources */,
 				3C4D5E6F708192A3B4C5D6E8 /* UI/PermissionsView.swift in Sources */,
+				FACEFEED0000000000000002 /* App/AppContainer.swift in Sources */,
+				FACEFEED0000000000000004 /* App/AppSettings.swift in Sources */,
+				FACEFEED0000000000000006 /* App/BackgroundTaskConfig.swift in Sources */,
+				FACEFEED0000000000000008 /* Model/PhotoModels.swift in Sources */,
+				FACEFEED000000000000000A /* Model/AnalysisModels.swift in Sources */,
+				FACEFEED000000000000000C /* Model/CoreDataClasses.swift in Sources */,
+				FACEFEED000000000000000E /* Model/PhotoManager.xcdatamodeld in Sources */,
+				FACEFEED0000000000000010 /* Controller/PhotoLibraryManager.swift in Sources */,
+				FACEFEED0000000000000012 /* ML/Embedding.swift in Sources */,
+				FACEFEED0000000000000014 /* ML/FaceRecognizer.swift in Sources */,
+				FACEFEED0000000000000016 /* ML/FeatureExtractor.swift in Sources */,
+				FACEFEED0000000000000018 /* ML/SceneClassifier.swift in Sources */,
+				FACEFEED000000000000001A /* ML/CoreMLFaceRecognizer.swift in Sources */,
+				FACEFEED000000000000001C /* ML/FaceAligner.swift in Sources */,
+				FACEFEED000000000000001E /* ML/VisionFaceRecognizer.swift in Sources */,
+				FACEFEED0000000000000020 /* ML/CoreMLSceneClassifier.swift in Sources */,
+				FACEFEED0000000000000022 /* ML/VisionFeatureExtractor.swift in Sources */,
+				FACEFEED0000000000000024 /* ML/MLModelProvider.swift in Sources */,
+				FACEFEED0000000000000026 /* ML/HeuristicSceneClassifier.swift in Sources */,
+				FACEFEED0000000000000028 /* ML/MBFFaceRecognizer.swift in Sources */,
+				FACEFEED000000000000002A /* ML/MLModels/w600k_mbf.mlpackage in Sources */,
+				FACEFEED000000000000002C /* Clustering/PerceptualHash.swift in Sources */,
+				FACEFEED000000000000002E /* Clustering/FaceClusterer.swift in Sources */,
+				FACEFEED0000000000000030 /* Clustering/FaceClusteringConfig.swift in Sources */,
+				FACEFEED0000000000000032 /* Clustering/FaceClusteringAlgorithm.swift in Sources */,
+				FACEFEED0000000000000034 /* Clustering/SceneGrouper.swift in Sources */,
+				FACEFEED0000000000000036 /* Clustering/SimilarityDetector.swift in Sources */,
+				FACEFEED0000000000000038 /* Persistence/PersistenceController.swift in Sources */,
+				FACEFEED000000000000003A /* Persistence/Repositories/PhotoAnalysisRepository.swift in Sources */,
+				FACEFEED000000000000003C /* Persistence/Repositories/PersonClusterRepository.swift in Sources */,
+				FACEFEED000000000000003E /* Persistence/Repositories/SceneTagRepository.swift in Sources */,
+				FACEFEED0000000000000040 /* Persistence/Repositories/DuplicateRepository.swift in Sources */,
+				FACEFEED0000000000000042 /* Persistence/Repositories/AnalysisProgressRepository.swift in Sources */,
+				FACEFEED0000000000000044 /* Analysis/AnalysisOperation.swift in Sources */,
+				FACEFEED0000000000000046 /* Analysis/AnalysisPipeline.swift in Sources */,
+				FACEFEED0000000000000048 /* Analysis/AnalysisScheduler.swift in Sources */,
+				FACEFEED000000000000004A /* Analysis/BackgroundAnalysisScheduler.swift in Sources */,
+				FACEFEED000000000000004C /* ViewModels/PersonClusterViewModel.swift in Sources */,
+				FACEFEED000000000000004E /* ViewModels/SceneTagViewModel.swift in Sources */,
+				FACEFEED0000000000000050 /* ViewModels/DuplicateCleanupViewModel.swift in Sources */,
+				FACEFEED0000000000000052 /* ViewModels/PhotoDetailAnalysisViewModel.swift in Sources */,
+				FACEFEED0000000000000054 /* ViewModels/AnalysisProgressViewModel.swift in Sources */,
+				FACEFEED0000000000000056 /* View/AlbumListView.swift in Sources */,
+				FACEFEED0000000000000058 /* View/PhotoGridView.swift in Sources */,
+				FACEFEED000000000000005A /* View/PhotoDetailView.swift in Sources */,
+				FACEFEED000000000000005C /* View/TagBadge.swift in Sources */,
+				FACEFEED000000000000005E /* View/EmptyStateView.swift in Sources */,
+				FACEFEED0000000000000060 /* View/PersonClusterView.swift in Sources */,
+				FACEFEED0000000000000062 /* View/PersonClusterDetailView.swift in Sources */,
+				FACEFEED0000000000000064 /* View/SceneCategoryView.swift in Sources */,
+				FACEFEED0000000000000066 /* View/SceneAlbumView.swift in Sources */,
+				FACEFEED0000000000000068 /* View/AnalysisProgressView.swift in Sources */,
+				FACEFEED000000000000006A /* View/DuplicateCleanupView.swift in Sources */,
+				FACEFEED000000000000006C /* View/DesignSystem.swift in Sources */,
+				FACEFEED000000000000006E /* View/MergeSheet.swift in Sources */,
+				FACEFEED0000000000000070 /* UI/RootTabView.swift in Sources */,
+				BEEFCAFE0000000000000002 /* App/RelateoEnvironment.swift in Sources */,
+				BEEFCAFE0000000000000004 /* App/Route.swift in Sources */,
+				BEEFCAFE0000000000000006 /* Design/RelateoDesignSystem.swift in Sources */,
+				BEEFCAFE0000000000000008 /* Design/FullScreenContainer.swift in Sources */,
+				BEEFCAFE000000000000000A /* Design/Haptics.swift in Sources */,
+				BEEFCAFE000000000000000C /* Design/SkeletonView.swift in Sources */,
+				BEEFCAFE000000000000000E /* Design/Tokens.swift in Sources */,
+				BEEFCAFE0000000000000010 /* Design/ViewModifiers.swift in Sources */,
+				BEEFCAFE0000000000000012 /* Features/RelationshipGraph/RelationshipGraphView.swift in Sources */,
+				BEEFCAFE0000000000000014 /* Models/Enums.swift in Sources */,
+				BEEFCAFE0000000000000016 /* Models/Person.swift in Sources */,
+				BEEFCAFE0000000000000018 /* Models/PersonImage.swift in Sources */,
+				BEEFCAFE000000000000001A /* Models/PersonMoment.swift in Sources */,
+				BEEFCAFE000000000000001C /* Models/SourceMeta.swift in Sources */,
+				BEEFCAFE000000000000001E /* Models/Tag.swift in Sources */,
+				BEEFCAFE0000000000000020 /* Services/AI/AIService.swift in Sources */,
+				BEEFCAFE0000000000000022 /* Services/AI/AITypes.swift in Sources */,
+				BEEFCAFE0000000000000024 /* Services/AI/LocalAIService.swift in Sources */,
+				BEEFCAFE0000000000000026 /* Services/Contacts/ContactsImportService.swift in Sources */,
+				BEEFCAFE0000000000000028 /* Services/Contacts/LocalContactsImportService.swift in Sources */,
+				BEEFCAFE000000000000002A /* Services/FaceCluster/Clustering.swift in Sources */,
+				BEEFCAFE000000000000002C /* Services/FaceCluster/FaceClusterService.swift in Sources */,
+				BEEFCAFE000000000000002E /* Services/FaceCluster/LocalFaceClusterService.swift in Sources */,
+				BEEFCAFE0000000000000030 /* Services/OCR/LocalOCRService.swift in Sources */,
+				BEEFCAFE0000000000000032 /* Services/OCR/OCRService.swift in Sources */,
+				BEEFCAFE0000000000000034 /* Services/OCR/WeChatScreenshotParser.swift in Sources */,
+				BEEFCAFE0000000000000036 /* Services/Permissions/PermissionService.swift in Sources */,
+				BEEFCAFE0000000000000038 /* Utilities/Errors.swift in Sources */,
+				BEEFCAFE000000000000003A /* Utilities/Extensions.swift in Sources */,
+				BEEFCAFE000000000000003C /* Utilities/ImageUtils.swift in Sources */,
+				BEEFCAFE000000000000003E /* ViewModels/ContactsImportViewModel.swift in Sources */,
+				BEEFCAFE0000000000000040 /* ViewModels/PersonDetailViewModel.swift in Sources */,
+				BEEFCAFE0000000000000042 /* ViewModels/PersonLibraryViewModel.swift in Sources */,
+				BEEFCAFE0000000000000044 /* ViewModels/PhotoImportViewModel.swift in Sources */,
+				BEEFCAFE0000000000000046 /* ViewModels/WeChatOCRViewModel.swift in Sources */,
+				BEEFCAFE0000000000000048 /* Views/Add/AIAnalysisImporterView.swift in Sources */,
+				BEEFCAFE000000000000004A /* Views/Add/AddSourceView.swift in Sources */,
+				BEEFCAFE000000000000004C /* Views/Add/ContactsImportView.swift in Sources */,
+				BEEFCAFE000000000000004E /* Views/Add/ManualPersonAddView.swift in Sources */,
+				BEEFCAFE0000000000000050 /* Views/Add/PhotoClusterResultView.swift in Sources */,
+				BEEFCAFE0000000000000052 /* Views/Add/PhotoImportView.swift in Sources */,
+				BEEFCAFE0000000000000054 /* Views/Add/WeChatOCRImportView.swift in Sources */,
+				BEEFCAFE0000000000000056 /* Views/Components/AvatarView.swift in Sources */,
+				BEEFCAFE0000000000000058 /* Views/Components/LoadingOverlay.swift in Sources */,
+				BEEFCAFE000000000000005A /* Views/Components/PermissionDeniedView.swift in Sources */,
+				BEEFCAFE000000000000005C /* Views/Detail/ImageGalleryView.swift in Sources */,
+				BEEFCAFE000000000000005E /* Views/Detail/PersonDetailView.swift in Sources */,
+				BEEFCAFE0000000000000060 /* Views/Detail/PersonEditView.swift in Sources */,
+				BEEFCAFE0000000000000062 /* Views/Detail/TagEditorView.swift in Sources */,
+				BEEFCAFE0000000000000064 /* Views/Library/PersonGridView.swift in Sources */,
+				BEEFCAFE0000000000000066 /* Views/Library/PersonLibraryView.swift in Sources */,
+				BEEFCAFE0000000000000068 /* Views/Library/PersonRowView.swift in Sources */,
+				BEEFCAFE000000000000006A /* Views/Library/TagFilterBar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -566,6 +1043,17 @@
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OBJC_BRIDGING_HEADER = "iPhoneAgent/Photo/Clustering/InfoMapBridge.h";
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/iPhoneAgent/Photo/Clustering",
+					"$(SRCROOT)/iPhoneAgent/Photo/Clustering/InfoMapLib",
+				);
+				OTHER_LDFLAGS = (
+					"$(BUILT_PRODUCTS_DIR)/libinfomapcluster.a",
+					"-lc++",
+				);
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				EXCLUDED_ARCHS = x86_64;
 			};
 			name = Debug;
@@ -656,6 +1144,17 @@
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OBJC_BRIDGING_HEADER = "iPhoneAgent/Photo/Clustering/InfoMapBridge.h";
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/iPhoneAgent/Photo/Clustering",
+					"$(SRCROOT)/iPhoneAgent/Photo/Clustering/InfoMapLib",
+				);
+				OTHER_LDFLAGS = (
+					"$(BUILT_PRODUCTS_DIR)/libinfomapcluster.a",
+					"-lc++",
+				);
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				EXCLUDED_ARCHS = x86_64;
 			};
 			name = Release;
@@ -719,6 +1218,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
 			productName = MLXLMCommon;
+		};
+		A7B8C9D0E1F2A3B4C5D6E7F8 /* MLXVLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXVLM;
 		};
 		F2A3B4C5D6E7F8A9B0C1D2E3 /* Tokenizers */ = {
 			isa = XCSwiftPackageProductDependency;

@@ -27,6 +27,9 @@ struct ModelCatalogItem: Identifiable, Sendable, Codable, Hashable {
     let minDeviceNote: String // "手机最适配 · 2B 有效参数"
     let repoURL: URL          // HF 仓库页
     let collectionURL: URL    // 官方合集
+    /// 是否多模态（支持图片输入）。VLM 模型在 expectedFiles 里会带 preprocessor_config.json /
+    /// video_preprocessor_config.json / chat_template.jinja。UI 据此决定是否显示「+」选图按钮。
+    let isMultimodal: Bool
     /// 离线优先的预期文件清单（路径 + LFS 字节大小）。
     /// 当 hf-mirror / huggingface tree API 暂不可达时，下载器退回到此清单，避免
     /// 「只下一个 model.safetensors 就显示完成，启用后 MLX 找不到 config.json」的场景。
@@ -39,12 +42,13 @@ struct ModelCatalogItem: Identifiable, Sendable, Codable, Hashable {
         self.init(id: id, provider: provider, displayName: displayName, repo: repo,
                   quantization: quantization, sizeBytes: sizeBytes,
                   minDeviceNote: minDeviceNote, repoURL: repoURL,
-                  collectionURL: collectionURL, expectedFiles: [])
+                  collectionURL: collectionURL, isMultimodal: false, expectedFiles: [])
     }
 
     init(id: String, provider: ModelProvider, displayName: String, repo: String,
          quantization: String, sizeBytes: Int64, minDeviceNote: String,
-         repoURL: URL, collectionURL: URL, expectedFiles: [ExpectedModelFile]) {
+         repoURL: URL, collectionURL: URL, isMultimodal: Bool = false,
+         expectedFiles: [ExpectedModelFile]) {
         self.id = id
         self.provider = provider
         self.displayName = displayName
@@ -54,6 +58,7 @@ struct ModelCatalogItem: Identifiable, Sendable, Codable, Hashable {
         self.minDeviceNote = minDeviceNote
         self.repoURL = repoURL
         self.collectionURL = collectionURL
+        self.isMultimodal = isMultimodal
         self.expectedFiles = expectedFiles
     }
 }
