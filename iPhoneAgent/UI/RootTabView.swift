@@ -47,6 +47,8 @@ struct RootTabView: View {
         }
         .environment(environment)
         .modelContainer(environment.modelContainer)
+        // 一级页面（path 为空）显示 Tab 栏；进入二级/三级页面（path 非空）自动隐藏，返回一级恢复。
+        .toolbar(libraryPath.isEmpty ? .visible : .hidden, for: .tabBar)
     }
 
     @ViewBuilder

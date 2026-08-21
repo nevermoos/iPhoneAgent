@@ -12,6 +12,8 @@ final class AnalysisScheduler: ObservableObject {
     let settings: AppSettings
 
     private let queue = OperationQueue()
+    /// 当前正在执行的 Operation（用于暂停时取消其内部 Task）。
+    private var currentOp: AnalysisOperation?
 
     @Published var isRunning = false
     @Published var progress: AnalysisProgressValue
@@ -50,8 +52,10 @@ final class AnalysisScheduler: ObservableObject {
         guard canRun() else { return }
         isRunning = true
         let op = AnalysisOperation(pipeline: pipeline)
+        currentOp = op
         op.completionBlock = { [weak self] in
             DispatchQueue.main.async {
+                self?.currentOp = nil
                 self?.isRunning = false
                 Task { await self?.reloadProgress() }
             }
@@ -65,8 +69,10 @@ final class AnalysisScheduler: ObservableObject {
         guard canRun() else { return }
         isRunning = true
         let op = AnalysisOperation(pipeline: pipeline, resetFirst: true)
+        currentOp = op
         op.completionBlock = { [weak self] in
             DispatchQueue.main.async {
+                self?.currentOp = nil
                 self?.isRunning = false
                 Task { await self?.reloadProgress() }
             }
@@ -74,9 +80,15 @@ final class AnalysisScheduler: ObservableObject {
         queue.addOperation(op)
     }
 
-    /// 暂停（挂起队列，进度记为 paused 以便续算）。
+    /// 暂停（取消正在运行的 Operation 的 Task，进度记为 paused 以便续算）。
+    /// 关键修复：之前仅 `queue.isSuspended = true`，但 OperationQueue.isSuspended
+    /// 只能阻止新入队 Operation 启动，无法中断已启动的异步 Operation 的内部 Task，
+    /// 导致「点击暂停」后分析仍在继续。现改为主动 cancel 当前 Operation 的 Task，
+    /// AnalysisPipeline.run 在每张照片处理前检查 Task.isCancelled 后退出。
     func pause() {
-        queue.isSuspended = true
+        currentOp?.cancel()
+        queue.cancelAllOperations()
+        queue.isSuspended = false
         Task {
             let loaded = await progressRepo.load()
             let updated = AnalysisProgressValue(
@@ -89,6 +101,7 @@ final class AnalysisScheduler: ObservableObject {
             await MainActor.run {
                 self.progress = updated
                 self.isRunning = false
+                self.currentOp = nil
             }
         }
     }

@@ -62,6 +62,9 @@ struct AnalysisPipeline {
             let end = min(batch + batchSize, pending.count)
             let slice = Array(pending[batch..<end])
             for localID in slice {
+                // 暂停响应：在每张照片处理前检查 Task 取消状态，
+                // 取消后立即退出循环，保证「点击暂停就暂停」。
+                try? await Task.checkCancellation()
                 await processOne(localID)
                 processed += 1
                 progress.processedCount = processed
@@ -69,6 +72,21 @@ struct AnalysisPipeline {
                 try? await progressRepo.save(progress)
                 post(progress)
             }
+        }
+
+        // 若被取消（用户暂停），跳过聚类阶段并提前结束。
+        if Task.isCancelled {
+            let paused = AnalysisProgressValue(
+                singletonID: progress.singletonID,
+                totalCount: allIDs.count,
+                processedCount: processed,
+                status: .paused,
+                lastProcessedLocalIdentifier: progress.lastProcessedLocalIdentifier,
+                faceThresholdSnapshot: progress.faceThresholdSnapshot
+            )
+            try? await progressRepo.save(paused)
+            post(paused)
+            return
         }
 
         await clusterAll()

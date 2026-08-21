@@ -53,6 +53,7 @@ struct PhotoClusterResultView: View {
         .immersiveToolbar()
         .navigationTitle("聚类结果")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(isAllSelected ? "取消全选" : "全部选中") {

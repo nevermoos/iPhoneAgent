@@ -59,6 +59,7 @@ struct AIAnalysisImporterView: View {
             .background(Color.appBackground)
             .navigationTitle("AI 智能补全")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .tabBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }

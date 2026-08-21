@@ -60,6 +60,7 @@ struct DuplicateCleanupView: View {
         }
         .background(PMColor.background)
         .navigationBarHidden(true)
+        .toolbar(.hidden, for: .tabBar)
         .task { await load() }
         .alert("确认清理", isPresented: $confirmDelete) {
             Button("取消", role: .cancel) {}

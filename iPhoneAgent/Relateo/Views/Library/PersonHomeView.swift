@@ -27,8 +27,6 @@ struct PersonHomeView: View {
         }, horizontalPadding: 0)
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        // 一级页面显式要求显示底部 Tab 栏，保证从二级返回时 Tab 栏与页面同步出现。
-        .toolbar(.visible, for: .tabBar)
     }
 
     // MARK: - 头部

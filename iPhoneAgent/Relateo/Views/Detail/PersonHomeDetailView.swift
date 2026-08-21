@@ -1,5 +1,6 @@
 // iPhoneAgent · UI Layer
-// 人脉详情页（设计稿 04）：返回 + 标题 + 右上更多 icon；下方居中圆形彩色头像 + 姓名 +
+// 人脉详情页（设计稿 04）：使用系统导航栏（自动提供返回按钮 + 标题 + 右上更多 Menu），
+// 避免与系统返回按钮重复；下方居中圆形彩色头像 + 姓名 +
 // 关系 · 地区 副标题；3 列白卡统计（合影/视频/通话）；关系标签胶囊；
 // 「最近合影」横向缩略图；底部固定渐变 CTA「问 AI 关于 XX」。
 //
@@ -27,19 +28,52 @@ struct PersonHomeDetailView: View {
     }
 
     var body: some View {
-        FullScreenContainer {
-            Group {
-                if let person = viewModel.person {
-                    content(person)
-                } else {
-                    ProgressView("加载中…")
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        Group {
+            if let person = viewModel.person {
+                content(person)
+            } else {
+                ProgressView("加载中…")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.background.ignoresSafeArea())
+        // 系统导航栏自动提供返回按钮，标题展示人脉姓名，避免与自定义返回按钮重复。
+        .navigationTitle(viewModel.person?.name ?? "人脉详情")
+        .navigationBarTitleDisplayMode(.inline)
+        // 编辑入口改为 sheet，避免再推一个三级页面（保持详情页为叶子节点）。
+        .sheet(isPresented: $showEdit) {
+            if let pid = viewModel.person?.id {
+                NavigationStack {
+                    PersonEditView(personID: pid)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("取消") { showEdit = false }
+                            }
+                        }
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .navigationTitle("")
-        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button {
+                        showEdit = true
+                    } label: {
+                        Label("编辑", systemImage: "pencil")
+                    }
+                    Button(role: .destructive) {
+                        showDeleteConfirmation = true
+                    } label: {
+                        Label("删除", systemImage: "trash")
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                }
+            }
+        }
         .task { viewModel.load(context: modelContext) }
         .alert("确认删除", isPresented: $showDeleteConfirmation) {
             Button("删除", role: .destructive) {
@@ -50,15 +84,15 @@ struct PersonHomeDetailView: View {
         } message: {
             Text("删除后该人脉及其图片将无法恢复。")
         }
+        .toolbar(.hidden, for: .tabBar)
     }
 
-    // MARK: - 主体
+    // MARK: - 主体（去掉自定义 topBar，直接从 hero 开始）
 
     @ViewBuilder
     private func content(_ person: Person) -> some View {
         ScrollView {
             VStack(spacing: 0) {
-                topBar(person)
                 hero(person)
                 Spacer().frame(height: 18)
                 statsCard(person)
@@ -76,51 +110,6 @@ struct PersonHomeDetailView: View {
         }
         .safeAreaInset(edge: .bottom) {
             askAICTA(person)
-        }
-    }
-
-    // MARK: - 顶栏（返回 + 标题 + 更多）
-
-    private func topBar(_ person: Person) -> some View {
-        HStack {
-            Button {
-                dismiss()
-            } label: {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(Theme.textPrimary)
-                    .frame(width: 40, height: 40)
-                    .background(Theme.surface, in: Circle())
-                    .overlay(Circle().stroke(Theme.hairline, lineWidth: 0.8))
-            }
-            Spacer()
-            Text(person.name)
-                .font(Theme.fontHeadline)
-                .foregroundStyle(Theme.textPrimary)
-            Spacer()
-            Menu {
-                Button {
-                    showEdit = true
-                } label: {
-                    Label("编辑", systemImage: "pencil")
-                }
-                Button(role: .destructive) {
-                    showDeleteConfirmation = true
-                } label: {
-                    Label("删除", systemImage: "trash")
-                }
-            } label: {
-                Image(systemName: "ellipsis")
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(Theme.textPrimary)
-                    .frame(width: 40, height: 40)
-                    .background(Theme.surface, in: Circle())
-                    .overlay(Circle().stroke(Theme.hairline, lineWidth: 0.8))
-            }
-        }
-        .padding(.horizontal, Theme.spacing)
-        .navigationDestination(isPresented: $showEdit) {
-            PersonEditView(personID: person.id)
         }
     }
 

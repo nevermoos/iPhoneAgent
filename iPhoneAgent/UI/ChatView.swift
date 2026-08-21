@@ -51,6 +51,7 @@ struct ChatView: View {
         .background(Theme.background.ignoresSafeArea())
         .navigationTitle(isEmpty ? "" : manager.session.conversation.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onChange(of: manager.messages) { _, _ in scrollToBottom() }
     }
 

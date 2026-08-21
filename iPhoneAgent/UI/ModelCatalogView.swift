@@ -9,6 +9,7 @@ struct ModelCatalogView: View {
             Section {
                 introCard
                     .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 4, leading: 20, bottom: 10, trailing: 20))
             }
 
@@ -17,6 +18,7 @@ struct ModelCatalogView: View {
                     ForEach(group.models) { item in
                         ModelDownloadRow(item: item)
                             .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 7, leading: 20, bottom: 7, trailing: 20))
                     }
                 } header: { SectionHeader(title: group.provider.displayName) }
@@ -24,9 +26,10 @@ struct ModelCatalogView: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .background(Theme.background)
+        .background(Theme.background.ignoresSafeArea())
         .navigationTitle("本地模型")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
     }
 
     private var introCard: some View {

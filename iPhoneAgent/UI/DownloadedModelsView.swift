@@ -19,6 +19,7 @@ struct DownloadedModelsView: View {
             Section {
                 introCard
                     .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 4, leading: 20, bottom: 10, trailing: 20))
             }
 
@@ -28,20 +29,23 @@ struct DownloadedModelsView: View {
                         .font(Theme.fontCaption)
                         .foregroundStyle(Theme.textSecondary)
                         .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 7, leading: 20, bottom: 7, trailing: 20))
                 }
                 ForEach(model.downloaded) { dm in
                     modelCard(dm)
                         .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 7, leading: 20, bottom: 7, trailing: 20))
                 }
             } header: { SectionHeader(title: "已下载模型") }
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .background(Theme.background)
+        .background(Theme.background.ignoresSafeArea())
         .navigationTitle("已下载模型")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .alert("启用失败", isPresented: Binding(get: { errorMessage != nil },
                                                set: { if !$0 { errorMessage = nil } })) {
             Button("确定", role: .cancel) { errorMessage = nil }

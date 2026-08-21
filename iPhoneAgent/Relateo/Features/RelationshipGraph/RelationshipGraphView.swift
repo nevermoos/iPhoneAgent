@@ -64,6 +64,7 @@ struct RelationshipGraphView: View {
         .immersiveToolbar()
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .relateoErrorAlert(message: $insightError)
         .onAppear { withAnimation(AppMotion.smooth) { appeared = true } }
     }

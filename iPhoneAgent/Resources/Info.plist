@@ -36,6 +36,14 @@
 	<string>iPhoneAgent 需要访问你的位置信息，以分析常去地点与地理语义。</string>
 	<key>NSContactsUsageDescription</key>
 	<string>iPhoneAgent 需要访问你的通讯录，以导入并批量建联系人。</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>iPhoneAgent 需要读取你的日历日程，以分析时间规律与安排。</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>iPhoneAgent 需要读取你的日历日程，以分析时间规律与安排。</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>iPhoneAgent 需要读取你的提醒事项，以分析任务完成度。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>iPhoneAgent 需要读取你的提醒事项，以分析任务完成度。</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchScreen</key>

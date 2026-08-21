@@ -37,8 +37,6 @@ struct PhotoHomeView: View {
             }
             .background(Theme.background.ignoresSafeArea())
             .navigationBarHidden(true)
-            // 一级页面显式显示底部 Tab 栏，返回时与页面同步出现。
-            .toolbar(.visible, for: .tabBar)
         }
         .task { await load() }
     }

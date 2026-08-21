@@ -34,8 +34,6 @@ struct ConversationListView: View {
             .background(Theme.background.ignoresSafeArea())
             .navigationTitle("聊天")
             .toolbar(.hidden, for: .navigationBar)
-            // 一级页面显式显示底部 Tab 栏，返回时与页面同步出现。
-            .toolbar(.visible, for: .tabBar)
             .navigationDestination(item: $selected) { conv in
                 ChatView(conversation: conv)
                     .toolbar(.hidden, for: .tabBar)

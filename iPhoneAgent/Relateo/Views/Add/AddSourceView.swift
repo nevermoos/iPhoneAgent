@@ -43,6 +43,7 @@ struct AddSourceView: View {
         }
         .immersiveToolbar()
         .navigationTitle("添加人物")
+        .toolbar(.hidden, for: .tabBar)
     }
 
     // MARK: - 来源卡
