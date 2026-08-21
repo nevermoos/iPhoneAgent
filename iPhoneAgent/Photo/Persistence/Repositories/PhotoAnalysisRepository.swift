@@ -21,6 +21,8 @@ protocol PhotoAnalysisRepository {
     func fetchFeaturePrintInputs() async -> [FeaturePrintClusterInput]
     /// 提取所有照片的相似检测输入（用于重复/相似分组）。
     func fetchSimilarityInputs() async -> [SimilarityInput]
+    /// 提取所有照片的 CLIP embedding（用于语义搜索对比）。
+    func fetchCLIPInputs() async -> [CLIPSearchInput]
     /// 读取单张照片分析结果（含场景标签）。
     func fetchAnalysis(for localIdentifier: String) async -> PhotoAnalysisValue?
 }
@@ -32,7 +34,9 @@ struct CoreDataPhotoAnalysisRepository: PhotoAnalysisRepository {
     /// 当前分析版本。人脸识别模型/对齐算法变更后递增，使旧版本数据被视作未分析，
     /// 自动重算（embedding 维度变化、关键点坐标系修复后必须重算，否则新旧 embedding
     /// 混在一起聚类必然乱）。
-    static let currentAnalysisVersion = 2
+    /// v3：加入 MobileCLIP-S0 场景 embedding（512 维 CLIP），旧版本数据无 clipEmbedding，
+    /// 需重算以补充场景分类与语义搜索能力。
+    static let currentAnalysisVersion = 3
 
     /// 已分析照片（达到当前 `analysisVersion`）的 localIdentifier 集合。
     /// 旧版本数据（占位模型/embedding 维度错误）会被视作未分析，触发重算。
@@ -76,6 +80,7 @@ struct CoreDataPhotoAnalysisRepository: PhotoAnalysisRepository {
             photo.analysisVersion = Int32(value.analysisVersion)
             photo.featurePrint = value.featurePrintData
             photo.faceEmbedding = value.faceEmbeddingData
+            photo.clipEmbedding = value.clipEmbeddingData
             photo.perceptualHash = value.perceptualHash
             photo.detectedFaceCount = Int32(value.detectedFaceCount)
             photo.isAnalyzed = true
@@ -153,6 +158,20 @@ struct CoreDataPhotoAnalysisRepository: PhotoAnalysisRepository {
         }) ?? []
     }
 
+    func fetchCLIPInputs() async -> [CLIPSearchInput] {
+        (try? await controller.performBackgroundRead { context in
+            let req: NSFetchRequest<PhotoAnalysis> = PhotoAnalysis.fetchRequest()
+            req.predicate = NSPredicate(format: "clipEmbedding != nil")
+            let all = try context.fetch(req)
+            return all.compactMap { pa in
+                let localID = pa.localIdentifier
+                guard let data = pa.clipEmbedding,
+                      let emb = CLIPEmbedding.from(data) else { return nil }
+                return CLIPSearchInput(localIdentifier: localID, embedding: emb)
+            }
+        }) ?? []
+    }
+
     func fetchAnalysis(for localIdentifier: String) async -> PhotoAnalysisValue? {
         (try? await controller.performBackgroundRead { context in
             let req: NSFetchRequest<PhotoAnalysis> = PhotoAnalysis.fetchRequest()
@@ -165,6 +184,7 @@ struct CoreDataPhotoAnalysisRepository: PhotoAnalysisRepository {
                 analysisVersion: Int(pa.analysisVersion),
                 featurePrintData: pa.featurePrint,
                 faceEmbeddingData: pa.faceEmbedding,
+                clipEmbeddingData: pa.clipEmbedding,
                 perceptualHash: pa.perceptualHash,
                 detectedFaceCount: Int(pa.detectedFaceCount),
                 isAnalyzed: pa.isAnalyzed,

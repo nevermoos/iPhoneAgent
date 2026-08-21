@@ -23,6 +23,11 @@ final class AppContainer {
     let duplicateRepo: DuplicateRepository
     let progressRepo: AnalysisProgressRepository
 
+    // MARK: - 服务
+
+    /// 语义搜索服务（MobileCLIP 可用时启用，nil 时 UI 门控关闭）。
+    let semanticSearch: SemanticSearchService
+
     // MARK: - 分析管线与调度
 
     let pipeline: AnalysisPipeline
@@ -56,6 +61,13 @@ final class AppContainer {
             pipeline: pipeline,
             progressRepo: progressRepo,
             settings: settings
+        )
+
+        // 语义搜索服务：MobileCLIP text encoder 可用时启用。
+        let textEncoder = MobileCLIPTextEncoder()
+        self.semanticSearch = SemanticSearchService(
+            textEncoder: textEncoder,
+            photoRepo: photoRepo
         )
 
         // 同步模型加载状态，供「分析」页与「设置」页展示。

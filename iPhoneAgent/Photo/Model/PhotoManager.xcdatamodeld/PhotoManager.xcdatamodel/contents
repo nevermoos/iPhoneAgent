@@ -5,6 +5,7 @@
         <attribute name="analysisVersion" optional="YES" attributeType="Integer 32" defaultValueString="0" spotlightIndexable="NO"/>
         <attribute name="featurePrint" optional="YES" attributeType="Binary" spotlightIndexable="NO"/>
         <attribute name="faceEmbedding" optional="YES" attributeType="Binary" spotlightIndexable="NO"/>
+        <attribute name="clipEmbedding" optional="YES" attributeType="Binary" spotlightIndexable="NO"/>
         <attribute name="perceptualHash" optional="YES" attributeType="String" spotlightIndexable="NO"/>
         <attribute name="detectedFaceCount" optional="YES" attributeType="Integer 32" defaultValueString="0" spotlightIndexable="NO"/>
         <attribute name="isAnalyzed" optional="YES" attributeType="Boolean" defaultValueString="NO" spotlightIndexable="NO"/>

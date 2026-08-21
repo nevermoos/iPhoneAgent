@@ -81,28 +81,39 @@ final class AnalysisScheduler: ObservableObject {
     }
 
     /// 暂停（取消正在运行的 Operation 的 Task，进度记为 paused 以便续算）。
-    /// 关键修复：之前仅 `queue.isSuspended = true`，但 OperationQueue.isSuspended
-    /// 只能阻止新入队 Operation 启动，无法中断已启动的异步 Operation 的内部 Task，
-    /// 导致「点击暂停」后分析仍在继续。现改为主动 cancel 当前 Operation 的 Task，
-    /// AnalysisPipeline.run 在每张照片处理前检查 Task.isCancelled 后退出。
+    /// 关键修复：之前 UI 状态（isRunning/progress.status）在异步 Task 里更新，
+    /// 按下暂停后按钮不会立即从「暂停分析」变为「继续分析」，给用户「按钮没反应」的感觉。
+    /// 现改为：同步设置 isRunning=false 与 progress.status=.paused（主线程 @Published 立即触发重绘），
+    /// 持久化保存放后台 Task（不影响 UI 响应速度）。
     func pause() {
+        // 1) 同步取消当前 Operation 的 Task + 排队 Operation（主线程，立即生效）。
         currentOp?.cancel()
         queue.cancelAllOperations()
         queue.isSuspended = false
+
+        // 2) 同步刷新 UI 状态（@Published，主线程立即触发重绘，按钮文案即时变化）。
+        //    progress 持久化值由后台 Task 读取并保存，但 UI 展示的 status 先置 paused。
+        let snapshot = progress
+        let updated = AnalysisProgressValue(
+            singletonID: snapshot.singletonID, totalCount: snapshot.totalCount,
+            processedCount: snapshot.processedCount, status: .paused,
+            lastProcessedLocalIdentifier: snapshot.lastProcessedLocalIdentifier,
+            faceThresholdSnapshot: snapshot.faceThresholdSnapshot
+        )
+        self.progress = updated
+        self.isRunning = false
+        self.currentOp = nil
+
+        // 3) 后台异步持久化 paused 状态（不阻塞 UI）。
         Task {
             let loaded = await progressRepo.load()
-            let updated = AnalysisProgressValue(
+            let persisted = AnalysisProgressValue(
                 singletonID: loaded.singletonID, totalCount: loaded.totalCount,
                 processedCount: loaded.processedCount, status: .paused,
                 lastProcessedLocalIdentifier: loaded.lastProcessedLocalIdentifier,
                 faceThresholdSnapshot: loaded.faceThresholdSnapshot
             )
-            try? await progressRepo.save(updated)
-            await MainActor.run {
-                self.progress = updated
-                self.isRunning = false
-                self.currentOp = nil
-            }
+            try? await progressRepo.save(persisted)
         }
     }
 

@@ -196,6 +196,41 @@ struct PhotoHomeView: View {
             }
             .padding(.horizontal, Theme.spacing)
 
+            // 语义搜索入口：MobileCLIP 可用时显示，点击进入搜索页。
+            NavigationLink {
+                SemanticSearchView()
+                    .toolbar(.hidden, for: .tabBar)
+            } label: {
+                HStack(spacing: 12) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(Theme.accent.opacity(0.12))
+                            .frame(width: 40, height: 40)
+                        Image(systemName: "magnifyingglass")
+                            .foregroundStyle(Theme.accent)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("语义搜索")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(Theme.textPrimary)
+                        Text("用一句话描述找到照片")
+                            .font(Theme.fontCaption)
+                            .foregroundStyle(Theme.textSecondary)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .foregroundStyle(Theme.textTertiary)
+                }
+                .padding(14)
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .stroke(Theme.hairline, lineWidth: 0.8)
+                )
+                .padding(.horizontal, Theme.spacing)
+            }
+            .buttonStyle(.plain)
+
             if sceneCount == 0 {
                 emptyStateRow(icon: "mountain.2.fill",
                               title: "还没有场景标签",

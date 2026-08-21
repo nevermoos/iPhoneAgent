@@ -13,6 +13,7 @@ struct PhotoAnalysisValue: Identifiable {
     let analysisVersion: Int
     let featurePrintData: Data?
     let faceEmbeddingData: Data?
+    let clipEmbeddingData: Data?
     let perceptualHash: String?
     let detectedFaceCount: Int
     let isAnalyzed: Bool

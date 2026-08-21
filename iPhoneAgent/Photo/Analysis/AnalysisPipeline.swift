@@ -119,7 +119,19 @@ struct AnalysisPipeline {
         guard let image = await photoLibrary.analysisImage(for: localID) else { return }
         do {
             let faces = try await mlProvider.faceRecognizer.detectAndEmbed(image)
-            let scenes = try await mlProvider.sceneClassifier.classify(image)
+
+            // CLIP 编码 + 场景分类：MobileCLIP 可用时，先提取 image embedding，
+            // 再用该 embedding 做零样本场景分类（复用 embedding，避免重复编码）。
+            // MobileCLIP 不可用时回退到 HeuristicSceneClassifier（基于图像统计）。
+            let clipEmbedding: CLIPEmbedding? = await mlProvider.clipImageEncoder?.encode(image)
+            let clipData: Data? = clipEmbedding?.toData()
+            let scenes: [PhotoSceneClassification]
+            if let emb = clipEmbedding, let clipSC = mlProvider.clipSceneClassifier {
+                scenes = clipSC.classifyByEmbedding(emb)
+            } else {
+                scenes = try await mlProvider.sceneClassifier.classify(image)
+            }
+
             let fp = try? await mlProvider.featureExtractor.extract(image)
             let pHash = PerceptualHash().compute(image)
 
@@ -142,6 +154,7 @@ struct AnalysisPipeline {
                 analysisVersion: CoreDataPhotoAnalysisRepository.currentAnalysisVersion,
                 featurePrintData: featureData,
                 faceEmbeddingData: firstEmbedding,
+                clipEmbeddingData: clipData,
                 perceptualHash: pHash,
                 detectedFaceCount: faces.count,
                 isAnalyzed: true,
@@ -164,10 +177,16 @@ struct AnalysisPipeline {
         let clusterResults = FaceClusterer().cluster(faceInputs, threshold: settings.faceThreshold)
         try? await personRepo.storeClusters(clusterResults)
 
-        // 场景聚类：基于 FeaturePrint 视觉相似度（参考工程 CLIP 方案）
+        // 场景分组：合并两类标签。
+        //   1) CLIP 语义标签：基于每张照片命中的 50 个 CLIP 场景 tag（sceneLabelsCSV）。
+        //   2) 视觉相似分组：基于 FeaturePrint 余弦相似度的视觉聚类（同一场景/事件）。
+        // 两者都存入 SceneTag 关系，UI 可统一展示。
+        let sceneLabelInputs = await photoRepo.fetchSceneInputs()
+        let semanticResults = SceneGrouper().groupByLabels(sceneLabelInputs)
         let featureInputs = await photoRepo.fetchFeaturePrintInputs()
-        let sceneResults = SceneGrouper().group(featureInputs)
-        try? await sceneRepo.storeSceneTags(sceneResults)
+        let visualResults = SceneGrouper().group(featureInputs)
+        let allSceneResults = semanticResults + visualResults
+        try? await sceneRepo.storeSceneTags(allSceneResults)
 
         let simInputs = await photoRepo.fetchSimilarityInputs()
         let dupResults = SimilarityDetector().detect(simInputs)

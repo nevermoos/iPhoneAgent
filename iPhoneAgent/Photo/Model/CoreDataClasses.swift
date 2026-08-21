@@ -17,6 +17,7 @@ public class PhotoAnalysis: NSManagedObject {
     @NSManaged public var analysisVersion: Int32
     @NSManaged public var featurePrint: Data?
     @NSManaged public var faceEmbedding: Data?
+    @NSManaged public var clipEmbedding: Data?
     @NSManaged public var perceptualHash: String?
     @NSManaged public var detectedFaceCount: Int32
     @NSManaged public var isAnalyzed: Bool
