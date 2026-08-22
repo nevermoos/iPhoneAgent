@@ -185,7 +185,7 @@ final class CLIPTokenizer {
         // 截断：保留 SOS + 前 (75) 个 token + EOS。
         var padded: [Int32]
         if seq.count >= maxLen {
-            padded = [Int32](seq.prefix(maxLen - 1)) + [Int32(Self.eosToken)]
+            padded = seq.prefix(maxLen - 1).map { Int32($0) } + [Int32(Self.eosToken)]
         } else {
             padded = seq.map { Int32($0) } + [Int32](repeating: Int32(Self.padToken), count: maxLen - seq.count)
         }
@@ -222,12 +222,8 @@ final class CLIPTokenizer {
         var n: UInt32 = 0
         for b in bs {
             if printable.contains(b) {
-                if let scalar = Unicode.Scalar(b) {
-                    result.append((b, String(scalar)))
-                } else {
-                    result.append((b, String(Unicode.Scalar(n)!)))
-                    n += 1
-                }
+                let scalar = Unicode.Scalar(b)
+                result.append((b, String(scalar)))
             } else {
                 result.append((b, String(Unicode.Scalar(256 + n)!)))
                 n += 1

@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.weituo.artest.background-analysis</string>
+	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -24,28 +28,32 @@
 	<string>1</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>iPhoneAgent 需要读取你的日历日程，以分析时间规律与安排。</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>iPhoneAgent 需要读取你的日历日程，以分析时间规律与安排。</string>
+	<key>NSContactsUsageDescription</key>
+	<string>iPhoneAgent 需要访问你的通讯录，以导入并批量建联系人。</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>iPhoneAgent 需要读取你的健康数据（步数、心率等）以进行本地分析与建议。</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>iPhoneAgent 可能会在获得授权后写入健康数据。</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>iPhoneAgent 需要访问你的位置信息，以分析常去地点与地理语义。</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>iPhoneAgent 可能需要将分析结果相关的图片保存到照片库。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>iPhoneAgent 需要访问你的照片库，以检索并分析指定日期的照片。</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>iPhoneAgent 需要访问你的位置信息，以分析常去地点与地理语义。</string>
-	<key>NSContactsUsageDescription</key>
-	<string>iPhoneAgent 需要访问你的通讯录，以导入并批量建联系人。</string>
-	<key>NSCalendarsUsageDescription</key>
-	<string>iPhoneAgent 需要读取你的日历日程，以分析时间规律与安排。</string>
-	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>iPhoneAgent 需要读取你的日历日程，以分析时间规律与安排。</string>
-	<key>NSRemindersUsageDescription</key>
-	<string>iPhoneAgent 需要读取你的提醒事项，以分析任务完成度。</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>iPhoneAgent 需要读取你的提醒事项，以分析任务完成度。</string>
+	<key>NSRemindersUsageDescription</key>
 	<string>iPhoneAgent 需要读取你的提醒事项，以分析任务完成度。</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>processing</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UIRequiredDeviceCapabilities</key>
@@ -57,14 +65,6 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>processing</string>
-	</array>
-	<key>BGTaskSchedulerPermittedIdentifiers</key>
-	<array>
-		<string>com.weituo.artest.background-analysis</string>
 	</array>
 </dict>
 </plist>

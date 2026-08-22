@@ -1,2412 +1,1005 @@
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
-	classes = { };
-	objectVersion = "56";
+	classes = {
+	};
+	objectVersion = 60;
 	objects = {
-		1CE6CFA3C2EDCCC47D61CFC9 = {
-			isa = "PBXBuildFile";
-			fileRef = "B3AC3B7A22A04251AD7170A7";
-		};
-		7A8267F1488FAA0ECB9228C9 = {
-			isa = "PBXBuildFile";
-			fileRef = "856645E315B3203A571C5106";
-		};
-		1BC0DCBFEC71CC8E0C930353 = {
-			isa = "PBXBuildFile";
-			fileRef = "49C3B5B903CD1F4DAE9ADCE2";
-		};
-		3BE0FB2A64FE89A7579C4518 = {
-			isa = "PBXBuildFile";
-			fileRef = "E504566787DD1CBECB7AFB66";
-		};
-		C4117D764F5D015E18D603FA = {
-			isa = "PBXBuildFile";
-			fileRef = "E2DC00F953A9E9C0663C7D63";
-		};
-		A4EAE3E9EF1DDD5D7DCF9EB4 = {
-			isa = "PBXBuildFile";
-			fileRef = "0CDDE74413EFB98051D0A1FA";
-		};
-		1444D0DBDD21078A55903958 = {
-			isa = "PBXBuildFile";
-			fileRef = "EC4436AEC18656C5D9C7CDDA";
-		};
-		4EFF9E95D47C6E65C5BFEB8C = {
-			isa = "PBXBuildFile";
-			fileRef = "CB6E27C75A6AE71F0D318CD9";
-		};
-		BCB5940D2EDFD8160FAC509F = {
-			isa = "PBXBuildFile";
-			fileRef = "4F55B3CD226F055C93E8CC51";
-		};
-		3E7926FDFDC97766BAB1A000 = {
-			isa = "PBXBuildFile";
-			fileRef = "414ADDE30AC7D5FEA65569AF";
-		};
-		4EF8BAC2CA7EF83BABCF3167 = {
-			isa = "PBXBuildFile";
-			fileRef = "6020342309F50FA22619BDD2";
-		};
-		C3D4EF11FB95EC4AB7E34BAF = {
-			isa = "PBXBuildFile";
-			fileRef = "0FD5DF41917C69A2CEEA150C";
-		};
-		811D3CCA006BAD93D5C5B703 = {
-			isa = "PBXBuildFile";
-			fileRef = "88E7A1CBB89FD8EE2CF3840F";
-		};
-		C5B6D8FB49831925F6D8A6DD = {
-			isa = "PBXBuildFile";
-			fileRef = "BE686A99B2AE8DF01D85BAEC";
-		};
-		3C16624FA390642A9237D6D9 = {
-			isa = "PBXBuildFile";
-			fileRef = "4F783129E120AA769BACBEB4";
-		};
-		22A2CC17A35254B8BC4D2E13 = {
-			isa = "PBXBuildFile";
-			fileRef = "21EBFD47F255D018E5FEC918";
-		};
-		5678354DE9182CB437528B52 = {
-			isa = "PBXBuildFile";
-			fileRef = "94BBEBDBE3070037ACD4356F";
-		};
-		175B15009E37A91C4EB7CFFC = {
-			isa = "PBXBuildFile";
-			fileRef = "117D041E7844AB0D7A0F1DD4";
-		};
-		BD49790419E5FABC52C68911 = {
-			isa = "PBXBuildFile";
-			fileRef = "71AA0133E7F462FD8D5B6E1E";
-		};
-		191FF31FBD79092691CD86D3 = {
-			isa = "PBXBuildFile";
-			fileRef = "E5EFC199C87057175CAA2A6A";
-		};
-		81186A79E86FC0F33ED87DBE = {
-			isa = "PBXBuildFile";
-			fileRef = "632132210F0606F7E83D391C";
-		};
-		2FDDFCC63C6DB8895959E6E9 = {
-			isa = "PBXBuildFile";
-			fileRef = "0AEDDF695AC5FF186351C24C";
-		};
-		DC930BB1C4F7F97468A98D3A = {
-			isa = "PBXBuildFile";
-			fileRef = "5C098EE3BF188184C4B06CFD";
-		};
-		8FEE7C8B988E71ABD3DED735 = {
-			isa = "PBXBuildFile";
-			fileRef = "B25F2DBABF964B5E57D423DD";
-		};
-		9EB87C37E08C2881A2505F28 = {
-			isa = "PBXBuildFile";
-			fileRef = "A78E9D14F6B52CA64D1B5389";
-		};
-		6BBBA6E5C154387E9786864C = {
-			isa = "PBXBuildFile";
-			fileRef = "497B2A7BDA1357E7C27F39AD";
-		};
-		0BD8CDA9A48E7C6DDA7E0229 = {
-			isa = "PBXBuildFile";
-			fileRef = "AFAEBE9DB42CD7D9B5A910A9";
-		};
-		687CC298924ABC6056FF1995 = {
-			isa = "PBXBuildFile";
-			fileRef = "03DAF791FA555C87089B46AD";
-		};
-		6FDAABCC523C50C3AD6CB79D = {
-			isa = "PBXBuildFile";
-			fileRef = "68FFDE9B9F93234636576AD6";
-		};
-		235A46CEB00784C022004903 = {
-			isa = "PBXBuildFile";
-			fileRef = "EE6508232D2A2A95F8FCBDCA";
-		};
-		7CFC4FC502E1D2CDA90316C4 = {
-			isa = "PBXBuildFile";
-			fileRef = "EDC905FBB24F396FDF88055C";
-		};
-		F556E196AC657D51E3A1DE85 = {
-			isa = "PBXBuildFile";
-			fileRef = "29DCD4ABB53C9DA487DE571B";
-		};
-		70D8C485D752FF55A2B7566D = {
-			isa = "PBXBuildFile";
-			fileRef = "3BA58D7AD79BF95E8C238513";
-		};
-		845A8F6C7DB0CBFAAB70B465 = {
-			isa = "PBXBuildFile";
-			fileRef = "414B1C842C3733BB6723D9BA";
-		};
-		48D07F3615FEA91DF820B08E = {
-			isa = "PBXBuildFile";
-			fileRef = "195BBB2A377EB1BAC8D5781E";
-		};
-		0591B2F70AB2E1F1F30EEA10 = {
-			isa = "PBXBuildFile";
-			fileRef = "3693930BCAB2BBD5E67E4F85";
-		};
-		963B9D32DE0229D2B08C7BE9 = {
-			isa = "PBXBuildFile";
-			fileRef = "19A13F353809ABEB033D4DFC";
-		};
-		7D3EBDE32935E2EF5E7EF6F7 = {
-			isa = "PBXBuildFile";
-			fileRef = "A88948BB0A8A7E18F208823C";
-		};
-		50053EDA7F0944FB654B5405 = {
-			isa = "PBXBuildFile";
-			fileRef = "DFA94783A1496352227D2CBC";
-		};
-		4AE352BA749CBCE23D684C2D = {
-			isa = "PBXBuildFile";
-			fileRef = "DD3EC0265B45526D21B419AB";
-		};
-		5921A5997E449171256152F6 = {
-			isa = "PBXBuildFile";
-			fileRef = "0EA999D33D72E96794D365F2";
-		};
-		485CBDC9CCD7D173399D7BBB = {
-			isa = "PBXBuildFile";
-			fileRef = "F0E09FF15E9CA331F02007E2";
-		};
-		7321D39A01554025A186F197 = {
-			isa = "PBXBuildFile";
-			fileRef = "93EBB109810307069B7484E2";
-		};
-		D629794334F50B8E7A665FBC = {
-			isa = "PBXBuildFile";
-			fileRef = "A452B05E6E8BFF8576128787";
-		};
-		617E9E5E535EF149192D4218 = {
-			isa = "PBXBuildFile";
-			fileRef = "4397A805BB29310C8DBFB21A";
-		};
-		AA38F50DB9BEBA5A4F231549 = {
-			isa = "PBXBuildFile";
-			fileRef = "C5B2F8A5652107CE4C84A201";
-		};
-		2FFE232B1A1D3D8240716C1D = {
-			isa = "PBXBuildFile";
-			fileRef = "4F4B26999254E746786FB00B";
-		};
-		1885CE487E6DA7F06A678DFF = {
-			isa = "PBXBuildFile";
-			fileRef = "375AADD238C89B3E1447F36F";
-		};
-		C44A5CE88C0C34214997C45A = {
-			isa = "PBXBuildFile";
-			fileRef = "5C08AEF2CCA0ED4FBE9D64FC";
-		};
-		2555E2F238B6BF44F8730139 = {
-			isa = "PBXBuildFile";
-			fileRef = "A39EC1C67CD328FEA1D7D6A7";
-		};
-		4D82BF3EC7E50000A0C1A9C2 = {
-			isa = "PBXBuildFile";
-			fileRef = "D5590BE2F94F825FBA1DB465";
-		};
-		B6302F53569138E1CEE35B9C = {
-			isa = "PBXBuildFile";
-			fileRef = "BE49D59558277250C3411FD5";
-		};
-		8A0F1B096CF37B324D8D188E = {
-			isa = "PBXBuildFile";
-			fileRef = "0C260D12E81DB0878F4E9045";
-		};
-		21D6C1B042B7DC2FCA6D4F0B = {
-			isa = "PBXBuildFile";
-			fileRef = "6BA06D23F3E360B83AAD5161";
-		};
-		D79B1DF95869E08CCD373283 = {
-			isa = "PBXBuildFile";
-			fileRef = "8D1006C0385D8F9A57E11985";
-		};
-		4035CD7F78BFE41BC66E67F8 = {
-			isa = "PBXBuildFile";
-			fileRef = "F830FBCF336DBA4BC4098722";
-		};
-		47BADF5FAAAE7835A18567BD = {
-			isa = "PBXBuildFile";
-			fileRef = "055588B6C275DF5E05C3EF52";
-		};
-		9B16E093A3A5D07062B0D330 = {
-			isa = "PBXBuildFile";
-			fileRef = "7846F38DAFD662C229F39FD1";
-		};
-		DEC23D92F301352F4D2E055E = {
-			isa = "PBXBuildFile";
-			fileRef = "EA274EE9C0656BFF390E25E1";
-		};
-		18535AFB087D1FCDDFF707DF = {
-			isa = "PBXBuildFile";
-			fileRef = "FDFA9E3D4043928C78B60718";
-		};
-		5D95A9B225AD8724D76A7CFC = {
-			isa = "PBXBuildFile";
-			fileRef = "B153581907BB1A2CB2042AF7";
-		};
-		F8586B81DC86CA0E65CB088B = {
-			isa = "PBXBuildFile";
-			fileRef = "26681513F582684209EBC03D";
-		};
-		243BD441BF163ACEEB25A7D5 = {
-			isa = "PBXBuildFile";
-			fileRef = "47BCDC9E408D505FC65C9E8A";
-		};
-		348A35A85D5039CC37E890A3 = {
-			isa = "PBXBuildFile";
-			fileRef = "5DDD57EA722F2ED0486A5410";
-		};
-		C6E4372950135CDD0CEF7A6A = {
-			isa = "PBXBuildFile";
-			fileRef = "20F1007D0D32289D069CBE22";
-		};
-		35AB4AC323B404228AFFE725 = {
-			isa = "PBXBuildFile";
-			fileRef = "60CA0A3C1297F21989AE2CE9";
-		};
-		706F5FCD9C5D91708FF7C44F = {
-			isa = "PBXBuildFile";
-			fileRef = "CC4446C6BDB54523C1CF70F3";
-		};
-		439EED1430670F213D398A7A = {
-			isa = "PBXBuildFile";
-			fileRef = "38501E5AB20D88A6361B9E12";
-		};
-		1DB76276C60D8E0088659FF6 = {
-			isa = "PBXBuildFile";
-			fileRef = "974D80CDFD32C85727B18941";
-		};
-		022D01CD29DC48308AC40501 = {
-			isa = "PBXBuildFile";
-			fileRef = "BCF1D65A6FFF031B47DFE3BA";
-		};
-		C1C62725FB90F94CCD279A1B = {
-			isa = "PBXBuildFile";
-			fileRef = "76A6740B4712C1EF55CB6714";
-		};
-		7F1E12E7BD7FB5B30B18A227 = {
-			isa = "PBXBuildFile";
-			fileRef = "4E4D8BAC42DBC32D4B039861";
-		};
-		2D8A23AE7BAE1EC3A6B83116 = {
-			isa = "PBXBuildFile";
-			fileRef = "AD3D5B697FE24C944236D7FE";
-		};
-		7598F98A8746DFF24E3ABD73 = {
-			isa = "PBXBuildFile";
-			fileRef = "D66BE81E632581192E5469FE";
-		};
-		2C96070F5BCDB7A7591E91DB = {
-			isa = "PBXBuildFile";
-			fileRef = "937DDCF04BE092A97CED06FC";
-		};
-		479173090CE8D441A74D4286 = {
-			isa = "PBXBuildFile";
-			fileRef = "8311EB15FD9556EC069C98F8";
-		};
-		DBEAF7A9978B14D24232079D = {
-			isa = "PBXBuildFile";
-			fileRef = "E49A333136D2A71B64AB47E7";
-		};
-		EB3443A680E7048B81796BAE = {
-			isa = "PBXBuildFile";
-			fileRef = "996F9683C93CADD06E507EA0";
-		};
-		732D68964411210B74CCCD64 = {
-			isa = "PBXBuildFile";
-			fileRef = "75488A9DC826AC64D33C054D";
-		};
-		84217703DFA42B223E340F1D = {
-			isa = "PBXBuildFile";
-			fileRef = "B2958AA5A58D4F8C1E2F6F47";
-		};
-		55CE90970F92968BBB043992 = {
-			isa = "PBXBuildFile";
-			fileRef = "95F68020DDB6380535BBC5B8";
-		};
-		651F60F1B717D185B9445989 = {
-			isa = "PBXBuildFile";
-			fileRef = "F944251659C17F1737D6C706";
-		};
-		ED9A31D8A54764A8E170B0E3 = {
-			isa = "PBXBuildFile";
-			fileRef = "CF90CB1ED20512732F8BC827";
-		};
-		6CC46BFD439F3D22D947146E = {
-			isa = "PBXBuildFile";
-			fileRef = "237D4CF80F539A981B2ED721";
-		};
-		5335066DD0CC391926C9C024 = {
-			isa = "PBXBuildFile";
-			fileRef = "E1D20CCAAD873AEEC543E25C";
-		};
-		98F77C6E0DA3DB6B4386C97C = {
-			isa = "PBXBuildFile";
-			fileRef = "5E53FC5308F67025D535DC61";
-		};
-		5A605E69B06EBE7080FB7156 = {
-			isa = "PBXBuildFile";
-			fileRef = "DA8B9E8A2F4F081787735C23";
-		};
-		BCB2FEB569CFFBC75F94C0A0 = {
-			isa = "PBXBuildFile";
-			fileRef = "76C779FD15FB1499752A0DB9";
-		};
-		C0C21FD66974D6664BF2A7C3 = {
-			isa = "PBXBuildFile";
-			fileRef = "A8CBACEED2935C2A75E12F37";
-		};
-		0FFC1AF71D16AEF83A947C05 = {
-			isa = "PBXBuildFile";
-			fileRef = "75667C056180CA5EA835A604";
-		};
-		7526BF27C7186A0D8BD4905F = {
-			isa = "PBXBuildFile";
-			fileRef = "883E133DA18E53C8C6E91704";
-		};
-		7F265F02C73CCA9B0C522B21 = {
-			isa = "PBXBuildFile";
-			fileRef = "3C76AF84E1145417408C9180";
-		};
-		43EBA4CDE40A855885D8043A = {
-			isa = "PBXBuildFile";
-			fileRef = "F687DFB477AF97BD4B015A01";
-		};
-		A1CB621DF0A4963595FC97FB = {
-			isa = "PBXBuildFile";
-			fileRef = "3684A86670D14B2170519293";
-		};
-		DCECF568D9C0C1912126BE5E = {
-			isa = "PBXBuildFile";
-			fileRef = "07400D8C6CBC3E5CA42C883A";
-		};
-		50C741B125126C31C9835D93 = {
-			isa = "PBXBuildFile";
-			fileRef = "B90357D7774C89C324D52BF4";
-		};
-		9F5DD3BBDEEF0687F0B7223F = {
-			isa = "PBXBuildFile";
-			fileRef = "7DF2CD8914AADCFC56731BC1";
-		};
-		4D585485E5FC50D48772EFCF = {
-			isa = "PBXBuildFile";
-			fileRef = "459A9974DF062B32C18DDDEA";
-		};
-		8BE6D9F363C8A9EF7807A571 = {
-			isa = "PBXBuildFile";
-			fileRef = "0F265FBD9EF42EC0114F4E79";
-		};
-		28DBD9E337B70EFEDB760F20 = {
-			isa = "PBXBuildFile";
-			fileRef = "16B7A7953DED8E5C2B899707";
-		};
-		B105EA12BF86374F0F862925 = {
-			isa = "PBXBuildFile";
-			fileRef = "0989D452CC15EDE8DDBA7BFC";
-		};
-		4A71420CCB5115174A8151FB = {
-			isa = "PBXBuildFile";
-			fileRef = "18E3C0A261A755965E8E8A89";
-		};
-		61758F545FC38FFA0B5CE458 = {
-			isa = "PBXBuildFile";
-			fileRef = "F1709D5688C18BA269042F3E";
-		};
-		3F7F40D41571918CDD487D03 = {
-			isa = "PBXBuildFile";
-			fileRef = "2A8B0D6E2E9EA54FD0EBE0D0";
-		};
-		E50036C0919545F40B97FE58 = {
-			isa = "PBXBuildFile";
-			fileRef = "14C4F586396FAC8F5176C66E";
-		};
-		8779C283E3D9D7FA75292761 = {
-			isa = "PBXBuildFile";
-			fileRef = "D89FD6ABE826D8BA26879FB3";
-		};
-		D280ABAD8089E9696C62E69C = {
-			isa = "PBXBuildFile";
-			fileRef = "3EE87E20FFBF6C99CF55BC59";
-		};
-		C3292AD95D58089D85FB7DD0 = {
-			isa = "PBXBuildFile";
-			fileRef = "5DC8CEFD3823E79D13B6688A";
-		};
-		8E9F615D11FE5D2C65F97F06 = {
-			isa = "PBXBuildFile";
-			fileRef = "EB89644219E3C9F293236EB5";
-		};
-		0DA4E66571DB1395702A96BB = {
-			isa = "PBXBuildFile";
-			fileRef = "F7BF5A61992EE4A73AC9EE0B";
-		};
-		20544E56930F94451E6F8377 = {
-			isa = "PBXBuildFile";
-			fileRef = "FEA5E1DD83885853C16CDF2D";
-		};
-		52C55DE6B09571823D87179F = {
-			isa = "PBXBuildFile";
-			fileRef = "3E35F60230230B425AAA873C";
-		};
-		22F501F01891B27C8565CF91 = {
-			isa = "PBXBuildFile";
-			fileRef = "E2E98171514F98CF8AE3A680";
-		};
-		04BCD6C934E22CA6B1101D4A = {
-			isa = "PBXBuildFile";
-			fileRef = "54D32AD69C21817E381A3B4E";
-		};
-		1D145EC0A5F72D58A0D83F02 = {
-			isa = "PBXBuildFile";
-			fileRef = "36C7F36D7F33850218C6B430";
-		};
-		CFBCF873E2F44039B87DE26E = {
-			isa = "PBXBuildFile";
-			fileRef = "04245C06A5A169FB06D174B3";
-		};
-		29FA47310A5DABA5EFD10348 = {
-			isa = "PBXBuildFile";
-			fileRef = "98A0031FB1B6B2A8A9F842DC";
-		};
-		D1BFB9A70B77F22579398D47 = {
-			isa = "PBXBuildFile";
-			fileRef = "335DDD1139FAB1864D8407AB";
-		};
-		CEE95BFC968F4FF3818B980E = {
-			isa = "PBXBuildFile";
-			fileRef = "78D2917422784E1C779F9581";
-		};
-		90A3E10DA3F6251C79845437 = {
-			isa = "PBXBuildFile";
-			fileRef = "DDDE93BED4D33A762195BF62";
-		};
-		1329921C35F62C5245CA3D97 = {
-			isa = "PBXBuildFile";
-			fileRef = "0CC6F74193D86420B48BC51D";
-		};
-		1F03C044CE4ECF7F4D92CBAB = {
-			isa = "PBXBuildFile";
-			fileRef = "F8A4A2F8230B6C231C8B58DC";
-		};
-		D21EDA437CF71CFA0703205F = {
-			isa = "PBXBuildFile";
-			fileRef = "E99BB390BBFE7F56D5645F86";
-		};
-		C85F7588A4A8837F012CB55A = {
-			isa = "PBXBuildFile";
-			fileRef = "0E6146D030216F2EFDE7250B";
-		};
-		2BD1B71AED1A04ADCA22129B = {
-			isa = "PBXBuildFile";
-			fileRef = "AC65354F915B2ACE00726946";
-		};
-		153EBDEC006872D73557E5C0 = {
-			isa = "PBXBuildFile";
-			fileRef = "0240457C9473DA4F2C490685";
-		};
-		83610E414ACC542D02916163 = {
-			isa = "PBXBuildFile";
-			fileRef = "774BA4E93BEAE020975D21FA";
-		};
-		B7A80760EF7DEAC28632AE2D = {
-			isa = "PBXBuildFile";
-			fileRef = "EF76AEB516743CA41EDDD4CC";
-		};
-		0528CED25352681EDB3E7102 = {
-			isa = "PBXBuildFile";
-			fileRef = "D8350045703CC3F5CE89FF56";
-		};
-		78BFC15EEFA08CF9765582E4 = {
-			isa = "PBXBuildFile";
-			fileRef = "C9B6FAA4DBA94478B9379207";
-		};
-		2DA209DF2A0DB12BFF4C14DB = {
-			isa = "PBXBuildFile";
-			fileRef = "86D3EFF35E991E2AD845CDE1";
-		};
-		465D28F76FF43FD966EFC21F = {
-			isa = "PBXBuildFile";
-			fileRef = "168C80C4E8C4D8E5A1B352DC";
-		};
-		66A6EAFF29C5CC5AF2E94C5F = {
-			isa = "PBXBuildFile";
-			fileRef = "121A670917AD77E16383D711";
-		};
-		461461B745A574DE2EAD4ABA = {
-			isa = "PBXBuildFile";
-			fileRef = "A25742491C03F31F35567FBB";
-		};
-		C21730654B355717567F74FD = {
-			isa = "PBXBuildFile";
-			fileRef = "4E02304E6A503605BA3439B6";
-		};
-		965F542C64EA734A4A4C4111 = {
-			isa = "PBXBuildFile";
-			fileRef = "DBBD9190DF6AF03FA3051FA0";
-		};
-		680390F891A55E7399435FD2 = {
-			isa = "PBXBuildFile";
-			fileRef = "C4EAAB23471F125F0F42E638";
-		};
-		A3C6011AE949B37499F406FE = {
-			isa = "PBXBuildFile";
-			fileRef = "B7166538FC1D0A9D9098F171";
-		};
-		14D481C094AFD442AB8A530B = {
-			isa = "PBXBuildFile";
-			fileRef = "3D7DE3E1E9F0CE2FF16FCBB0";
-		};
-		E3BD59261E46EF189CEE652E = {
-			isa = "PBXBuildFile";
-			fileRef = "03F3F46536FED7F42F4A8BFC";
-		};
-		4651F1B397BD5F0BA9C130F0 = {
-			isa = "PBXBuildFile";
-			fileRef = "67E1751F78D5AEE9DF407D63";
-		};
-		DF4CBFF4EDDF57E9C092DFD5 = {
-			isa = "PBXBuildFile";
-			fileRef = "89AA72D245DE23602BEB916A";
-		};
-		73EE646B52A3757F4CB03DC9 = {
-			isa = "PBXBuildFile";
-			fileRef = "524DFD4DB77B1F83A3D7D8F1";
-		};
-		D2468D91EDBE9E8A0DFC450E = {
-			isa = "PBXBuildFile";
-			fileRef = "DB0383F4EA9E034E4C26E03C";
-		};
-		B6972139B02E04A8444CD7E3 = {
-			isa = "PBXBuildFile";
-			fileRef = "6EC674DF87F6991685A62BFD";
-		};
-		76CA789196DA71B9580E1FA5 = {
-			isa = "PBXBuildFile";
-			fileRef = "DF1AD491A4230997F64A0ED6";
-		};
-		200BA77682284DC0C98BFCA6 = {
-			isa = "PBXBuildFile";
-			fileRef = "3E578812D74AD1E31707012A";
-		};
-		79CEFD69FD2CC9FCD29DE7AF = {
-			isa = "PBXBuildFile";
-			fileRef = "CCE768FB1C1C50C5D70F2C06";
-		};
-		564BDAE4DF470C56C327B1DB = {
-			isa = "PBXBuildFile";
-			fileRef = "B4D9193810325758FDEFF154";
-		};
-		BBF3ADE44E7D4B4A86C232EF = {
-			isa = "PBXBuildFile";
-			fileRef = "6D832BFDF025EC2B85CB52FF";
-		};
-		D88257D6817FA25BACE63F7C = {
-			isa = "PBXBuildFile";
-			fileRef = "A310A4D1E8C334B82D730BAC";
-		};
-		F31A721648C037E40E498AAA = {
-			isa = "PBXBuildFile";
-			fileRef = "89E383E2FA50F5F46738E8D4";
-		};
-		C282360C442F2A50B9E23123 = {
-			isa = "PBXBuildFile";
-			fileRef = "7AF3A25F7D6CB06D61B01C74";
-		};
-		A1C565B1A74194A62CC7CCDB = {
-			isa = "PBXBuildFile";
-			fileRef = "C45FA1DD3A9C8A160A93DE24";
-		};
-		29F3977A9905DAFD87F29BA8 = {
-			isa = "PBXBuildFile";
-			fileRef = "9BA377E38297278519952D13";
-		};
-		09957955A557DB66243D98A2 = {
-			isa = "PBXBuildFile";
-			fileRef = "71C844959BD954B99F12DB75";
-		};
-		36ED1B33D1865260359A94FC = {
-			isa = "PBXBuildFile";
-			fileRef = "EF07BAF518AE0E7124AE0029";
-		};
-		1FD457F83343082221FAA9CC = {
-			isa = "PBXBuildFile";
-			fileRef = "4ACD3C79EF73A49535608455";
-		};
-		5A577A0077EA0520ACAADE79 = {
-			isa = "PBXBuildFile";
-			fileRef = "4143A14E21C5C4664C975BE5";
-		};
-		DFB02DB17FC7C610D940BD21 = {
-			isa = "PBXBuildFile";
-			fileRef = "2304161D3AF6715C94C3CA12";
-		};
-		CFBD2F4EEA098EF9C0F9A431 = {
-			isa = "PBXBuildFile";
-			fileRef = "ADE159CBF2133004F4247B67";
-		};
-		0B77BC6DB9752AFE9E6E847B = {
-			isa = "PBXBuildFile";
-			fileRef = "749B22D537128D1E54C1EB3E";
-		};
-		156E8220F0F74649EAEB995C = {
-			isa = "PBXBuildFile";
-			fileRef = "F3C841841C2367A6142ECB10";
-		};
-		AAC85C988F4DE1A60513F028 = {
-			isa = "PBXBuildFile";
-			fileRef = "B4EAD832B20C5C83B132CEB4";
-		};
-		B87B9DF3F6DC6749CCCB8D57 = {
-			isa = "PBXBuildFile";
-			fileRef = "79CE4C24C920977156FB8D93";
-		};
-		A347CADD07104ADBD812972B = {
-			isa = "PBXBuildFile";
-			fileRef = "2C3C97443C59AE48E0EF6590";
-		};
-		52DAEBF31E7DE5E67075C03B = {
-			isa = "PBXBuildFile";
-			fileRef = "2A0CF9F037348D5F82514986";
-		};
-		C18CE7938424938DDB939F2F = {
-			isa = "PBXBuildFile";
-			fileRef = "993FD52FE46E0EFD08D1FC97";
-		};
-		527BBE6F47F69F79F2851472 = {
-			isa = "PBXBuildFile";
-			fileRef = "53079920D0704F17CF3A3106";
-		};
-		2C15DCF29C481D00525C8E6D = {
-			isa = "PBXBuildFile";
-			fileRef = "4EEFBE4EE902E42D846C71C0";
-		};
-		82D1F2C2C5434DB9C16FFE8F = {
-			isa = "PBXBuildFile";
-			fileRef = "57932F90310AB24A8CC79188";
-		};
-		70946BDA6C490CFE97DA929D = {
-			isa = "PBXBuildFile";
-			fileRef = "DC892EE8C04BF1A615560743";
-		};
-		7418D1FCABA7A449C9811DF0 = {
-			isa = "PBXBuildFile";
-			fileRef = "6B82B1F73AB472FB6CB14ECD";
-		};
-		DA20807DDD8AA45A13208F48 = {
-			isa = "PBXBuildFile";
-			fileRef = "3C2F84E4002E02A0474F2B85";
-		};
-		174DE1F0803402AAA41D5529 = {
-			isa = "PBXBuildFile";
-			fileRef = "01F1AE83FC8B715C134049C9";
-		};
-		E2365E9B662F4BA5813C4D0C = {
-			isa = "PBXBuildFile";
-			fileRef = "A0E43C0DD027B7FDD951081E";
-		};
-		BF429E0CBBD1A5807C5E9264 = {
-			isa = "PBXBuildFile";
-			fileRef = "F7C2832BDE7F31C710E3A418";
-		};
-		6AA9374F5888DB737D60663C = {
-			isa = "PBXBuildFile";
-			fileRef = "3A8D81514AF737A2D834C82C";
-		};
-		2C065AB190B36188A5BD5349 = {
-			isa = "PBXBuildFile";
-			fileRef = "06403EF93EB6A2FED7C6EFA0";
-		};
-		DF5B55B991A11CCFE29F4D94 = {
-			isa = "PBXBuildFile";
-			fileRef = "F4CD7D36F882544B0B5CFF4E";
-		};
-		8F5898905D576B158022368A = {
-			isa = "PBXBuildFile";
-			fileRef = "FDDD70D78619A108EB89ACFF";
-		};
-		FA8621FBC224B7E120FBD5E3 = {
-			isa = "PBXBuildFile";
-			fileRef = "C6081530F4955580E6B3D387";
-		};
-		ED62D246F16F0E9E528CDDB6 = {
-			isa = "PBXBuildFile";
-			fileRef = "05A612B7D9804135767FFEA7";
-		};
-		0E88C28294477A2E2B41AFD5 = {
-			isa = "PBXBuildFile";
-			fileRef = "A7F0FF2BFFF62CCA97D1B605";
-		};
-		8D54560637C9B22C0F4A76FF = {
-			isa = "PBXBuildFile";
-			fileRef = "EED2B35A7BC151D19C3D748F";
-		};
-		6E654D9F695E152486672F7D = {
-			isa = "PBXBuildFile";
-			fileRef = "97D3330194C0371571B9FB64";
-		};
-		B3AC3B7A22A04251AD7170A7 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/AgentIntent.swift";
-			sourceTree = "<group>";
-		};
-		856645E315B3203A571C5106 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/AgentSession.swift";
-			sourceTree = "<group>";
-		};
-		49C3B5B903CD1F4DAE9ADCE2 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/ChatManager.swift";
-			sourceTree = "<group>";
-		};
-		E504566787DD1CBECB7AFB66 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/ConversationStore.swift";
-			sourceTree = "<group>";
-		};
-		E2DC00F953A9E9C0663C7D63 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/IntentParser.swift";
-			sourceTree = "<group>";
-		};
-		0CDDE74413EFB98051D0A1FA = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/Message.swift";
-			sourceTree = "<group>";
-		};
-		EC4436AEC18656C5D9C7CDDA = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/ToolDispatcher.swift";
-			sourceTree = "<group>";
-		};
-		CB6E27C75A6AE71F0D318CD9 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/Tools/HealthTool.swift";
-			sourceTree = "<group>";
-		};
-		4F55B3CD226F055C93E8CC51 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/Tools/LocationTool.swift";
-			sourceTree = "<group>";
-		};
-		414ADDE30AC7D5FEA65569AF = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Agent/Tools/PhotoTool.swift";
-			sourceTree = "<group>";
-		};
-		6020342309F50FA22619BDD2 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "AgentError.swift";
-			sourceTree = "<group>";
-		};
-		0FD5DF41917C69A2CEEA150C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "App/AppEnvironment.swift";
-			sourceTree = "<group>";
-		};
-		88E7A1CBB89FD8EE2CF3840F = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Intents/AgentIntentHelpers.swift";
-			sourceTree = "<group>";
-		};
-		BE686A99B2AE8DF01D85BAEC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Intents/AgentShortcutsProvider.swift";
-			sourceTree = "<group>";
-		};
-		4F783129E120AA769BACBEB4 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Intents/AnalyzeHealthIntent.swift";
-			sourceTree = "<group>";
-		};
-		21EBFD47F255D018E5FEC918 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Intents/AskAgentIntent.swift";
-			sourceTree = "<group>";
-		};
-		94BBEBDBE3070037ACD4356F = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Intents/FindPhotoIntent.swift";
-			sourceTree = "<group>";
-		};
-		117D041E7844AB0D7A0F1DD4 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Intents/IntentModels.swift";
-			sourceTree = "<group>";
-		};
-		71AA0133E7F462FD8D5B6E1E = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Intents/NewChatIntent.swift";
-			sourceTree = "<group>";
-		};
-		E5EFC199C87057175CAA2A6A = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/AppleOnDeviceEngine.swift";
-			sourceTree = "<group>";
-		};
-		632132210F0606F7E83D391C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/GemmaMLXEngine.swift";
-			sourceTree = "<group>";
-		};
-		0AEDDF695AC5FF186351C24C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/LocalModelEngine.swift";
-			sourceTree = "<group>";
-		};
-		5C098EE3BF188184C4B06CFD = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/MockModelEngine.swift";
-			sourceTree = "<group>";
-		};
-		B25F2DBABF964B5E57D423DD = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/ModelCatalog.swift";
-			sourceTree = "<group>";
-		};
-		A78E9D14F6B52CA64D1B5389 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/ModelDownloadManager.swift";
-			sourceTree = "<group>";
-		};
-		497B2A7BDA1357E7C27F39AD = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/ModelManager.swift";
-			sourceTree = "<group>";
-		};
-		AFAEBE9DB42CD7D9B5A910A9 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/ModelPersistence.swift";
-			sourceTree = "<group>";
-		};
-		03DAF791FA555C87089B46AD = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/ModelTypes.swift";
-			sourceTree = "<group>";
-		};
-		68FFDE9B9F93234636576AD6 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Model/RemoteAPIClient.swift";
-			sourceTree = "<group>";
-		};
-		EE6508232D2A2A95F8FCBDCA = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Analysis/AnalysisOperation.swift";
-			sourceTree = "<group>";
-		};
-		EDC905FBB24F396FDF88055C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Analysis/AnalysisPipeline.swift";
-			sourceTree = "<group>";
-		};
-		29DCD4ABB53C9DA487DE571B = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Analysis/AnalysisScheduler.swift";
-			sourceTree = "<group>";
-		};
-		3BA58D7AD79BF95E8C238513 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Analysis/BackgroundAnalysisScheduler.swift";
-			sourceTree = "<group>";
-		};
-		414B1C842C3733BB6723D9BA = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/App/AppContainer.swift";
-			sourceTree = "<group>";
-		};
-		195BBB2A377EB1BAC8D5781E = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/App/AppSettings.swift";
-			sourceTree = "<group>";
-		};
-		3693930BCAB2BBD5E67E4F85 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/App/BackgroundTaskConfig.swift";
-			sourceTree = "<group>";
-		};
-		19A13F353809ABEB033D4DFC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/App/SemanticSearchService.swift";
-			sourceTree = "<group>";
-		};
-		A88948BB0A8A7E18F208823C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Clustering/FaceClusterer.swift";
-			sourceTree = "<group>";
-		};
-		DFA94783A1496352227D2CBC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Clustering/FaceClusteringAlgorithm.swift";
-			sourceTree = "<group>";
-		};
-		DD3EC0265B45526D21B419AB = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Clustering/FaceClusteringConfig.swift";
-			sourceTree = "<group>";
-		};
-		0EA999D33D72E96794D365F2 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Clustering/PerceptualHash.swift";
-			sourceTree = "<group>";
-		};
-		F0E09FF15E9CA331F02007E2 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Clustering/SceneGrouper.swift";
-			sourceTree = "<group>";
-		};
-		93EBB109810307069B7484E2 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Clustering/SimilarityDetector.swift";
-			sourceTree = "<group>";
-		};
-		A452B05E6E8BFF8576128787 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Controller/PhotoLibraryManager.swift";
-			sourceTree = "<group>";
-		};
-		4397A805BB29310C8DBFB21A = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/CLIPSceneClassifier.swift";
-			sourceTree = "<group>";
-		};
-		C5B2F8A5652107CE4C84A201 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/CLIPSceneTags.swift";
-			sourceTree = "<group>";
-		};
-		4F4B26999254E746786FB00B = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/CLIPTokenizer.swift";
-			sourceTree = "<group>";
-		};
-		375AADD238C89B3E1447F36F = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/CoreMLFaceRecognizer.swift";
-			sourceTree = "<group>";
-		};
-		5C08AEF2CCA0ED4FBE9D64FC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/CoreMLSceneClassifier.swift";
-			sourceTree = "<group>";
-		};
-		A39EC1C67CD328FEA1D7D6A7 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/Embedding.swift";
-			sourceTree = "<group>";
-		};
-		D5590BE2F94F825FBA1DB465 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/FaceAligner.swift";
-			sourceTree = "<group>";
-		};
-		BE49D59558277250C3411FD5 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/FaceRecognizer.swift";
-			sourceTree = "<group>";
-		};
-		0C260D12E81DB0878F4E9045 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/FeatureExtractor.swift";
-			sourceTree = "<group>";
-		};
-		6BA06D23F3E360B83AAD5161 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/HeuristicSceneClassifier.swift";
-			sourceTree = "<group>";
-		};
-		8D1006C0385D8F9A57E11985 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/MBFFaceRecognizer.swift";
-			sourceTree = "<group>";
-		};
-		F830FBCF336DBA4BC4098722 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/MLModelProvider.swift";
-			sourceTree = "<group>";
-		};
-		055588B6C275DF5E05C3EF52 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/MobileCLIP.swift";
-			sourceTree = "<group>";
-		};
-		7846F38DAFD662C229F39FD1 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/SceneClassifier.swift";
-			sourceTree = "<group>";
-		};
-		EA274EE9C0656BFF390E25E1 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/VisionFaceRecognizer.swift";
-			sourceTree = "<group>";
-		};
-		FDFA9E3D4043928C78B60718 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ML/VisionFeatureExtractor.swift";
-			sourceTree = "<group>";
-		};
-		B153581907BB1A2CB2042AF7 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Model/AnalysisModels.swift";
-			sourceTree = "<group>";
-		};
-		26681513F582684209EBC03D = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Model/CoreDataClasses.swift";
-			sourceTree = "<group>";
-		};
-		47BCDC9E408D505FC65C9E8A = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Model/PhotoModels.swift";
-			sourceTree = "<group>";
-		};
-		5DDD57EA722F2ED0486A5410 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Persistence/PersistenceController.swift";
-			sourceTree = "<group>";
-		};
-		20F1007D0D32289D069CBE22 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Persistence/Repositories/AnalysisProgressRepository.swift";
-			sourceTree = "<group>";
-		};
-		60CA0A3C1297F21989AE2CE9 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Persistence/Repositories/DuplicateRepository.swift";
-			sourceTree = "<group>";
-		};
-		CC4446C6BDB54523C1CF70F3 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Persistence/Repositories/PersonClusterRepository.swift";
-			sourceTree = "<group>";
-		};
-		38501E5AB20D88A6361B9E12 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Persistence/Repositories/PhotoAnalysisRepository.swift";
-			sourceTree = "<group>";
-		};
-		974D80CDFD32C85727B18941 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/Persistence/Repositories/SceneTagRepository.swift";
-			sourceTree = "<group>";
-		};
-		BCF1D65A6FFF031B47DFE3BA = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/AlbumListView.swift";
-			sourceTree = "<group>";
-		};
-		76A6740B4712C1EF55CB6714 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/AnalysisDetailView.swift";
-			sourceTree = "<group>";
-		};
-		4E4D8BAC42DBC32D4B039861 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/AnalysisProgressView.swift";
-			sourceTree = "<group>";
-		};
-		AD3D5B697FE24C944236D7FE = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/DesignSystem.swift";
-			sourceTree = "<group>";
-		};
-		D66BE81E632581192E5469FE = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/DuplicateCleanupView.swift";
-			sourceTree = "<group>";
-		};
-		937DDCF04BE092A97CED06FC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/EmptyStateView.swift";
-			sourceTree = "<group>";
-		};
-		8311EB15FD9556EC069C98F8 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/MergeSheet.swift";
-			sourceTree = "<group>";
-		};
-		E49A333136D2A71B64AB47E7 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/PersonClusterDetailView.swift";
-			sourceTree = "<group>";
-		};
-		996F9683C93CADD06E507EA0 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/PersonClusterView.swift";
-			sourceTree = "<group>";
-		};
-		75488A9DC826AC64D33C054D = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/PhotoDetailView.swift";
-			sourceTree = "<group>";
-		};
-		B2958AA5A58D4F8C1E2F6F47 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/PhotoGridView.swift";
-			sourceTree = "<group>";
-		};
-		95F68020DDB6380535BBC5B8 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/PhotoHomeView.swift";
-			sourceTree = "<group>";
-		};
-		F944251659C17F1737D6C706 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/SceneAlbumView.swift";
-			sourceTree = "<group>";
-		};
-		CF90CB1ED20512732F8BC827 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/SceneCategoryView.swift";
-			sourceTree = "<group>";
-		};
-		237D4CF80F539A981B2ED721 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/SemanticSearchView.swift";
-			sourceTree = "<group>";
-		};
-		E1D20CCAAD873AEEC543E25C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/View/TagBadge.swift";
-			sourceTree = "<group>";
-		};
-		5E53FC5308F67025D535DC61 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ViewModels/AnalysisProgressViewModel.swift";
-			sourceTree = "<group>";
-		};
-		DA8B9E8A2F4F081787735C23 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ViewModels/DuplicateCleanupViewModel.swift";
-			sourceTree = "<group>";
-		};
-		76C779FD15FB1499752A0DB9 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ViewModels/PersonClusterViewModel.swift";
-			sourceTree = "<group>";
-		};
-		A8CBACEED2935C2A75E12F37 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ViewModels/PhotoDetailAnalysisViewModel.swift";
-			sourceTree = "<group>";
-		};
-		75667C056180CA5EA835A604 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ViewModels/SceneTagViewModel.swift";
-			sourceTree = "<group>";
-		};
-		883E133DA18E53C8C6E91704 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Photo/ViewModels/SemanticSearchViewModel.swift";
-			sourceTree = "<group>";
-		};
-		3C76AF84E1145417408C9180 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/App/RelateoEnvironment.swift";
-			sourceTree = "<group>";
-		};
-		F687DFB477AF97BD4B015A01 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/App/Route.swift";
-			sourceTree = "<group>";
-		};
-		3684A86670D14B2170519293 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Design/FullScreenContainer.swift";
-			sourceTree = "<group>";
-		};
-		07400D8C6CBC3E5CA42C883A = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Design/Haptics.swift";
-			sourceTree = "<group>";
-		};
-		B90357D7774C89C324D52BF4 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Design/RelateoDesignSystem.swift";
-			sourceTree = "<group>";
-		};
-		7DF2CD8914AADCFC56731BC1 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Design/SkeletonView.swift";
-			sourceTree = "<group>";
-		};
-		459A9974DF062B32C18DDDEA = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Design/Tokens.swift";
-			sourceTree = "<group>";
-		};
-		0F265FBD9EF42EC0114F4E79 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Design/ViewModifiers.swift";
-			sourceTree = "<group>";
-		};
-		16B7A7953DED8E5C2B899707 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Features/RelationshipGraph/RelationshipGraphView.swift";
-			sourceTree = "<group>";
-		};
-		0989D452CC15EDE8DDBA7BFC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Models/Enums.swift";
-			sourceTree = "<group>";
-		};
-		18E3C0A261A755965E8E8A89 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Models/Person.swift";
-			sourceTree = "<group>";
-		};
-		F1709D5688C18BA269042F3E = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Models/PersonImage.swift";
-			sourceTree = "<group>";
-		};
-		2A8B0D6E2E9EA54FD0EBE0D0 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Models/PersonMoment.swift";
-			sourceTree = "<group>";
-		};
-		14C4F586396FAC8F5176C66E = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Models/SourceMeta.swift";
-			sourceTree = "<group>";
-		};
-		D89FD6ABE826D8BA26879FB3 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Models/Tag.swift";
-			sourceTree = "<group>";
-		};
-		3EE87E20FFBF6C99CF55BC59 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/AI/AIService.swift";
-			sourceTree = "<group>";
-		};
-		5DC8CEFD3823E79D13B6688A = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/AI/AITypes.swift";
-			sourceTree = "<group>";
-		};
-		EB89644219E3C9F293236EB5 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/AI/LocalAIService.swift";
-			sourceTree = "<group>";
-		};
-		F7BF5A61992EE4A73AC9EE0B = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/Contacts/ContactsImportService.swift";
-			sourceTree = "<group>";
-		};
-		FEA5E1DD83885853C16CDF2D = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/Contacts/LocalContactsImportService.swift";
-			sourceTree = "<group>";
-		};
-		3E35F60230230B425AAA873C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/FaceCluster/Clustering.swift";
-			sourceTree = "<group>";
-		};
-		E2E98171514F98CF8AE3A680 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/FaceCluster/FaceClusterService.swift";
-			sourceTree = "<group>";
-		};
-		54D32AD69C21817E381A3B4E = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/FaceCluster/LocalFaceClusterService.swift";
-			sourceTree = "<group>";
-		};
-		36C7F36D7F33850218C6B430 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/OCR/LocalOCRService.swift";
-			sourceTree = "<group>";
-		};
-		04245C06A5A169FB06D174B3 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/OCR/OCRService.swift";
-			sourceTree = "<group>";
-		};
-		98A0031FB1B6B2A8A9F842DC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/OCR/WeChatScreenshotParser.swift";
-			sourceTree = "<group>";
-		};
-		335DDD1139FAB1864D8407AB = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Services/Permissions/PermissionService.swift";
-			sourceTree = "<group>";
-		};
-		78D2917422784E1C779F9581 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Utilities/Errors.swift";
-			sourceTree = "<group>";
-		};
-		DDDE93BED4D33A762195BF62 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Utilities/Extensions.swift";
-			sourceTree = "<group>";
-		};
-		0CC6F74193D86420B48BC51D = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Utilities/ImageUtils.swift";
-			sourceTree = "<group>";
-		};
-		F8A4A2F8230B6C231C8B58DC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/ViewModels/ContactsImportViewModel.swift";
-			sourceTree = "<group>";
-		};
-		E99BB390BBFE7F56D5645F86 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/ViewModels/PersonDetailViewModel.swift";
-			sourceTree = "<group>";
-		};
-		0E6146D030216F2EFDE7250B = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/ViewModels/PersonLibraryViewModel.swift";
-			sourceTree = "<group>";
-		};
-		AC65354F915B2ACE00726946 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/ViewModels/PhotoImportViewModel.swift";
-			sourceTree = "<group>";
-		};
-		0240457C9473DA4F2C490685 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/ViewModels/WeChatOCRViewModel.swift";
-			sourceTree = "<group>";
-		};
-		774BA4E93BEAE020975D21FA = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Add/AIAnalysisImporterView.swift";
-			sourceTree = "<group>";
-		};
-		EF76AEB516743CA41EDDD4CC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Add/AddSourceView.swift";
-			sourceTree = "<group>";
-		};
-		D8350045703CC3F5CE89FF56 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Add/ContactsImportView.swift";
-			sourceTree = "<group>";
-		};
-		C9B6FAA4DBA94478B9379207 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Add/ManualPersonAddView.swift";
-			sourceTree = "<group>";
-		};
-		86D3EFF35E991E2AD845CDE1 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Add/PhotoClusterResultView.swift";
-			sourceTree = "<group>";
-		};
-		168C80C4E8C4D8E5A1B352DC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Add/PhotoImportView.swift";
-			sourceTree = "<group>";
-		};
-		121A670917AD77E16383D711 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Add/WeChatOCRImportView.swift";
-			sourceTree = "<group>";
-		};
-		A25742491C03F31F35567FBB = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Components/AvatarView.swift";
-			sourceTree = "<group>";
-		};
-		4E02304E6A503605BA3439B6 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Components/LoadingOverlay.swift";
-			sourceTree = "<group>";
-		};
-		DBBD9190DF6AF03FA3051FA0 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Components/PermissionDeniedView.swift";
-			sourceTree = "<group>";
-		};
-		C4EAAB23471F125F0F42E638 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Detail/ImageGalleryView.swift";
-			sourceTree = "<group>";
-		};
-		B7166538FC1D0A9D9098F171 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Detail/PersonDetailView.swift";
-			sourceTree = "<group>";
-		};
-		3D7DE3E1E9F0CE2FF16FCBB0 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Detail/PersonEditView.swift";
-			sourceTree = "<group>";
-		};
-		03F3F46536FED7F42F4A8BFC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Detail/PersonHomeDetailView.swift";
-			sourceTree = "<group>";
-		};
-		67E1751F78D5AEE9DF407D63 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Detail/TagEditorView.swift";
-			sourceTree = "<group>";
-		};
-		89AA72D245DE23602BEB916A = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Library/PersonGridView.swift";
-			sourceTree = "<group>";
-		};
-		524DFD4DB77B1F83A3D7D8F1 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Library/PersonHomeView.swift";
-			sourceTree = "<group>";
-		};
-		DB0383F4EA9E034E4C26E03C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Library/PersonLibraryView.swift";
-			sourceTree = "<group>";
-		};
-		6EC674DF87F6991685A62BFD = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Library/PersonRowView.swift";
-			sourceTree = "<group>";
-		};
-		DF1AD491A4230997F64A0ED6 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Library/PersonSearchView.swift";
-			sourceTree = "<group>";
-		};
-		3E578812D74AD1E31707012A = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Relateo/Views/Library/TagFilterBar.swift";
-			sourceTree = "<group>";
-		};
-		CCE768FB1C1C50C5D70F2C06 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Services/HealthService.swift";
-			sourceTree = "<group>";
-		};
-		B4D9193810325758FDEFF154 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Services/LocationService.swift";
-			sourceTree = "<group>";
-		};
-		6D832BFDF025EC2B85CB52FF = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Services/Permissions.swift";
-			sourceTree = "<group>";
-		};
-		A310A4D1E8C334B82D730BAC = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Services/PhotoService.swift";
-			sourceTree = "<group>";
-		};
-		89E383E2FA50F5F46738E8D4 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Services/VisionService.swift";
-			sourceTree = "<group>";
-		};
-		7AF3A25F7D6CB06D61B01C74 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/ChatView.swift";
-			sourceTree = "<group>";
-		};
-		C45FA1DD3A9C8A160A93DE24 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/Components/ComposerBar.swift";
-			sourceTree = "<group>";
-		};
-		9BA377E38297278519952D13 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/Components/MarkdownText.swift";
-			sourceTree = "<group>";
-		};
-		71C844959BD954B99F12DB75 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/Components/MessageBubble.swift";
-			sourceTree = "<group>";
-		};
-		EF07BAF518AE0E7124AE0029 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/Components/ToolCallView.swift";
-			sourceTree = "<group>";
-		};
-		4ACD3C79EF73A49535608455 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/ContentView.swift";
-			sourceTree = "<group>";
-		};
-		4143A14E21C5C4664C975BE5 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/ConversationListView.swift";
-			sourceTree = "<group>";
-		};
-		2304161D3AF6715C94C3CA12 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/DownloadedModelsView.swift";
-			sourceTree = "<group>";
-		};
-		ADE159CBF2133004F4247B67 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/GlassPillStyle.swift";
-			sourceTree = "<group>";
-		};
-		749B22D537128D1E54C1EB3E = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/ModelCatalogView.swift";
-			sourceTree = "<group>";
-		};
-		F3C841841C2367A6142ECB10 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/ModelDownloadRow.swift";
-			sourceTree = "<group>";
-		};
-		B4EAD832B20C5C83B132CEB4 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/PermissionsView.swift";
-			sourceTree = "<group>";
-		};
-		79CE4C24C920977156FB8D93 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/RootTabView.swift";
-			sourceTree = "<group>";
-		};
-		2C3C97443C59AE48E0EF6590 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/SettingsHomeView.swift";
-			sourceTree = "<group>";
-		};
-		2A0CF9F037348D5F82514986 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/SettingsView.swift";
-			sourceTree = "<group>";
-		};
-		993FD52FE46E0EFD08D1FC97 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "UI/Theme.swift";
-			sourceTree = "<group>";
-		};
-		53079920D0704F17CF3A3106 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "iPhoneAgentApp.swift";
-			sourceTree = "<group>";
-		};
-		4EEFBE4EE902E42D846C71C0 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "folder.assetcatalog";
-			path = "Resources/Assets.xcassets";
-			sourceTree = "<group>";
-		};
-		F91F043BAB686652EFC9278C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "text.plist.xml";
-			path = "Resources/Info.plist";
-			sourceTree = "<group>";
-		};
-		5B1BACFAF1D8F54019D12D52 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "text.plist.entitlements";
-			path = "Resources/iPhoneAgent.entitlements";
-			sourceTree = "<group>";
-		};
-		57932F90310AB24A8CC79188 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "wrapper.mlpackage";
-			path = "Photo/ML/MLModels/mobileclip_s0_image.mlpackage";
-			sourceTree = "<group>";
-		};
-		DC892EE8C04BF1A615560743 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "wrapper.mlpackage";
-			path = "Photo/ML/MLModels/mobileclip_s0_text.mlpackage";
-			sourceTree = "<group>";
-		};
-		6B82B1F73AB472FB6CB14ECD = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "wrapper.mlpackage";
-			path = "Photo/ML/MLModels/w600k_mbf.mlpackage";
-			sourceTree = "<group>";
-		};
-		3C2F84E4002E02A0474F2B85 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "wrapper.xcdatamodeld";
-			path = "Photo/Model/PhotoManager.xcdatamodeld";
-			sourceTree = "<group>";
-		};
-		01F1AE83FC8B715C134049C9 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "text";
-			path = "Photo/ML/CLIPVocab/clip_merges.txt";
-			sourceTree = "<group>";
-		};
-		A0E43C0DD027B7FDD951081E = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "text.json";
-			path = "Photo/ML/CLIPVocab/clip_vocab.json";
-			sourceTree = "<group>";
-		};
-		F7C2832BDE7F31C710E3A418 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "AgentToolTests.swift";
-			sourceTree = "<group>";
-		};
-		3A8D81514AF737A2D834C82C = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "ChatManagerTests.swift";
-			sourceTree = "<group>";
-		};
-		06403EF93EB6A2FED7C6EFA0 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "HealthServiceTests.swift";
-			sourceTree = "<group>";
-		};
-		F4CD7D36F882544B0B5CFF4E = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "IntentTests.swift";
-			sourceTree = "<group>";
-		};
-		FDDD70D78619A108EB89ACFF = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "Mocks.swift";
-			sourceTree = "<group>";
-		};
-		C6081530F4955580E6B3D387 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "ModelCatalogTests.swift";
-			sourceTree = "<group>";
-		};
-		05A612B7D9804135767FFEA7 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "ModelDownloadManagerTests.swift";
-			sourceTree = "<group>";
-		};
-		A7F0FF2BFFF62CCA97D1B605 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "ModelEngineTests.swift";
-			sourceTree = "<group>";
-		};
-		EED2B35A7BC151D19C3D748F = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "ModelManagerTests.swift";
-			sourceTree = "<group>";
-		};
-		97D3330194C0371571B9FB64 = {
-			isa = "PBXFileReference";
-			lastKnownFileType = "sourcecode.swift";
-			path = "PhotoServiceTests.swift";
-			sourceTree = "<group>";
-		};
-		9FEDD26E5C3CE5042CD1C860 = {
-			isa = "PBXFileReference";
-			explicitFileType = "wrapper.application";
-			includeInIndex = 0;
-			path = "iPhoneAgent.app";
-			sourceTree = "BUILT_PRODUCTS_DIR";
-		};
-		67A77FA8FDC1E189E3EE3ED7 = {
-			isa = "PBXFileReference";
-			explicitFileType = "wrapper.cfbundle";
-			includeInIndex = 0;
-			path = "iPhoneAgentTests.xctest";
-			sourceTree = "BUILT_PRODUCTS_DIR";
-		};
-		2D3446C63F9EEB9172CAE05B = {
-			isa = "PBXFrameworksBuildPhase";
+
+/* Begin PBXBuildFile section */
+		022D01CD29DC48308AC40501 /* Photo/View/AlbumListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCF1D65A6FFF031B47DFE3BA /* Photo/View/AlbumListView.swift */; };
+		04BCD6C934E22CA6B1101D4A /* Relateo/Services/FaceCluster/LocalFaceClusterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54D32AD69C21817E381A3B4E /* Relateo/Services/FaceCluster/LocalFaceClusterService.swift */; };
+		0528CED25352681EDB3E7102 /* Relateo/Views/Add/ContactsImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8350045703CC3F5CE89FF56 /* Relateo/Views/Add/ContactsImportView.swift */; };
+		0591B2F70AB2E1F1F30EEA10 /* Photo/App/BackgroundTaskConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3693930BCAB2BBD5E67E4F85 /* Photo/App/BackgroundTaskConfig.swift */; };
+		09957955A557DB66243D98A2 /* UI/Components/MessageBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C844959BD954B99F12DB75 /* UI/Components/MessageBubble.swift */; };
+		0B77BC6DB9752AFE9E6E847B /* UI/ModelCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 749B22D537128D1E54C1EB3E /* UI/ModelCatalogView.swift */; };
+		0BD8CDA9A48E7C6DDA7E0229 /* Model/ModelPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFAEBE9DB42CD7D9B5A910A9 /* Model/ModelPersistence.swift */; };
+		0DA4E66571DB1395702A96BB /* Relateo/Services/Contacts/ContactsImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7BF5A61992EE4A73AC9EE0B /* Relateo/Services/Contacts/ContactsImportService.swift */; };
+		0E88C28294477A2E2B41AFD5 /* ModelEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7F0FF2BFFF62CCA97D1B605 /* ModelEngineTests.swift */; };
+		0FFC1AF71D16AEF83A947C05 /* Photo/ViewModels/SceneTagViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75667C056180CA5EA835A604 /* Photo/ViewModels/SceneTagViewModel.swift */; };
+		1329921C35F62C5245CA3D97 /* Relateo/Utilities/ImageUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC6F74193D86420B48BC51D /* Relateo/Utilities/ImageUtils.swift */; };
+		1444D0DBDD21078A55903958 /* Agent/ToolDispatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4436AEC18656C5D9C7CDDA /* Agent/ToolDispatcher.swift */; };
+		14D481C094AFD442AB8A530B /* Relateo/Views/Detail/PersonEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D7DE3E1E9F0CE2FF16FCBB0 /* Relateo/Views/Detail/PersonEditView.swift */; };
+		153EBDEC006872D73557E5C0 /* Relateo/ViewModels/WeChatOCRViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0240457C9473DA4F2C490685 /* Relateo/ViewModels/WeChatOCRViewModel.swift */; };
+		156E8220F0F74649EAEB995C /* UI/ModelDownloadRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C841841C2367A6142ECB10 /* UI/ModelDownloadRow.swift */; };
+		174DE1F0803402AAA41D5529 /* Photo/ML/CLIPVocab/clip_merges.txt in Resources */ = {isa = PBXBuildFile; fileRef = 01F1AE83FC8B715C134049C9 /* Photo/ML/CLIPVocab/clip_merges.txt */; };
+		175B15009E37A91C4EB7CFFC /* Intents/IntentModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117D041E7844AB0D7A0F1DD4 /* Intents/IntentModels.swift */; };
+		18535AFB087D1FCDDFF707DF /* Photo/ML/VisionFeatureExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDFA9E3D4043928C78B60718 /* Photo/ML/VisionFeatureExtractor.swift */; };
+		1885CE487E6DA7F06A678DFF /* Photo/ML/CoreMLFaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375AADD238C89B3E1447F36F /* Photo/ML/CoreMLFaceRecognizer.swift */; };
+		191FF31FBD79092691CD86D3 /* Model/AppleOnDeviceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5EFC199C87057175CAA2A6A /* Model/AppleOnDeviceEngine.swift */; };
+		1BC0DCBFEC71CC8E0C930353 /* Agent/ChatManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49C3B5B903CD1F4DAE9ADCE2 /* Agent/ChatManager.swift */; };
+		1CE6CFA3C2EDCCC47D61CFC9 /* Agent/AgentIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3AC3B7A22A04251AD7170A7 /* Agent/AgentIntent.swift */; };
+		1D145EC0A5F72D58A0D83F02 /* Relateo/Services/OCR/LocalOCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36C7F36D7F33850218C6B430 /* Relateo/Services/OCR/LocalOCRService.swift */; };
+		1DB76276C60D8E0088659FF6 /* Photo/Persistence/Repositories/SceneTagRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974D80CDFD32C85727B18941 /* Photo/Persistence/Repositories/SceneTagRepository.swift */; };
+		1F03C044CE4ECF7F4D92CBAB /* Relateo/ViewModels/ContactsImportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8A4A2F8230B6C231C8B58DC /* Relateo/ViewModels/ContactsImportViewModel.swift */; };
+		1FD457F83343082221FAA9CC /* UI/ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACD3C79EF73A49535608455 /* UI/ContentView.swift */; };
+		20059C934B7599D046038958 /* Relateo/Features/RelationshipGraph/ForceDirectedLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFD7F6D412717785BC1F52F8 /* Relateo/Features/RelationshipGraph/ForceDirectedLayout.swift */; };
+		200BA77682284DC0C98BFCA6 /* Relateo/Views/Library/TagFilterBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E578812D74AD1E31707012A /* Relateo/Views/Library/TagFilterBar.swift */; };
+		20544E56930F94451E6F8377 /* Relateo/Services/Contacts/LocalContactsImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEA5E1DD83885853C16CDF2D /* Relateo/Services/Contacts/LocalContactsImportService.swift */; };
+		21D6C1B042B7DC2FCA6D4F0B /* Photo/ML/HeuristicSceneClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA06D23F3E360B83AAD5161 /* Photo/ML/HeuristicSceneClassifier.swift */; };
+		22A2CC17A35254B8BC4D2E13 /* Intents/AskAgentIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21EBFD47F255D018E5FEC918 /* Intents/AskAgentIntent.swift */; };
+		22F501F01891B27C8565CF91 /* Relateo/Services/FaceCluster/FaceClusterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E98171514F98CF8AE3A680 /* Relateo/Services/FaceCluster/FaceClusterService.swift */; };
+		235A46CEB00784C022004903 /* Photo/Analysis/AnalysisOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE6508232D2A2A95F8FCBDCA /* Photo/Analysis/AnalysisOperation.swift */; };
+		243BD441BF163ACEEB25A7D5 /* Photo/Model/PhotoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47BCDC9E408D505FC65C9E8A /* Photo/Model/PhotoModels.swift */; };
+		2555E2F238B6BF44F8730139 /* Photo/ML/Embedding.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39EC1C67CD328FEA1D7D6A7 /* Photo/ML/Embedding.swift */; };
+		28DBD9E337B70EFEDB760F20 /* Relateo/Features/RelationshipGraph/RelationshipGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16B7A7953DED8E5C2B899707 /* Relateo/Features/RelationshipGraph/RelationshipGraphView.swift */; };
+		29F3977A9905DAFD87F29BA8 /* UI/Components/MarkdownText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA377E38297278519952D13 /* UI/Components/MarkdownText.swift */; };
+		29FA47310A5DABA5EFD10348 /* Relateo/Services/OCR/WeChatScreenshotParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98A0031FB1B6B2A8A9F842DC /* Relateo/Services/OCR/WeChatScreenshotParser.swift */; };
+		2BD1B71AED1A04ADCA22129B /* Relateo/ViewModels/PhotoImportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC65354F915B2ACE00726946 /* Relateo/ViewModels/PhotoImportViewModel.swift */; };
+		2C065AB190B36188A5BD5349 /* HealthServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06403EF93EB6A2FED7C6EFA0 /* HealthServiceTests.swift */; };
+		2C15DCF29C481D00525C8E6D /* Resources/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4EEFBE4EE902E42D846C71C0 /* Resources/Assets.xcassets */; };
+		2C96070F5BCDB7A7591E91DB /* Photo/View/EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937DDCF04BE092A97CED06FC /* Photo/View/EmptyStateView.swift */; };
+		2D8A23AE7BAE1EC3A6B83116 /* Photo/View/DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3D5B697FE24C944236D7FE /* Photo/View/DesignSystem.swift */; };
+		2DA209DF2A0DB12BFF4C14DB /* Relateo/Views/Add/PhotoClusterResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86D3EFF35E991E2AD845CDE1 /* Relateo/Views/Add/PhotoClusterResultView.swift */; };
+		2FDDFCC63C6DB8895959E6E9 /* Model/LocalModelEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEDDF695AC5FF186351C24C /* Model/LocalModelEngine.swift */; };
+		2FFE232B1A1D3D8240716C1D /* Photo/ML/CLIPTokenizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4B26999254E746786FB00B /* Photo/ML/CLIPTokenizer.swift */; };
+		348A35A85D5039CC37E890A3 /* Photo/Persistence/PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DDD57EA722F2ED0486A5410 /* Photo/Persistence/PersistenceController.swift */; };
+		35AB4AC323B404228AFFE725 /* Photo/Persistence/Repositories/DuplicateRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60CA0A3C1297F21989AE2CE9 /* Photo/Persistence/Repositories/DuplicateRepository.swift */; };
+		36ED1B33D1865260359A94FC /* UI/Components/ToolCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF07BAF518AE0E7124AE0029 /* UI/Components/ToolCallView.swift */; };
+		3BE0FB2A64FE89A7579C4518 /* Agent/ConversationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E504566787DD1CBECB7AFB66 /* Agent/ConversationStore.swift */; };
+		3C16624FA390642A9237D6D9 /* Intents/AnalyzeHealthIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F783129E120AA769BACBEB4 /* Intents/AnalyzeHealthIntent.swift */; };
+		3E7926FDFDC97766BAB1A000 /* Agent/Tools/PhotoTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414ADDE30AC7D5FEA65569AF /* Agent/Tools/PhotoTool.swift */; };
+		3F7F40D41571918CDD487D03 /* Relateo/Models/PersonMoment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8B0D6E2E9EA54FD0EBE0D0 /* Relateo/Models/PersonMoment.swift */; };
+		4035CD7F78BFE41BC66E67F8 /* Photo/ML/MLModelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F830FBCF336DBA4BC4098722 /* Photo/ML/MLModelProvider.swift */; };
+		439EED1430670F213D398A7A /* Photo/Persistence/Repositories/PhotoAnalysisRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38501E5AB20D88A6361B9E12 /* Photo/Persistence/Repositories/PhotoAnalysisRepository.swift */; };
+		43EBA4CDE40A855885D8043A /* Relateo/App/Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = F687DFB477AF97BD4B015A01 /* Relateo/App/Route.swift */; };
+		461461B745A574DE2EAD4ABA /* Relateo/Views/Components/AvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25742491C03F31F35567FBB /* Relateo/Views/Components/AvatarView.swift */; };
+		4651F1B397BD5F0BA9C130F0 /* Relateo/Views/Detail/TagEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67E1751F78D5AEE9DF407D63 /* Relateo/Views/Detail/TagEditorView.swift */; };
+		465D28F76FF43FD966EFC21F /* Relateo/Views/Add/PhotoImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168C80C4E8C4D8E5A1B352DC /* Relateo/Views/Add/PhotoImportView.swift */; };
+		479173090CE8D441A74D4286 /* Photo/View/MergeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8311EB15FD9556EC069C98F8 /* Photo/View/MergeSheet.swift */; };
+		47BADF5FAAAE7835A18567BD /* Photo/ML/MobileCLIP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055588B6C275DF5E05C3EF52 /* Photo/ML/MobileCLIP.swift */; };
+		485CBDC9CCD7D173399D7BBB /* Photo/Clustering/SceneGrouper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0E09FF15E9CA331F02007E2 /* Photo/Clustering/SceneGrouper.swift */; };
+		48D07F3615FEA91DF820B08E /* Photo/App/AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195BBB2A377EB1BAC8D5781E /* Photo/App/AppSettings.swift */; };
+		4A71420CCB5115174A8151FB /* Relateo/Models/Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E3C0A261A755965E8E8A89 /* Relateo/Models/Person.swift */; };
+		4AE352BA749CBCE23D684C2D /* Photo/Clustering/FaceClusteringConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD3EC0265B45526D21B419AB /* Photo/Clustering/FaceClusteringConfig.swift */; };
+		4D585485E5FC50D48772EFCF /* Relateo/Design/Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459A9974DF062B32C18DDDEA /* Relateo/Design/Tokens.swift */; };
+		4D82BF3EC7E50000A0C1A9C2 /* Photo/ML/FaceAligner.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5590BE2F94F825FBA1DB465 /* Photo/ML/FaceAligner.swift */; };
+		4EF8BAC2CA7EF83BABCF3167 /* AgentError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6020342309F50FA22619BDD2 /* AgentError.swift */; };
+		4EFF9E95D47C6E65C5BFEB8C /* Agent/Tools/HealthTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6E27C75A6AE71F0D318CD9 /* Agent/Tools/HealthTool.swift */; };
+		50053EDA7F0944FB654B5405 /* Photo/Clustering/FaceClusteringAlgorithm.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA94783A1496352227D2CBC /* Photo/Clustering/FaceClusteringAlgorithm.swift */; };
+		50C741B125126C31C9835D93 /* Relateo/Design/RelateoDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B90357D7774C89C324D52BF4 /* Relateo/Design/RelateoDesignSystem.swift */; };
+		527BBE6F47F69F79F2851472 /* iPhoneAgentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53079920D0704F17CF3A3106 /* iPhoneAgentApp.swift */; };
+		52C55DE6B09571823D87179F /* Relateo/Services/FaceCluster/Clustering.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E35F60230230B425AAA873C /* Relateo/Services/FaceCluster/Clustering.swift */; };
+		52DAEBF31E7DE5E67075C03B /* UI/SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0CF9F037348D5F82514986 /* UI/SettingsView.swift */; };
+		5335066DD0CC391926C9C024 /* Photo/View/TagBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1D20CCAAD873AEEC543E25C /* Photo/View/TagBadge.swift */; };
+		55CE90970F92968BBB043992 /* Photo/View/PhotoHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95F68020DDB6380535BBC5B8 /* Photo/View/PhotoHomeView.swift */; };
+		564BDAE4DF470C56C327B1DB /* Services/LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D9193810325758FDEFF154 /* Services/LocationService.swift */; };
+		5678354DE9182CB437528B52 /* Intents/FindPhotoIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94BBEBDBE3070037ACD4356F /* Intents/FindPhotoIntent.swift */; };
+		5921A5997E449171256152F6 /* Photo/Clustering/PerceptualHash.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EA999D33D72E96794D365F2 /* Photo/Clustering/PerceptualHash.swift */; };
+		5A577A0077EA0520ACAADE79 /* UI/ConversationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4143A14E21C5C4664C975BE5 /* UI/ConversationListView.swift */; };
+		5A605E69B06EBE7080FB7156 /* Photo/ViewModels/DuplicateCleanupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA8B9E8A2F4F081787735C23 /* Photo/ViewModels/DuplicateCleanupViewModel.swift */; };
+		5D95A9B225AD8724D76A7CFC /* Photo/Model/AnalysisModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B153581907BB1A2CB2042AF7 /* Photo/Model/AnalysisModels.swift */; };
+		61758F545FC38FFA0B5CE458 /* Relateo/Models/PersonImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1709D5688C18BA269042F3E /* Relateo/Models/PersonImage.swift */; };
+		617E9E5E535EF149192D4218 /* Photo/ML/CLIPSceneClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4397A805BB29310C8DBFB21A /* Photo/ML/CLIPSceneClassifier.swift */; };
+		651F60F1B717D185B9445989 /* Photo/View/SceneAlbumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F944251659C17F1737D6C706 /* Photo/View/SceneAlbumView.swift */; };
+		66A6EAFF29C5CC5AF2E94C5F /* Relateo/Views/Add/WeChatOCRImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121A670917AD77E16383D711 /* Relateo/Views/Add/WeChatOCRImportView.swift */; };
+		680390F891A55E7399435FD2 /* Relateo/Views/Detail/ImageGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4EAAB23471F125F0F42E638 /* Relateo/Views/Detail/ImageGalleryView.swift */; };
+		687CC298924ABC6056FF1995 /* Model/ModelTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03DAF791FA555C87089B46AD /* Model/ModelTypes.swift */; };
+		6AA9374F5888DB737D60663C /* ChatManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8D81514AF737A2D834C82C /* ChatManagerTests.swift */; };
+		6BBBA6E5C154387E9786864C /* Model/ModelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 497B2A7BDA1357E7C27F39AD /* Model/ModelManager.swift */; };
+		6CC46BFD439F3D22D947146E /* Photo/View/SemanticSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237D4CF80F539A981B2ED721 /* Photo/View/SemanticSearchView.swift */; };
+		6E654D9F695E152486672F7D /* PhotoServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D3330194C0371571B9FB64 /* PhotoServiceTests.swift */; };
+		6FDAABCC523C50C3AD6CB79D /* Model/RemoteAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68FFDE9B9F93234636576AD6 /* Model/RemoteAPIClient.swift */; };
+		706F5FCD9C5D91708FF7C44F /* Photo/Persistence/Repositories/PersonClusterRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC4446C6BDB54523C1CF70F3 /* Photo/Persistence/Repositories/PersonClusterRepository.swift */; };
+		70946BDA6C490CFE97DA929D /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = DC892EE8C04BF1A615560743 /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage */; };
+		70D8C485D752FF55A2B7566D /* Photo/Analysis/BackgroundAnalysisScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA58D7AD79BF95E8C238513 /* Photo/Analysis/BackgroundAnalysisScheduler.swift */; };
+		7321D39A01554025A186F197 /* Photo/Clustering/SimilarityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93EBB109810307069B7484E2 /* Photo/Clustering/SimilarityDetector.swift */; };
+		732D68964411210B74CCCD64 /* Photo/View/PhotoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75488A9DC826AC64D33C054D /* Photo/View/PhotoDetailView.swift */; };
+		73EE646B52A3757F4CB03DC9 /* Relateo/Views/Library/PersonHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524DFD4DB77B1F83A3D7D8F1 /* Relateo/Views/Library/PersonHomeView.swift */; };
+		7418D1FCABA7A449C9811DF0 /* Photo/ML/MLModels/w600k_mbf.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 6B82B1F73AB472FB6CB14ECD /* Photo/ML/MLModels/w600k_mbf.mlpackage */; };
+		7526BF27C7186A0D8BD4905F /* Photo/ViewModels/SemanticSearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 883E133DA18E53C8C6E91704 /* Photo/ViewModels/SemanticSearchViewModel.swift */; };
+		7598F98A8746DFF24E3ABD73 /* Photo/View/DuplicateCleanupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66BE81E632581192E5469FE /* Photo/View/DuplicateCleanupView.swift */; };
+		76CA789196DA71B9580E1FA5 /* Relateo/Views/Library/PersonSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1AD491A4230997F64A0ED6 /* Relateo/Views/Library/PersonSearchView.swift */; };
+		78BFC15EEFA08CF9765582E4 /* Relateo/Views/Add/ManualPersonAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B6FAA4DBA94478B9379207 /* Relateo/Views/Add/ManualPersonAddView.swift */; };
+		79CEFD69FD2CC9FCD29DE7AF /* Services/HealthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCE768FB1C1C50C5D70F2C06 /* Services/HealthService.swift */; };
+		7A8267F1488FAA0ECB9228C9 /* Agent/AgentSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856645E315B3203A571C5106 /* Agent/AgentSession.swift */; };
+		7CFC4FC502E1D2CDA90316C4 /* Photo/Analysis/AnalysisPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDC905FBB24F396FDF88055C /* Photo/Analysis/AnalysisPipeline.swift */; };
+		7D3EBDE32935E2EF5E7EF6F7 /* Photo/Clustering/FaceClusterer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A88948BB0A8A7E18F208823C /* Photo/Clustering/FaceClusterer.swift */; };
+		7F1E12E7BD7FB5B30B18A227 /* Photo/View/AnalysisProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E4D8BAC42DBC32D4B039861 /* Photo/View/AnalysisProgressView.swift */; };
+		7F265F02C73CCA9B0C522B21 /* Relateo/App/RelateoEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C76AF84E1145417408C9180 /* Relateo/App/RelateoEnvironment.swift */; };
+		81186A79E86FC0F33ED87DBE /* Model/GemmaMLXEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632132210F0606F7E83D391C /* Model/GemmaMLXEngine.swift */; };
+		811D3CCA006BAD93D5C5B703 /* Intents/AgentIntentHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E7A1CBB89FD8EE2CF3840F /* Intents/AgentIntentHelpers.swift */; };
+		82D1F2C2C5434DB9C16FFE8F /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 57932F90310AB24A8CC79188 /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage */; };
+		83610E414ACC542D02916163 /* Relateo/Views/Add/AIAnalysisImporterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 774BA4E93BEAE020975D21FA /* Relateo/Views/Add/AIAnalysisImporterView.swift */; };
+		84217703DFA42B223E340F1D /* Photo/View/PhotoGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2958AA5A58D4F8C1E2F6F47 /* Photo/View/PhotoGridView.swift */; };
+		845A8F6C7DB0CBFAAB70B465 /* Photo/App/AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414B1C842C3733BB6723D9BA /* Photo/App/AppContainer.swift */; };
+		8779C283E3D9D7FA75292761 /* Relateo/Models/Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89FD6ABE826D8BA26879FB3 /* Relateo/Models/Tag.swift */; };
+		8A0F1B096CF37B324D8D188E /* Photo/ML/FeatureExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C260D12E81DB0878F4E9045 /* Photo/ML/FeatureExtractor.swift */; };
+		8BE6D9F363C8A9EF7807A571 /* Relateo/Design/ViewModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F265FBD9EF42EC0114F4E79 /* Relateo/Design/ViewModifiers.swift */; };
+		8D54560637C9B22C0F4A76FF /* ModelManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED2B35A7BC151D19C3D748F /* ModelManagerTests.swift */; };
+		8E9F615D11FE5D2C65F97F06 /* Relateo/Services/AI/LocalAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB89644219E3C9F293236EB5 /* Relateo/Services/AI/LocalAIService.swift */; };
+		8F5898905D576B158022368A /* Mocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDDD70D78619A108EB89ACFF /* Mocks.swift */; };
+		8FEE7C8B988E71ABD3DED735 /* Model/ModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B25F2DBABF964B5E57D423DD /* Model/ModelCatalog.swift */; };
+		90A3E10DA3F6251C79845437 /* Relateo/Utilities/Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDDE93BED4D33A762195BF62 /* Relateo/Utilities/Extensions.swift */; };
+		955E1969ACF0B0094985DA4B /* Photo/ML/CLIPQueryTranslator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 711D926BDCB803D5F84A023D /* Photo/ML/CLIPQueryTranslator.swift */; };
+		963B9D32DE0229D2B08C7BE9 /* Photo/App/SemanticSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A13F353809ABEB033D4DFC /* Photo/App/SemanticSearchService.swift */; };
+		965F542C64EA734A4A4C4111 /* Relateo/Views/Components/PermissionDeniedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBD9190DF6AF03FA3051FA0 /* Relateo/Views/Components/PermissionDeniedView.swift */; };
+		98F77C6E0DA3DB6B4386C97C /* Photo/ViewModels/AnalysisProgressViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E53FC5308F67025D535DC61 /* Photo/ViewModels/AnalysisProgressViewModel.swift */; };
+		9B16E093A3A5D07062B0D330 /* Photo/ML/SceneClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7846F38DAFD662C229F39FD1 /* Photo/ML/SceneClassifier.swift */; };
+		9EB87C37E08C2881A2505F28 /* Model/ModelDownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A78E9D14F6B52CA64D1B5389 /* Model/ModelDownloadManager.swift */; };
+		9F5DD3BBDEEF0687F0B7223F /* Relateo/Design/SkeletonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF2CD8914AADCFC56731BC1 /* Relateo/Design/SkeletonView.swift */; };
+		A1C565B1A74194A62CC7CCDB /* UI/Components/ComposerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C45FA1DD3A9C8A160A93DE24 /* UI/Components/ComposerBar.swift */; };
+		A1CB621DF0A4963595FC97FB /* Relateo/Design/FullScreenContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3684A86670D14B2170519293 /* Relateo/Design/FullScreenContainer.swift */; };
+		A347CADD07104ADBD812972B /* UI/SettingsHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3C97443C59AE48E0EF6590 /* UI/SettingsHomeView.swift */; };
+		A3C6011AE949B37499F406FE /* Relateo/Views/Detail/PersonDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7166538FC1D0A9D9098F171 /* Relateo/Views/Detail/PersonDetailView.swift */; };
+		A4EAE3E9EF1DDD5D7DCF9EB4 /* Agent/Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDDE74413EFB98051D0A1FA /* Agent/Message.swift */; };
+		A8A61D61303E8B1700BD8193 /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */; };
+		A8A61D62303E8B1700BD8193 /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */; };
+		A8A61D63303E8B1700BD8193 /* MLXVLM in Frameworks */ = {isa = PBXBuildFile; productRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* MLXVLM */; };
+		A8A61D64303E8B1700BD8193 /* Tokenizers in Frameworks */ = {isa = PBXBuildFile; productRef = F2A3B4C5D6E7F8A9B0C1D2E3 /* Tokenizers */; };
+		AA38F50DB9BEBA5A4F231549 /* Photo/ML/CLIPSceneTags.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B2F8A5652107CE4C84A201 /* Photo/ML/CLIPSceneTags.swift */; };
+		AAC85C988F4DE1A60513F028 /* UI/PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4EAD832B20C5C83B132CEB4 /* UI/PermissionsView.swift */; };
+		B105EA12BF86374F0F862925 /* Relateo/Models/Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0989D452CC15EDE8DDBA7BFC /* Relateo/Models/Enums.swift */; };
+		B6302F53569138E1CEE35B9C /* Photo/ML/FaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE49D59558277250C3411FD5 /* Photo/ML/FaceRecognizer.swift */; };
+		B6972139B02E04A8444CD7E3 /* Relateo/Views/Library/PersonRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC674DF87F6991685A62BFD /* Relateo/Views/Library/PersonRowView.swift */; };
+		B7A80760EF7DEAC28632AE2D /* Relateo/Views/Add/AddSourceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF76AEB516743CA41EDDD4CC /* Relateo/Views/Add/AddSourceView.swift */; };
+		B87B9DF3F6DC6749CCCB8D57 /* UI/RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79CE4C24C920977156FB8D93 /* UI/RootTabView.swift */; };
+		BBF3ADE44E7D4B4A86C232EF /* Services/Permissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D832BFDF025EC2B85CB52FF /* Services/Permissions.swift */; };
+		BCB2FEB569CFFBC75F94C0A0 /* Photo/ViewModels/PersonClusterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C779FD15FB1499752A0DB9 /* Photo/ViewModels/PersonClusterViewModel.swift */; };
+		BCB5940D2EDFD8160FAC509F /* Agent/Tools/LocationTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F55B3CD226F055C93E8CC51 /* Agent/Tools/LocationTool.swift */; };
+		BD49790419E5FABC52C68911 /* Intents/NewChatIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71AA0133E7F462FD8D5B6E1E /* Intents/NewChatIntent.swift */; };
+		BF429E0CBBD1A5807C5E9264 /* AgentToolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C2832BDE7F31C710E3A418 /* AgentToolTests.swift */; };
+		C0C21FD66974D6664BF2A7C3 /* Photo/ViewModels/PhotoDetailAnalysisViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CBACEED2935C2A75E12F37 /* Photo/ViewModels/PhotoDetailAnalysisViewModel.swift */; };
+		C18CE7938424938DDB939F2F /* UI/Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 993FD52FE46E0EFD08D1FC97 /* UI/Theme.swift */; };
+		C1C62725FB90F94CCD279A1B /* Photo/View/AnalysisDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A6740B4712C1EF55CB6714 /* Photo/View/AnalysisDetailView.swift */; };
+		C21730654B355717567F74FD /* Relateo/Views/Components/LoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E02304E6A503605BA3439B6 /* Relateo/Views/Components/LoadingOverlay.swift */; };
+		C282360C442F2A50B9E23123 /* UI/ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AF3A25F7D6CB06D61B01C74 /* UI/ChatView.swift */; };
+		C3292AD95D58089D85FB7DD0 /* Relateo/Services/AI/AITypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DC8CEFD3823E79D13B6688A /* Relateo/Services/AI/AITypes.swift */; };
+		C3D4EF11FB95EC4AB7E34BAF /* App/AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD5DF41917C69A2CEEA150C /* App/AppEnvironment.swift */; };
+		C4117D764F5D015E18D603FA /* Agent/IntentParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2DC00F953A9E9C0663C7D63 /* Agent/IntentParser.swift */; };
+		C44A5CE88C0C34214997C45A /* Photo/ML/CoreMLSceneClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C08AEF2CCA0ED4FBE9D64FC /* Photo/ML/CoreMLSceneClassifier.swift */; };
+		C5B6D8FB49831925F6D8A6DD /* Intents/AgentShortcutsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE686A99B2AE8DF01D85BAEC /* Intents/AgentShortcutsProvider.swift */; };
+		C6E4372950135CDD0CEF7A6A /* Photo/Persistence/Repositories/AnalysisProgressRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20F1007D0D32289D069CBE22 /* Photo/Persistence/Repositories/AnalysisProgressRepository.swift */; };
+		C85F7588A4A8837F012CB55A /* Relateo/ViewModels/PersonLibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6146D030216F2EFDE7250B /* Relateo/ViewModels/PersonLibraryViewModel.swift */; };
+		CEE95BFC968F4FF3818B980E /* Relateo/Utilities/Errors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D2917422784E1C779F9581 /* Relateo/Utilities/Errors.swift */; };
+		CFBCF873E2F44039B87DE26E /* Relateo/Services/OCR/OCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04245C06A5A169FB06D174B3 /* Relateo/Services/OCR/OCRService.swift */; };
+		CFBD2F4EEA098EF9C0F9A431 /* UI/GlassPillStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADE159CBF2133004F4247B67 /* UI/GlassPillStyle.swift */; };
+		D1BFB9A70B77F22579398D47 /* Relateo/Services/Permissions/PermissionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335DDD1139FAB1864D8407AB /* Relateo/Services/Permissions/PermissionService.swift */; };
+		D21EDA437CF71CFA0703205F /* Relateo/ViewModels/PersonDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E99BB390BBFE7F56D5645F86 /* Relateo/ViewModels/PersonDetailViewModel.swift */; };
+		D2468D91EDBE9E8A0DFC450E /* Relateo/Views/Library/PersonLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0383F4EA9E034E4C26E03C /* Relateo/Views/Library/PersonLibraryView.swift */; };
+		D280ABAD8089E9696C62E69C /* Relateo/Services/AI/AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE87E20FFBF6C99CF55BC59 /* Relateo/Services/AI/AIService.swift */; };
+		D629794334F50B8E7A665FBC /* Photo/Controller/PhotoLibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A452B05E6E8BFF8576128787 /* Photo/Controller/PhotoLibraryManager.swift */; };
+		D79B1DF95869E08CCD373283 /* Photo/ML/MBFFaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D1006C0385D8F9A57E11985 /* Photo/ML/MBFFaceRecognizer.swift */; };
+		D88257D6817FA25BACE63F7C /* Services/PhotoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A310A4D1E8C334B82D730BAC /* Services/PhotoService.swift */; };
+		DA20807DDD8AA45A13208F48 /* Photo/Model/PhotoManager.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 3C2F84E4002E02A0474F2B85 /* Photo/Model/PhotoManager.xcdatamodeld */; };
+		DBEAF7A9978B14D24232079D /* Photo/View/PersonClusterDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49A333136D2A71B64AB47E7 /* Photo/View/PersonClusterDetailView.swift */; };
+		DC930BB1C4F7F97468A98D3A /* Model/MockModelEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C098EE3BF188184C4B06CFD /* Model/MockModelEngine.swift */; };
+		DCECF568D9C0C1912126BE5E /* Relateo/Design/Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07400D8C6CBC3E5CA42C883A /* Relateo/Design/Haptics.swift */; };
+		DEC23D92F301352F4D2E055E /* Photo/ML/VisionFaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA274EE9C0656BFF390E25E1 /* Photo/ML/VisionFaceRecognizer.swift */; };
+		DF4CBFF4EDDF57E9C092DFD5 /* Relateo/Views/Library/PersonGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89AA72D245DE23602BEB916A /* Relateo/Views/Library/PersonGridView.swift */; };
+		DF5B55B991A11CCFE29F4D94 /* IntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4CD7D36F882544B0B5CFF4E /* IntentTests.swift */; };
+		DFB02DB17FC7C610D940BD21 /* UI/DownloadedModelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2304161D3AF6715C94C3CA12 /* UI/DownloadedModelsView.swift */; };
+		E2365E9B662F4BA5813C4D0C /* Photo/ML/CLIPVocab/clip_vocab.json in Resources */ = {isa = PBXBuildFile; fileRef = A0E43C0DD027B7FDD951081E /* Photo/ML/CLIPVocab/clip_vocab.json */; };
+		E3BD59261E46EF189CEE652E /* Relateo/Views/Detail/PersonHomeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F3F46536FED7F42F4A8BFC /* Relateo/Views/Detail/PersonHomeDetailView.swift */; };
+		E50036C0919545F40B97FE58 /* Relateo/Models/SourceMeta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14C4F586396FAC8F5176C66E /* Relateo/Models/SourceMeta.swift */; };
+		EB3443A680E7048B81796BAE /* Photo/View/PersonClusterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 996F9683C93CADD06E507EA0 /* Photo/View/PersonClusterView.swift */; };
+		ED62D246F16F0E9E528CDDB6 /* ModelDownloadManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A612B7D9804135767FFEA7 /* ModelDownloadManagerTests.swift */; };
+		ED9A31D8A54764A8E170B0E3 /* Photo/View/SceneCategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF90CB1ED20512732F8BC827 /* Photo/View/SceneCategoryView.swift */; };
+		F31A721648C037E40E498AAA /* Services/VisionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89E383E2FA50F5F46738E8D4 /* Services/VisionService.swift */; };
+		F556E196AC657D51E3A1DE85 /* Photo/Analysis/AnalysisScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29DCD4ABB53C9DA487DE571B /* Photo/Analysis/AnalysisScheduler.swift */; };
+		F8586B81DC86CA0E65CB088B /* Photo/Model/CoreDataClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26681513F582684209EBC03D /* Photo/Model/CoreDataClasses.swift */; };
+		FA8621FBC224B7E120FBD5E3 /* ModelCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6081530F4955580E6B3D387 /* ModelCatalogTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F1981E74AB3786725C5F3BF1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B1402820E55A6D9A95B2855D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 97E2F062F4CAED60377FCD83;
+			remoteInfo = iPhoneAgent;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01F1AE83FC8B715C134049C9 /* Photo/ML/CLIPVocab/clip_merges.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Photo/ML/CLIPVocab/clip_merges.txt; sourceTree = "<group>"; };
+		0240457C9473DA4F2C490685 /* Relateo/ViewModels/WeChatOCRViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/ViewModels/WeChatOCRViewModel.swift; sourceTree = "<group>"; };
+		03DAF791FA555C87089B46AD /* Model/ModelTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/ModelTypes.swift; sourceTree = "<group>"; };
+		03F3F46536FED7F42F4A8BFC /* Relateo/Views/Detail/PersonHomeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Detail/PersonHomeDetailView.swift; sourceTree = "<group>"; };
+		04245C06A5A169FB06D174B3 /* Relateo/Services/OCR/OCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/OCR/OCRService.swift; sourceTree = "<group>"; };
+		055588B6C275DF5E05C3EF52 /* Photo/ML/MobileCLIP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/MobileCLIP.swift; sourceTree = "<group>"; };
+		05A612B7D9804135767FFEA7 /* ModelDownloadManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelDownloadManagerTests.swift; sourceTree = "<group>"; };
+		06403EF93EB6A2FED7C6EFA0 /* HealthServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthServiceTests.swift; sourceTree = "<group>"; };
+		07400D8C6CBC3E5CA42C883A /* Relateo/Design/Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Design/Haptics.swift; sourceTree = "<group>"; };
+		0989D452CC15EDE8DDBA7BFC /* Relateo/Models/Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Models/Enums.swift; sourceTree = "<group>"; };
+		0AEDDF695AC5FF186351C24C /* Model/LocalModelEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/LocalModelEngine.swift; sourceTree = "<group>"; };
+		0C260D12E81DB0878F4E9045 /* Photo/ML/FeatureExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/FeatureExtractor.swift; sourceTree = "<group>"; };
+		0CC6F74193D86420B48BC51D /* Relateo/Utilities/ImageUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Utilities/ImageUtils.swift; sourceTree = "<group>"; };
+		0CDDE74413EFB98051D0A1FA /* Agent/Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/Message.swift; sourceTree = "<group>"; };
+		0E6146D030216F2EFDE7250B /* Relateo/ViewModels/PersonLibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/ViewModels/PersonLibraryViewModel.swift; sourceTree = "<group>"; };
+		0EA999D33D72E96794D365F2 /* Photo/Clustering/PerceptualHash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Clustering/PerceptualHash.swift; sourceTree = "<group>"; };
+		0F265FBD9EF42EC0114F4E79 /* Relateo/Design/ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Design/ViewModifiers.swift; sourceTree = "<group>"; };
+		0FD5DF41917C69A2CEEA150C /* App/AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/AppEnvironment.swift; sourceTree = "<group>"; };
+		117D041E7844AB0D7A0F1DD4 /* Intents/IntentModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/IntentModels.swift; sourceTree = "<group>"; };
+		121A670917AD77E16383D711 /* Relateo/Views/Add/WeChatOCRImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/WeChatOCRImportView.swift; sourceTree = "<group>"; };
+		14C4F586396FAC8F5176C66E /* Relateo/Models/SourceMeta.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Models/SourceMeta.swift; sourceTree = "<group>"; };
+		168C80C4E8C4D8E5A1B352DC /* Relateo/Views/Add/PhotoImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/PhotoImportView.swift; sourceTree = "<group>"; };
+		16B7A7953DED8E5C2B899707 /* Relateo/Features/RelationshipGraph/RelationshipGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Features/RelationshipGraph/RelationshipGraphView.swift; sourceTree = "<group>"; };
+		18E3C0A261A755965E8E8A89 /* Relateo/Models/Person.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Models/Person.swift; sourceTree = "<group>"; };
+		195BBB2A377EB1BAC8D5781E /* Photo/App/AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/App/AppSettings.swift; sourceTree = "<group>"; };
+		19A13F353809ABEB033D4DFC /* Photo/App/SemanticSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/App/SemanticSearchService.swift; sourceTree = "<group>"; };
+		20F1007D0D32289D069CBE22 /* Photo/Persistence/Repositories/AnalysisProgressRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Persistence/Repositories/AnalysisProgressRepository.swift; sourceTree = "<group>"; };
+		21EBFD47F255D018E5FEC918 /* Intents/AskAgentIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/AskAgentIntent.swift; sourceTree = "<group>"; };
+		2304161D3AF6715C94C3CA12 /* UI/DownloadedModelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/DownloadedModelsView.swift; sourceTree = "<group>"; };
+		237D4CF80F539A981B2ED721 /* Photo/View/SemanticSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/SemanticSearchView.swift; sourceTree = "<group>"; };
+		26681513F582684209EBC03D /* Photo/Model/CoreDataClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Model/CoreDataClasses.swift; sourceTree = "<group>"; };
+		29DCD4ABB53C9DA487DE571B /* Photo/Analysis/AnalysisScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Analysis/AnalysisScheduler.swift; sourceTree = "<group>"; };
+		2A0CF9F037348D5F82514986 /* UI/SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/SettingsView.swift; sourceTree = "<group>"; };
+		2A8B0D6E2E9EA54FD0EBE0D0 /* Relateo/Models/PersonMoment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Models/PersonMoment.swift; sourceTree = "<group>"; };
+		2C3C97443C59AE48E0EF6590 /* UI/SettingsHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/SettingsHomeView.swift; sourceTree = "<group>"; };
+		335DDD1139FAB1864D8407AB /* Relateo/Services/Permissions/PermissionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/Permissions/PermissionService.swift; sourceTree = "<group>"; };
+		3684A86670D14B2170519293 /* Relateo/Design/FullScreenContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Design/FullScreenContainer.swift; sourceTree = "<group>"; };
+		3693930BCAB2BBD5E67E4F85 /* Photo/App/BackgroundTaskConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/App/BackgroundTaskConfig.swift; sourceTree = "<group>"; };
+		36C7F36D7F33850218C6B430 /* Relateo/Services/OCR/LocalOCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/OCR/LocalOCRService.swift; sourceTree = "<group>"; };
+		375AADD238C89B3E1447F36F /* Photo/ML/CoreMLFaceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/CoreMLFaceRecognizer.swift; sourceTree = "<group>"; };
+		38501E5AB20D88A6361B9E12 /* Photo/Persistence/Repositories/PhotoAnalysisRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Persistence/Repositories/PhotoAnalysisRepository.swift; sourceTree = "<group>"; };
+		3A8D81514AF737A2D834C82C /* ChatManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatManagerTests.swift; sourceTree = "<group>"; };
+		3BA58D7AD79BF95E8C238513 /* Photo/Analysis/BackgroundAnalysisScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Analysis/BackgroundAnalysisScheduler.swift; sourceTree = "<group>"; };
+		3C2F84E4002E02A0474F2B85 /* Photo/Model/PhotoManager.xcdatamodeld */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodeld; path = Photo/Model/PhotoManager.xcdatamodeld; sourceTree = "<group>"; };
+		3C76AF84E1145417408C9180 /* Relateo/App/RelateoEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/App/RelateoEnvironment.swift; sourceTree = "<group>"; };
+		3D7DE3E1E9F0CE2FF16FCBB0 /* Relateo/Views/Detail/PersonEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Detail/PersonEditView.swift; sourceTree = "<group>"; };
+		3E35F60230230B425AAA873C /* Relateo/Services/FaceCluster/Clustering.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/FaceCluster/Clustering.swift; sourceTree = "<group>"; };
+		3E578812D74AD1E31707012A /* Relateo/Views/Library/TagFilterBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/TagFilterBar.swift; sourceTree = "<group>"; };
+		3EE87E20FFBF6C99CF55BC59 /* Relateo/Services/AI/AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/AI/AIService.swift; sourceTree = "<group>"; };
+		4143A14E21C5C4664C975BE5 /* UI/ConversationListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ConversationListView.swift; sourceTree = "<group>"; };
+		414ADDE30AC7D5FEA65569AF /* Agent/Tools/PhotoTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/Tools/PhotoTool.swift; sourceTree = "<group>"; };
+		414B1C842C3733BB6723D9BA /* Photo/App/AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/App/AppContainer.swift; sourceTree = "<group>"; };
+		4397A805BB29310C8DBFB21A /* Photo/ML/CLIPSceneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/CLIPSceneClassifier.swift; sourceTree = "<group>"; };
+		459A9974DF062B32C18DDDEA /* Relateo/Design/Tokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Design/Tokens.swift; sourceTree = "<group>"; };
+		47BCDC9E408D505FC65C9E8A /* Photo/Model/PhotoModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Model/PhotoModels.swift; sourceTree = "<group>"; };
+		497B2A7BDA1357E7C27F39AD /* Model/ModelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/ModelManager.swift; sourceTree = "<group>"; };
+		49C3B5B903CD1F4DAE9ADCE2 /* Agent/ChatManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/ChatManager.swift; sourceTree = "<group>"; };
+		4ACD3C79EF73A49535608455 /* UI/ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ContentView.swift; sourceTree = "<group>"; };
+		4E02304E6A503605BA3439B6 /* Relateo/Views/Components/LoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Components/LoadingOverlay.swift; sourceTree = "<group>"; };
+		4E4D8BAC42DBC32D4B039861 /* Photo/View/AnalysisProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/AnalysisProgressView.swift; sourceTree = "<group>"; };
+		4EEFBE4EE902E42D846C71C0 /* Resources/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Resources/Assets.xcassets; sourceTree = "<group>"; };
+		4F4B26999254E746786FB00B /* Photo/ML/CLIPTokenizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/CLIPTokenizer.swift; sourceTree = "<group>"; };
+		4F55B3CD226F055C93E8CC51 /* Agent/Tools/LocationTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/Tools/LocationTool.swift; sourceTree = "<group>"; };
+		4F783129E120AA769BACBEB4 /* Intents/AnalyzeHealthIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/AnalyzeHealthIntent.swift; sourceTree = "<group>"; };
+		524DFD4DB77B1F83A3D7D8F1 /* Relateo/Views/Library/PersonHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonHomeView.swift; sourceTree = "<group>"; };
+		53079920D0704F17CF3A3106 /* iPhoneAgentApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPhoneAgentApp.swift; sourceTree = "<group>"; };
+		54D32AD69C21817E381A3B4E /* Relateo/Services/FaceCluster/LocalFaceClusterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/FaceCluster/LocalFaceClusterService.swift; sourceTree = "<group>"; };
+		57932F90310AB24A8CC79188 /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; path = Photo/ML/MLModels/mobileclip_s0_image.mlpackage; sourceTree = "<group>"; };
+		5B1BACFAF1D8F54019D12D52 /* Resources/iPhoneAgent.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Resources/iPhoneAgent.entitlements; sourceTree = "<group>"; };
+		5C08AEF2CCA0ED4FBE9D64FC /* Photo/ML/CoreMLSceneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/CoreMLSceneClassifier.swift; sourceTree = "<group>"; };
+		5C098EE3BF188184C4B06CFD /* Model/MockModelEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/MockModelEngine.swift; sourceTree = "<group>"; };
+		5DC8CEFD3823E79D13B6688A /* Relateo/Services/AI/AITypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/AI/AITypes.swift; sourceTree = "<group>"; };
+		5DDD57EA722F2ED0486A5410 /* Photo/Persistence/PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Persistence/PersistenceController.swift; sourceTree = "<group>"; };
+		5E53FC5308F67025D535DC61 /* Photo/ViewModels/AnalysisProgressViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ViewModels/AnalysisProgressViewModel.swift; sourceTree = "<group>"; };
+		6020342309F50FA22619BDD2 /* AgentError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentError.swift; sourceTree = "<group>"; };
+		60CA0A3C1297F21989AE2CE9 /* Photo/Persistence/Repositories/DuplicateRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Persistence/Repositories/DuplicateRepository.swift; sourceTree = "<group>"; };
+		632132210F0606F7E83D391C /* Model/GemmaMLXEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/GemmaMLXEngine.swift; sourceTree = "<group>"; };
+		67A77FA8FDC1E189E3EE3ED7 /* iPhoneAgentTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iPhoneAgentTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		67E1751F78D5AEE9DF407D63 /* Relateo/Views/Detail/TagEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Detail/TagEditorView.swift; sourceTree = "<group>"; };
+		68FFDE9B9F93234636576AD6 /* Model/RemoteAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/RemoteAPIClient.swift; sourceTree = "<group>"; };
+		6B82B1F73AB472FB6CB14ECD /* Photo/ML/MLModels/w600k_mbf.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; path = Photo/ML/MLModels/w600k_mbf.mlpackage; sourceTree = "<group>"; };
+		6BA06D23F3E360B83AAD5161 /* Photo/ML/HeuristicSceneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/HeuristicSceneClassifier.swift; sourceTree = "<group>"; };
+		6D832BFDF025EC2B85CB52FF /* Services/Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Permissions.swift; sourceTree = "<group>"; };
+		6EC674DF87F6991685A62BFD /* Relateo/Views/Library/PersonRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonRowView.swift; sourceTree = "<group>"; };
+		711D926BDCB803D5F84A023D /* Photo/ML/CLIPQueryTranslator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/CLIPQueryTranslator.swift; sourceTree = "<group>"; };
+		71AA0133E7F462FD8D5B6E1E /* Intents/NewChatIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/NewChatIntent.swift; sourceTree = "<group>"; };
+		71C844959BD954B99F12DB75 /* UI/Components/MessageBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Components/MessageBubble.swift; sourceTree = "<group>"; };
+		749B22D537128D1E54C1EB3E /* UI/ModelCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ModelCatalogView.swift; sourceTree = "<group>"; };
+		75488A9DC826AC64D33C054D /* Photo/View/PhotoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/PhotoDetailView.swift; sourceTree = "<group>"; };
+		75667C056180CA5EA835A604 /* Photo/ViewModels/SceneTagViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ViewModels/SceneTagViewModel.swift; sourceTree = "<group>"; };
+		76A6740B4712C1EF55CB6714 /* Photo/View/AnalysisDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/AnalysisDetailView.swift; sourceTree = "<group>"; };
+		76C779FD15FB1499752A0DB9 /* Photo/ViewModels/PersonClusterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ViewModels/PersonClusterViewModel.swift; sourceTree = "<group>"; };
+		774BA4E93BEAE020975D21FA /* Relateo/Views/Add/AIAnalysisImporterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/AIAnalysisImporterView.swift; sourceTree = "<group>"; };
+		7846F38DAFD662C229F39FD1 /* Photo/ML/SceneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/SceneClassifier.swift; sourceTree = "<group>"; };
+		78D2917422784E1C779F9581 /* Relateo/Utilities/Errors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Utilities/Errors.swift; sourceTree = "<group>"; };
+		79CE4C24C920977156FB8D93 /* UI/RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/RootTabView.swift; sourceTree = "<group>"; };
+		7AF3A25F7D6CB06D61B01C74 /* UI/ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ChatView.swift; sourceTree = "<group>"; };
+		7DF2CD8914AADCFC56731BC1 /* Relateo/Design/SkeletonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Design/SkeletonView.swift; sourceTree = "<group>"; };
+		8311EB15FD9556EC069C98F8 /* Photo/View/MergeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/MergeSheet.swift; sourceTree = "<group>"; };
+		856645E315B3203A571C5106 /* Agent/AgentSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/AgentSession.swift; sourceTree = "<group>"; };
+		86D3EFF35E991E2AD845CDE1 /* Relateo/Views/Add/PhotoClusterResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/PhotoClusterResultView.swift; sourceTree = "<group>"; };
+		883E133DA18E53C8C6E91704 /* Photo/ViewModels/SemanticSearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ViewModels/SemanticSearchViewModel.swift; sourceTree = "<group>"; };
+		88E7A1CBB89FD8EE2CF3840F /* Intents/AgentIntentHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/AgentIntentHelpers.swift; sourceTree = "<group>"; };
+		89AA72D245DE23602BEB916A /* Relateo/Views/Library/PersonGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonGridView.swift; sourceTree = "<group>"; };
+		89E383E2FA50F5F46738E8D4 /* Services/VisionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VisionService.swift; sourceTree = "<group>"; };
+		8D1006C0385D8F9A57E11985 /* Photo/ML/MBFFaceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/MBFFaceRecognizer.swift; sourceTree = "<group>"; };
+		937DDCF04BE092A97CED06FC /* Photo/View/EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/EmptyStateView.swift; sourceTree = "<group>"; };
+		93EBB109810307069B7484E2 /* Photo/Clustering/SimilarityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Clustering/SimilarityDetector.swift; sourceTree = "<group>"; };
+		94BBEBDBE3070037ACD4356F /* Intents/FindPhotoIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/FindPhotoIntent.swift; sourceTree = "<group>"; };
+		95F68020DDB6380535BBC5B8 /* Photo/View/PhotoHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/PhotoHomeView.swift; sourceTree = "<group>"; };
+		974D80CDFD32C85727B18941 /* Photo/Persistence/Repositories/SceneTagRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Persistence/Repositories/SceneTagRepository.swift; sourceTree = "<group>"; };
+		97D3330194C0371571B9FB64 /* PhotoServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoServiceTests.swift; sourceTree = "<group>"; };
+		98A0031FB1B6B2A8A9F842DC /* Relateo/Services/OCR/WeChatScreenshotParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/OCR/WeChatScreenshotParser.swift; sourceTree = "<group>"; };
+		993FD52FE46E0EFD08D1FC97 /* UI/Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Theme.swift; sourceTree = "<group>"; };
+		996F9683C93CADD06E507EA0 /* Photo/View/PersonClusterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/PersonClusterView.swift; sourceTree = "<group>"; };
+		9BA377E38297278519952D13 /* UI/Components/MarkdownText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Components/MarkdownText.swift; sourceTree = "<group>"; };
+		9FEDD26E5C3CE5042CD1C860 /* iPhoneAgent.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iPhoneAgent.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0E43C0DD027B7FDD951081E /* Photo/ML/CLIPVocab/clip_vocab.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Photo/ML/CLIPVocab/clip_vocab.json; sourceTree = "<group>"; };
+		A25742491C03F31F35567FBB /* Relateo/Views/Components/AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Components/AvatarView.swift; sourceTree = "<group>"; };
+		A310A4D1E8C334B82D730BAC /* Services/PhotoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/PhotoService.swift; sourceTree = "<group>"; };
+		A39EC1C67CD328FEA1D7D6A7 /* Photo/ML/Embedding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/Embedding.swift; sourceTree = "<group>"; };
+		A452B05E6E8BFF8576128787 /* Photo/Controller/PhotoLibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Controller/PhotoLibraryManager.swift; sourceTree = "<group>"; };
+		A78E9D14F6B52CA64D1B5389 /* Model/ModelDownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/ModelDownloadManager.swift; sourceTree = "<group>"; };
+		A7F0FF2BFFF62CCA97D1B605 /* ModelEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelEngineTests.swift; sourceTree = "<group>"; };
+		A88948BB0A8A7E18F208823C /* Photo/Clustering/FaceClusterer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Clustering/FaceClusterer.swift; sourceTree = "<group>"; };
+		A8CBACEED2935C2A75E12F37 /* Photo/ViewModels/PhotoDetailAnalysisViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ViewModels/PhotoDetailAnalysisViewModel.swift; sourceTree = "<group>"; };
+		AC65354F915B2ACE00726946 /* Relateo/ViewModels/PhotoImportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/ViewModels/PhotoImportViewModel.swift; sourceTree = "<group>"; };
+		AD3D5B697FE24C944236D7FE /* Photo/View/DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/DesignSystem.swift; sourceTree = "<group>"; };
+		ADE159CBF2133004F4247B67 /* UI/GlassPillStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/GlassPillStyle.swift; sourceTree = "<group>"; };
+		AFAEBE9DB42CD7D9B5A910A9 /* Model/ModelPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/ModelPersistence.swift; sourceTree = "<group>"; };
+		AFD7F6D412717785BC1F52F8 /* Relateo/Features/RelationshipGraph/ForceDirectedLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Features/RelationshipGraph/ForceDirectedLayout.swift; sourceTree = "<group>"; };
+		B153581907BB1A2CB2042AF7 /* Photo/Model/AnalysisModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Model/AnalysisModels.swift; sourceTree = "<group>"; };
+		B25F2DBABF964B5E57D423DD /* Model/ModelCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/ModelCatalog.swift; sourceTree = "<group>"; };
+		B2958AA5A58D4F8C1E2F6F47 /* Photo/View/PhotoGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/PhotoGridView.swift; sourceTree = "<group>"; };
+		B3AC3B7A22A04251AD7170A7 /* Agent/AgentIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/AgentIntent.swift; sourceTree = "<group>"; };
+		B4D9193810325758FDEFF154 /* Services/LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/LocationService.swift; sourceTree = "<group>"; };
+		B4EAD832B20C5C83B132CEB4 /* UI/PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/PermissionsView.swift; sourceTree = "<group>"; };
+		B7166538FC1D0A9D9098F171 /* Relateo/Views/Detail/PersonDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Detail/PersonDetailView.swift; sourceTree = "<group>"; };
+		B90357D7774C89C324D52BF4 /* Relateo/Design/RelateoDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Design/RelateoDesignSystem.swift; sourceTree = "<group>"; };
+		BCF1D65A6FFF031B47DFE3BA /* Photo/View/AlbumListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/AlbumListView.swift; sourceTree = "<group>"; };
+		BE49D59558277250C3411FD5 /* Photo/ML/FaceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/FaceRecognizer.swift; sourceTree = "<group>"; };
+		BE686A99B2AE8DF01D85BAEC /* Intents/AgentShortcutsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/AgentShortcutsProvider.swift; sourceTree = "<group>"; };
+		C45FA1DD3A9C8A160A93DE24 /* UI/Components/ComposerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Components/ComposerBar.swift; sourceTree = "<group>"; };
+		C4EAAB23471F125F0F42E638 /* Relateo/Views/Detail/ImageGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Detail/ImageGalleryView.swift; sourceTree = "<group>"; };
+		C5B2F8A5652107CE4C84A201 /* Photo/ML/CLIPSceneTags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/CLIPSceneTags.swift; sourceTree = "<group>"; };
+		C6081530F4955580E6B3D387 /* ModelCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelCatalogTests.swift; sourceTree = "<group>"; };
+		C9B6FAA4DBA94478B9379207 /* Relateo/Views/Add/ManualPersonAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/ManualPersonAddView.swift; sourceTree = "<group>"; };
+		CB6E27C75A6AE71F0D318CD9 /* Agent/Tools/HealthTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/Tools/HealthTool.swift; sourceTree = "<group>"; };
+		CC4446C6BDB54523C1CF70F3 /* Photo/Persistence/Repositories/PersonClusterRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Persistence/Repositories/PersonClusterRepository.swift; sourceTree = "<group>"; };
+		CCE768FB1C1C50C5D70F2C06 /* Services/HealthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/HealthService.swift; sourceTree = "<group>"; };
+		CF90CB1ED20512732F8BC827 /* Photo/View/SceneCategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/SceneCategoryView.swift; sourceTree = "<group>"; };
+		D5590BE2F94F825FBA1DB465 /* Photo/ML/FaceAligner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/FaceAligner.swift; sourceTree = "<group>"; };
+		D66BE81E632581192E5469FE /* Photo/View/DuplicateCleanupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/DuplicateCleanupView.swift; sourceTree = "<group>"; };
+		D8350045703CC3F5CE89FF56 /* Relateo/Views/Add/ContactsImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/ContactsImportView.swift; sourceTree = "<group>"; };
+		D89FD6ABE826D8BA26879FB3 /* Relateo/Models/Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Models/Tag.swift; sourceTree = "<group>"; };
+		DA8B9E8A2F4F081787735C23 /* Photo/ViewModels/DuplicateCleanupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ViewModels/DuplicateCleanupViewModel.swift; sourceTree = "<group>"; };
+		DB0383F4EA9E034E4C26E03C /* Relateo/Views/Library/PersonLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonLibraryView.swift; sourceTree = "<group>"; };
+		DBBD9190DF6AF03FA3051FA0 /* Relateo/Views/Components/PermissionDeniedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Components/PermissionDeniedView.swift; sourceTree = "<group>"; };
+		DC892EE8C04BF1A615560743 /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; path = Photo/ML/MLModels/mobileclip_s0_text.mlpackage; sourceTree = "<group>"; };
+		DD3EC0265B45526D21B419AB /* Photo/Clustering/FaceClusteringConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Clustering/FaceClusteringConfig.swift; sourceTree = "<group>"; };
+		DDDE93BED4D33A762195BF62 /* Relateo/Utilities/Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Utilities/Extensions.swift; sourceTree = "<group>"; };
+		DF1AD491A4230997F64A0ED6 /* Relateo/Views/Library/PersonSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonSearchView.swift; sourceTree = "<group>"; };
+		DFA94783A1496352227D2CBC /* Photo/Clustering/FaceClusteringAlgorithm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Clustering/FaceClusteringAlgorithm.swift; sourceTree = "<group>"; };
+		E1D20CCAAD873AEEC543E25C /* Photo/View/TagBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/TagBadge.swift; sourceTree = "<group>"; };
+		E2DC00F953A9E9C0663C7D63 /* Agent/IntentParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/IntentParser.swift; sourceTree = "<group>"; };
+		E2E98171514F98CF8AE3A680 /* Relateo/Services/FaceCluster/FaceClusterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/FaceCluster/FaceClusterService.swift; sourceTree = "<group>"; };
+		E49A333136D2A71B64AB47E7 /* Photo/View/PersonClusterDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/PersonClusterDetailView.swift; sourceTree = "<group>"; };
+		E504566787DD1CBECB7AFB66 /* Agent/ConversationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/ConversationStore.swift; sourceTree = "<group>"; };
+		E5EFC199C87057175CAA2A6A /* Model/AppleOnDeviceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/AppleOnDeviceEngine.swift; sourceTree = "<group>"; };
+		E99BB390BBFE7F56D5645F86 /* Relateo/ViewModels/PersonDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/ViewModels/PersonDetailViewModel.swift; sourceTree = "<group>"; };
+		EA274EE9C0656BFF390E25E1 /* Photo/ML/VisionFaceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/VisionFaceRecognizer.swift; sourceTree = "<group>"; };
+		EB89644219E3C9F293236EB5 /* Relateo/Services/AI/LocalAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/AI/LocalAIService.swift; sourceTree = "<group>"; };
+		EC4436AEC18656C5D9C7CDDA /* Agent/ToolDispatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/ToolDispatcher.swift; sourceTree = "<group>"; };
+		EDC905FBB24F396FDF88055C /* Photo/Analysis/AnalysisPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Analysis/AnalysisPipeline.swift; sourceTree = "<group>"; };
+		EE6508232D2A2A95F8FCBDCA /* Photo/Analysis/AnalysisOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Analysis/AnalysisOperation.swift; sourceTree = "<group>"; };
+		EED2B35A7BC151D19C3D748F /* ModelManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelManagerTests.swift; sourceTree = "<group>"; };
+		EF07BAF518AE0E7124AE0029 /* UI/Components/ToolCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Components/ToolCallView.swift; sourceTree = "<group>"; };
+		EF76AEB516743CA41EDDD4CC /* Relateo/Views/Add/AddSourceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/AddSourceView.swift; sourceTree = "<group>"; };
+		F0E09FF15E9CA331F02007E2 /* Photo/Clustering/SceneGrouper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Clustering/SceneGrouper.swift; sourceTree = "<group>"; };
+		F1709D5688C18BA269042F3E /* Relateo/Models/PersonImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Models/PersonImage.swift; sourceTree = "<group>"; };
+		F3C841841C2367A6142ECB10 /* UI/ModelDownloadRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ModelDownloadRow.swift; sourceTree = "<group>"; };
+		F4CD7D36F882544B0B5CFF4E /* IntentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentTests.swift; sourceTree = "<group>"; };
+		F687DFB477AF97BD4B015A01 /* Relateo/App/Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/App/Route.swift; sourceTree = "<group>"; };
+		F7BF5A61992EE4A73AC9EE0B /* Relateo/Services/Contacts/ContactsImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/Contacts/ContactsImportService.swift; sourceTree = "<group>"; };
+		F7C2832BDE7F31C710E3A418 /* AgentToolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentToolTests.swift; sourceTree = "<group>"; };
+		F830FBCF336DBA4BC4098722 /* Photo/ML/MLModelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/MLModelProvider.swift; sourceTree = "<group>"; };
+		F8A4A2F8230B6C231C8B58DC /* Relateo/ViewModels/ContactsImportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/ViewModels/ContactsImportViewModel.swift; sourceTree = "<group>"; };
+		F91F043BAB686652EFC9278C /* Resources/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Resources/Info.plist; sourceTree = "<group>"; };
+		F944251659C17F1737D6C706 /* Photo/View/SceneAlbumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/SceneAlbumView.swift; sourceTree = "<group>"; };
+		FDDD70D78619A108EB89ACFF /* Mocks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mocks.swift; sourceTree = "<group>"; };
+		FDFA9E3D4043928C78B60718 /* Photo/ML/VisionFeatureExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/VisionFeatureExtractor.swift; sourceTree = "<group>"; };
+		FEA5E1DD83885853C16CDF2D /* Relateo/Services/Contacts/LocalContactsImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/Contacts/LocalContactsImportService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2D3446C63F9EEB9172CAE05B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = ( );
+			files = (
+				A8A61D64303E8B1700BD8193 /* Tokenizers in Frameworks */,
+				A8A61D63303E8B1700BD8193 /* MLXVLM in Frameworks */,
+				A8A61D62303E8B1700BD8193 /* MLXLMCommon in Frameworks */,
+				A8A61D61303E8B1700BD8193 /* MLXLLM in Frameworks */,
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		CC40A40B1A5630AD4E7C4B11 = {
-			isa = "PBXFrameworksBuildPhase";
+		CC40A40B1A5630AD4E7C4B11 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = ( );
+			files = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2DD93B9C37D7EC314550AEE7 /* iPhoneAgent */ = {
+			isa = PBXGroup;
+			children = (
+				B3AC3B7A22A04251AD7170A7 /* Agent/AgentIntent.swift */,
+				856645E315B3203A571C5106 /* Agent/AgentSession.swift */,
+				49C3B5B903CD1F4DAE9ADCE2 /* Agent/ChatManager.swift */,
+				E504566787DD1CBECB7AFB66 /* Agent/ConversationStore.swift */,
+				E2DC00F953A9E9C0663C7D63 /* Agent/IntentParser.swift */,
+				0CDDE74413EFB98051D0A1FA /* Agent/Message.swift */,
+				EC4436AEC18656C5D9C7CDDA /* Agent/ToolDispatcher.swift */,
+				CB6E27C75A6AE71F0D318CD9 /* Agent/Tools/HealthTool.swift */,
+				4F55B3CD226F055C93E8CC51 /* Agent/Tools/LocationTool.swift */,
+				414ADDE30AC7D5FEA65569AF /* Agent/Tools/PhotoTool.swift */,
+				6020342309F50FA22619BDD2 /* AgentError.swift */,
+				0FD5DF41917C69A2CEEA150C /* App/AppEnvironment.swift */,
+				88E7A1CBB89FD8EE2CF3840F /* Intents/AgentIntentHelpers.swift */,
+				BE686A99B2AE8DF01D85BAEC /* Intents/AgentShortcutsProvider.swift */,
+				4F783129E120AA769BACBEB4 /* Intents/AnalyzeHealthIntent.swift */,
+				21EBFD47F255D018E5FEC918 /* Intents/AskAgentIntent.swift */,
+				94BBEBDBE3070037ACD4356F /* Intents/FindPhotoIntent.swift */,
+				117D041E7844AB0D7A0F1DD4 /* Intents/IntentModels.swift */,
+				71AA0133E7F462FD8D5B6E1E /* Intents/NewChatIntent.swift */,
+				E5EFC199C87057175CAA2A6A /* Model/AppleOnDeviceEngine.swift */,
+				632132210F0606F7E83D391C /* Model/GemmaMLXEngine.swift */,
+				0AEDDF695AC5FF186351C24C /* Model/LocalModelEngine.swift */,
+				5C098EE3BF188184C4B06CFD /* Model/MockModelEngine.swift */,
+				B25F2DBABF964B5E57D423DD /* Model/ModelCatalog.swift */,
+				A78E9D14F6B52CA64D1B5389 /* Model/ModelDownloadManager.swift */,
+				497B2A7BDA1357E7C27F39AD /* Model/ModelManager.swift */,
+				AFAEBE9DB42CD7D9B5A910A9 /* Model/ModelPersistence.swift */,
+				03DAF791FA555C87089B46AD /* Model/ModelTypes.swift */,
+				68FFDE9B9F93234636576AD6 /* Model/RemoteAPIClient.swift */,
+				EE6508232D2A2A95F8FCBDCA /* Photo/Analysis/AnalysisOperation.swift */,
+				EDC905FBB24F396FDF88055C /* Photo/Analysis/AnalysisPipeline.swift */,
+				29DCD4ABB53C9DA487DE571B /* Photo/Analysis/AnalysisScheduler.swift */,
+				3BA58D7AD79BF95E8C238513 /* Photo/Analysis/BackgroundAnalysisScheduler.swift */,
+				414B1C842C3733BB6723D9BA /* Photo/App/AppContainer.swift */,
+				195BBB2A377EB1BAC8D5781E /* Photo/App/AppSettings.swift */,
+				3693930BCAB2BBD5E67E4F85 /* Photo/App/BackgroundTaskConfig.swift */,
+				19A13F353809ABEB033D4DFC /* Photo/App/SemanticSearchService.swift */,
+				A88948BB0A8A7E18F208823C /* Photo/Clustering/FaceClusterer.swift */,
+				DFA94783A1496352227D2CBC /* Photo/Clustering/FaceClusteringAlgorithm.swift */,
+				DD3EC0265B45526D21B419AB /* Photo/Clustering/FaceClusteringConfig.swift */,
+				0EA999D33D72E96794D365F2 /* Photo/Clustering/PerceptualHash.swift */,
+				F0E09FF15E9CA331F02007E2 /* Photo/Clustering/SceneGrouper.swift */,
+				93EBB109810307069B7484E2 /* Photo/Clustering/SimilarityDetector.swift */,
+				A452B05E6E8BFF8576128787 /* Photo/Controller/PhotoLibraryManager.swift */,
+				711D926BDCB803D5F84A023D /* Photo/ML/CLIPQueryTranslator.swift */,
+				4397A805BB29310C8DBFB21A /* Photo/ML/CLIPSceneClassifier.swift */,
+				C5B2F8A5652107CE4C84A201 /* Photo/ML/CLIPSceneTags.swift */,
+				4F4B26999254E746786FB00B /* Photo/ML/CLIPTokenizer.swift */,
+				375AADD238C89B3E1447F36F /* Photo/ML/CoreMLFaceRecognizer.swift */,
+				5C08AEF2CCA0ED4FBE9D64FC /* Photo/ML/CoreMLSceneClassifier.swift */,
+				A39EC1C67CD328FEA1D7D6A7 /* Photo/ML/Embedding.swift */,
+				D5590BE2F94F825FBA1DB465 /* Photo/ML/FaceAligner.swift */,
+				BE49D59558277250C3411FD5 /* Photo/ML/FaceRecognizer.swift */,
+				0C260D12E81DB0878F4E9045 /* Photo/ML/FeatureExtractor.swift */,
+				6BA06D23F3E360B83AAD5161 /* Photo/ML/HeuristicSceneClassifier.swift */,
+				8D1006C0385D8F9A57E11985 /* Photo/ML/MBFFaceRecognizer.swift */,
+				F830FBCF336DBA4BC4098722 /* Photo/ML/MLModelProvider.swift */,
+				055588B6C275DF5E05C3EF52 /* Photo/ML/MobileCLIP.swift */,
+				7846F38DAFD662C229F39FD1 /* Photo/ML/SceneClassifier.swift */,
+				EA274EE9C0656BFF390E25E1 /* Photo/ML/VisionFaceRecognizer.swift */,
+				FDFA9E3D4043928C78B60718 /* Photo/ML/VisionFeatureExtractor.swift */,
+				B153581907BB1A2CB2042AF7 /* Photo/Model/AnalysisModels.swift */,
+				26681513F582684209EBC03D /* Photo/Model/CoreDataClasses.swift */,
+				47BCDC9E408D505FC65C9E8A /* Photo/Model/PhotoModels.swift */,
+				5DDD57EA722F2ED0486A5410 /* Photo/Persistence/PersistenceController.swift */,
+				20F1007D0D32289D069CBE22 /* Photo/Persistence/Repositories/AnalysisProgressRepository.swift */,
+				60CA0A3C1297F21989AE2CE9 /* Photo/Persistence/Repositories/DuplicateRepository.swift */,
+				CC4446C6BDB54523C1CF70F3 /* Photo/Persistence/Repositories/PersonClusterRepository.swift */,
+				38501E5AB20D88A6361B9E12 /* Photo/Persistence/Repositories/PhotoAnalysisRepository.swift */,
+				974D80CDFD32C85727B18941 /* Photo/Persistence/Repositories/SceneTagRepository.swift */,
+				BCF1D65A6FFF031B47DFE3BA /* Photo/View/AlbumListView.swift */,
+				76A6740B4712C1EF55CB6714 /* Photo/View/AnalysisDetailView.swift */,
+				4E4D8BAC42DBC32D4B039861 /* Photo/View/AnalysisProgressView.swift */,
+				AD3D5B697FE24C944236D7FE /* Photo/View/DesignSystem.swift */,
+				D66BE81E632581192E5469FE /* Photo/View/DuplicateCleanupView.swift */,
+				937DDCF04BE092A97CED06FC /* Photo/View/EmptyStateView.swift */,
+				8311EB15FD9556EC069C98F8 /* Photo/View/MergeSheet.swift */,
+				E49A333136D2A71B64AB47E7 /* Photo/View/PersonClusterDetailView.swift */,
+				996F9683C93CADD06E507EA0 /* Photo/View/PersonClusterView.swift */,
+				75488A9DC826AC64D33C054D /* Photo/View/PhotoDetailView.swift */,
+				B2958AA5A58D4F8C1E2F6F47 /* Photo/View/PhotoGridView.swift */,
+				95F68020DDB6380535BBC5B8 /* Photo/View/PhotoHomeView.swift */,
+				F944251659C17F1737D6C706 /* Photo/View/SceneAlbumView.swift */,
+				CF90CB1ED20512732F8BC827 /* Photo/View/SceneCategoryView.swift */,
+				237D4CF80F539A981B2ED721 /* Photo/View/SemanticSearchView.swift */,
+				E1D20CCAAD873AEEC543E25C /* Photo/View/TagBadge.swift */,
+				5E53FC5308F67025D535DC61 /* Photo/ViewModels/AnalysisProgressViewModel.swift */,
+				DA8B9E8A2F4F081787735C23 /* Photo/ViewModels/DuplicateCleanupViewModel.swift */,
+				76C779FD15FB1499752A0DB9 /* Photo/ViewModels/PersonClusterViewModel.swift */,
+				A8CBACEED2935C2A75E12F37 /* Photo/ViewModels/PhotoDetailAnalysisViewModel.swift */,
+				75667C056180CA5EA835A604 /* Photo/ViewModels/SceneTagViewModel.swift */,
+				883E133DA18E53C8C6E91704 /* Photo/ViewModels/SemanticSearchViewModel.swift */,
+				3C76AF84E1145417408C9180 /* Relateo/App/RelateoEnvironment.swift */,
+				F687DFB477AF97BD4B015A01 /* Relateo/App/Route.swift */,
+				3684A86670D14B2170519293 /* Relateo/Design/FullScreenContainer.swift */,
+				07400D8C6CBC3E5CA42C883A /* Relateo/Design/Haptics.swift */,
+				B90357D7774C89C324D52BF4 /* Relateo/Design/RelateoDesignSystem.swift */,
+				7DF2CD8914AADCFC56731BC1 /* Relateo/Design/SkeletonView.swift */,
+				459A9974DF062B32C18DDDEA /* Relateo/Design/Tokens.swift */,
+				0F265FBD9EF42EC0114F4E79 /* Relateo/Design/ViewModifiers.swift */,
+				AFD7F6D412717785BC1F52F8 /* Relateo/Features/RelationshipGraph/ForceDirectedLayout.swift */,
+				16B7A7953DED8E5C2B899707 /* Relateo/Features/RelationshipGraph/RelationshipGraphView.swift */,
+				0989D452CC15EDE8DDBA7BFC /* Relateo/Models/Enums.swift */,
+				18E3C0A261A755965E8E8A89 /* Relateo/Models/Person.swift */,
+				F1709D5688C18BA269042F3E /* Relateo/Models/PersonImage.swift */,
+				2A8B0D6E2E9EA54FD0EBE0D0 /* Relateo/Models/PersonMoment.swift */,
+				14C4F586396FAC8F5176C66E /* Relateo/Models/SourceMeta.swift */,
+				D89FD6ABE826D8BA26879FB3 /* Relateo/Models/Tag.swift */,
+				3EE87E20FFBF6C99CF55BC59 /* Relateo/Services/AI/AIService.swift */,
+				5DC8CEFD3823E79D13B6688A /* Relateo/Services/AI/AITypes.swift */,
+				EB89644219E3C9F293236EB5 /* Relateo/Services/AI/LocalAIService.swift */,
+				F7BF5A61992EE4A73AC9EE0B /* Relateo/Services/Contacts/ContactsImportService.swift */,
+				FEA5E1DD83885853C16CDF2D /* Relateo/Services/Contacts/LocalContactsImportService.swift */,
+				3E35F60230230B425AAA873C /* Relateo/Services/FaceCluster/Clustering.swift */,
+				E2E98171514F98CF8AE3A680 /* Relateo/Services/FaceCluster/FaceClusterService.swift */,
+				54D32AD69C21817E381A3B4E /* Relateo/Services/FaceCluster/LocalFaceClusterService.swift */,
+				36C7F36D7F33850218C6B430 /* Relateo/Services/OCR/LocalOCRService.swift */,
+				04245C06A5A169FB06D174B3 /* Relateo/Services/OCR/OCRService.swift */,
+				98A0031FB1B6B2A8A9F842DC /* Relateo/Services/OCR/WeChatScreenshotParser.swift */,
+				335DDD1139FAB1864D8407AB /* Relateo/Services/Permissions/PermissionService.swift */,
+				78D2917422784E1C779F9581 /* Relateo/Utilities/Errors.swift */,
+				DDDE93BED4D33A762195BF62 /* Relateo/Utilities/Extensions.swift */,
+				0CC6F74193D86420B48BC51D /* Relateo/Utilities/ImageUtils.swift */,
+				F8A4A2F8230B6C231C8B58DC /* Relateo/ViewModels/ContactsImportViewModel.swift */,
+				E99BB390BBFE7F56D5645F86 /* Relateo/ViewModels/PersonDetailViewModel.swift */,
+				0E6146D030216F2EFDE7250B /* Relateo/ViewModels/PersonLibraryViewModel.swift */,
+				AC65354F915B2ACE00726946 /* Relateo/ViewModels/PhotoImportViewModel.swift */,
+				0240457C9473DA4F2C490685 /* Relateo/ViewModels/WeChatOCRViewModel.swift */,
+				774BA4E93BEAE020975D21FA /* Relateo/Views/Add/AIAnalysisImporterView.swift */,
+				EF76AEB516743CA41EDDD4CC /* Relateo/Views/Add/AddSourceView.swift */,
+				D8350045703CC3F5CE89FF56 /* Relateo/Views/Add/ContactsImportView.swift */,
+				C9B6FAA4DBA94478B9379207 /* Relateo/Views/Add/ManualPersonAddView.swift */,
+				86D3EFF35E991E2AD845CDE1 /* Relateo/Views/Add/PhotoClusterResultView.swift */,
+				168C80C4E8C4D8E5A1B352DC /* Relateo/Views/Add/PhotoImportView.swift */,
+				121A670917AD77E16383D711 /* Relateo/Views/Add/WeChatOCRImportView.swift */,
+				A25742491C03F31F35567FBB /* Relateo/Views/Components/AvatarView.swift */,
+				4E02304E6A503605BA3439B6 /* Relateo/Views/Components/LoadingOverlay.swift */,
+				DBBD9190DF6AF03FA3051FA0 /* Relateo/Views/Components/PermissionDeniedView.swift */,
+				C4EAAB23471F125F0F42E638 /* Relateo/Views/Detail/ImageGalleryView.swift */,
+				B7166538FC1D0A9D9098F171 /* Relateo/Views/Detail/PersonDetailView.swift */,
+				3D7DE3E1E9F0CE2FF16FCBB0 /* Relateo/Views/Detail/PersonEditView.swift */,
+				03F3F46536FED7F42F4A8BFC /* Relateo/Views/Detail/PersonHomeDetailView.swift */,
+				67E1751F78D5AEE9DF407D63 /* Relateo/Views/Detail/TagEditorView.swift */,
+				89AA72D245DE23602BEB916A /* Relateo/Views/Library/PersonGridView.swift */,
+				524DFD4DB77B1F83A3D7D8F1 /* Relateo/Views/Library/PersonHomeView.swift */,
+				DB0383F4EA9E034E4C26E03C /* Relateo/Views/Library/PersonLibraryView.swift */,
+				6EC674DF87F6991685A62BFD /* Relateo/Views/Library/PersonRowView.swift */,
+				DF1AD491A4230997F64A0ED6 /* Relateo/Views/Library/PersonSearchView.swift */,
+				3E578812D74AD1E31707012A /* Relateo/Views/Library/TagFilterBar.swift */,
+				CCE768FB1C1C50C5D70F2C06 /* Services/HealthService.swift */,
+				B4D9193810325758FDEFF154 /* Services/LocationService.swift */,
+				6D832BFDF025EC2B85CB52FF /* Services/Permissions.swift */,
+				A310A4D1E8C334B82D730BAC /* Services/PhotoService.swift */,
+				89E383E2FA50F5F46738E8D4 /* Services/VisionService.swift */,
+				7AF3A25F7D6CB06D61B01C74 /* UI/ChatView.swift */,
+				C45FA1DD3A9C8A160A93DE24 /* UI/Components/ComposerBar.swift */,
+				9BA377E38297278519952D13 /* UI/Components/MarkdownText.swift */,
+				71C844959BD954B99F12DB75 /* UI/Components/MessageBubble.swift */,
+				EF07BAF518AE0E7124AE0029 /* UI/Components/ToolCallView.swift */,
+				4ACD3C79EF73A49535608455 /* UI/ContentView.swift */,
+				4143A14E21C5C4664C975BE5 /* UI/ConversationListView.swift */,
+				2304161D3AF6715C94C3CA12 /* UI/DownloadedModelsView.swift */,
+				ADE159CBF2133004F4247B67 /* UI/GlassPillStyle.swift */,
+				749B22D537128D1E54C1EB3E /* UI/ModelCatalogView.swift */,
+				F3C841841C2367A6142ECB10 /* UI/ModelDownloadRow.swift */,
+				B4EAD832B20C5C83B132CEB4 /* UI/PermissionsView.swift */,
+				79CE4C24C920977156FB8D93 /* UI/RootTabView.swift */,
+				2C3C97443C59AE48E0EF6590 /* UI/SettingsHomeView.swift */,
+				2A0CF9F037348D5F82514986 /* UI/SettingsView.swift */,
+				993FD52FE46E0EFD08D1FC97 /* UI/Theme.swift */,
+				53079920D0704F17CF3A3106 /* iPhoneAgentApp.swift */,
+				4EEFBE4EE902E42D846C71C0 /* Resources/Assets.xcassets */,
+				F91F043BAB686652EFC9278C /* Resources/Info.plist */,
+				5B1BACFAF1D8F54019D12D52 /* Resources/iPhoneAgent.entitlements */,
+				57932F90310AB24A8CC79188 /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage */,
+				DC892EE8C04BF1A615560743 /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage */,
+				6B82B1F73AB472FB6CB14ECD /* Photo/ML/MLModels/w600k_mbf.mlpackage */,
+				3C2F84E4002E02A0474F2B85 /* Photo/Model/PhotoManager.xcdatamodeld */,
+				01F1AE83FC8B715C134049C9 /* Photo/ML/CLIPVocab/clip_merges.txt */,
+				A0E43C0DD027B7FDD951081E /* Photo/ML/CLIPVocab/clip_vocab.json */,
+			);
+			path = iPhoneAgent;
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9FEDD26E5C3CE5042CD1C860 /* iPhoneAgent.app */,
+				67A77FA8FDC1E189E3EE3ED7 /* iPhoneAgentTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
 		};
 		ADCF10F76EBF2A74473E9DC4 = {
-			isa = "PBXGroup";
+			isa = PBXGroup;
 			children = (
-				"2DD93B9C37D7EC314550AEE7"
-				"F040EA884FB7ACD88B5D2BB0"
-				"5151B46607EBC8890D8DFCC2"
+				2DD93B9C37D7EC314550AEE7 /* iPhoneAgent */,
+				F040EA884FB7ACD88B5D2BB0 /* iPhoneAgentTests */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		2DD93B9C37D7EC314550AEE7 = {
-			isa = "PBXGroup";
+		F040EA884FB7ACD88B5D2BB0 /* iPhoneAgentTests */ = {
+			isa = PBXGroup;
 			children = (
-				"B3AC3B7A22A04251AD7170A7"
-				"856645E315B3203A571C5106"
-				"49C3B5B903CD1F4DAE9ADCE2"
-				"E504566787DD1CBECB7AFB66"
-				"E2DC00F953A9E9C0663C7D63"
-				"0CDDE74413EFB98051D0A1FA"
-				"EC4436AEC18656C5D9C7CDDA"
-				"CB6E27C75A6AE71F0D318CD9"
-				"4F55B3CD226F055C93E8CC51"
-				"414ADDE30AC7D5FEA65569AF"
-				"6020342309F50FA22619BDD2"
-				"0FD5DF41917C69A2CEEA150C"
-				"88E7A1CBB89FD8EE2CF3840F"
-				"BE686A99B2AE8DF01D85BAEC"
-				"4F783129E120AA769BACBEB4"
-				"21EBFD47F255D018E5FEC918"
-				"94BBEBDBE3070037ACD4356F"
-				"117D041E7844AB0D7A0F1DD4"
-				"71AA0133E7F462FD8D5B6E1E"
-				"E5EFC199C87057175CAA2A6A"
-				"632132210F0606F7E83D391C"
-				"0AEDDF695AC5FF186351C24C"
-				"5C098EE3BF188184C4B06CFD"
-				"B25F2DBABF964B5E57D423DD"
-				"A78E9D14F6B52CA64D1B5389"
-				"497B2A7BDA1357E7C27F39AD"
-				"AFAEBE9DB42CD7D9B5A910A9"
-				"03DAF791FA555C87089B46AD"
-				"68FFDE9B9F93234636576AD6"
-				"EE6508232D2A2A95F8FCBDCA"
-				"EDC905FBB24F396FDF88055C"
-				"29DCD4ABB53C9DA487DE571B"
-				"3BA58D7AD79BF95E8C238513"
-				"414B1C842C3733BB6723D9BA"
-				"195BBB2A377EB1BAC8D5781E"
-				"3693930BCAB2BBD5E67E4F85"
-				"19A13F353809ABEB033D4DFC"
-				"A88948BB0A8A7E18F208823C"
-				"DFA94783A1496352227D2CBC"
-				"DD3EC0265B45526D21B419AB"
-				"0EA999D33D72E96794D365F2"
-				"F0E09FF15E9CA331F02007E2"
-				"93EBB109810307069B7484E2"
-				"A452B05E6E8BFF8576128787"
-				"4397A805BB29310C8DBFB21A"
-				"C5B2F8A5652107CE4C84A201"
-				"4F4B26999254E746786FB00B"
-				"375AADD238C89B3E1447F36F"
-				"5C08AEF2CCA0ED4FBE9D64FC"
-				"A39EC1C67CD328FEA1D7D6A7"
-				"D5590BE2F94F825FBA1DB465"
-				"BE49D59558277250C3411FD5"
-				"0C260D12E81DB0878F4E9045"
-				"6BA06D23F3E360B83AAD5161"
-				"8D1006C0385D8F9A57E11985"
-				"F830FBCF336DBA4BC4098722"
-				"055588B6C275DF5E05C3EF52"
-				"7846F38DAFD662C229F39FD1"
-				"EA274EE9C0656BFF390E25E1"
-				"FDFA9E3D4043928C78B60718"
-				"B153581907BB1A2CB2042AF7"
-				"26681513F582684209EBC03D"
-				"47BCDC9E408D505FC65C9E8A"
-				"5DDD57EA722F2ED0486A5410"
-				"20F1007D0D32289D069CBE22"
-				"60CA0A3C1297F21989AE2CE9"
-				"CC4446C6BDB54523C1CF70F3"
-				"38501E5AB20D88A6361B9E12"
-				"974D80CDFD32C85727B18941"
-				"BCF1D65A6FFF031B47DFE3BA"
-				"76A6740B4712C1EF55CB6714"
-				"4E4D8BAC42DBC32D4B039861"
-				"AD3D5B697FE24C944236D7FE"
-				"D66BE81E632581192E5469FE"
-				"937DDCF04BE092A97CED06FC"
-				"8311EB15FD9556EC069C98F8"
-				"E49A333136D2A71B64AB47E7"
-				"996F9683C93CADD06E507EA0"
-				"75488A9DC826AC64D33C054D"
-				"B2958AA5A58D4F8C1E2F6F47"
-				"95F68020DDB6380535BBC5B8"
-				"F944251659C17F1737D6C706"
-				"CF90CB1ED20512732F8BC827"
-				"237D4CF80F539A981B2ED721"
-				"E1D20CCAAD873AEEC543E25C"
-				"5E53FC5308F67025D535DC61"
-				"DA8B9E8A2F4F081787735C23"
-				"76C779FD15FB1499752A0DB9"
-				"A8CBACEED2935C2A75E12F37"
-				"75667C056180CA5EA835A604"
-				"883E133DA18E53C8C6E91704"
-				"3C76AF84E1145417408C9180"
-				"F687DFB477AF97BD4B015A01"
-				"3684A86670D14B2170519293"
-				"07400D8C6CBC3E5CA42C883A"
-				"B90357D7774C89C324D52BF4"
-				"7DF2CD8914AADCFC56731BC1"
-				"459A9974DF062B32C18DDDEA"
-				"0F265FBD9EF42EC0114F4E79"
-				"16B7A7953DED8E5C2B899707"
-				"0989D452CC15EDE8DDBA7BFC"
-				"18E3C0A261A755965E8E8A89"
-				"F1709D5688C18BA269042F3E"
-				"2A8B0D6E2E9EA54FD0EBE0D0"
-				"14C4F586396FAC8F5176C66E"
-				"D89FD6ABE826D8BA26879FB3"
-				"3EE87E20FFBF6C99CF55BC59"
-				"5DC8CEFD3823E79D13B6688A"
-				"EB89644219E3C9F293236EB5"
-				"F7BF5A61992EE4A73AC9EE0B"
-				"FEA5E1DD83885853C16CDF2D"
-				"3E35F60230230B425AAA873C"
-				"E2E98171514F98CF8AE3A680"
-				"54D32AD69C21817E381A3B4E"
-				"36C7F36D7F33850218C6B430"
-				"04245C06A5A169FB06D174B3"
-				"98A0031FB1B6B2A8A9F842DC"
-				"335DDD1139FAB1864D8407AB"
-				"78D2917422784E1C779F9581"
-				"DDDE93BED4D33A762195BF62"
-				"0CC6F74193D86420B48BC51D"
-				"F8A4A2F8230B6C231C8B58DC"
-				"E99BB390BBFE7F56D5645F86"
-				"0E6146D030216F2EFDE7250B"
-				"AC65354F915B2ACE00726946"
-				"0240457C9473DA4F2C490685"
-				"774BA4E93BEAE020975D21FA"
-				"EF76AEB516743CA41EDDD4CC"
-				"D8350045703CC3F5CE89FF56"
-				"C9B6FAA4DBA94478B9379207"
-				"86D3EFF35E991E2AD845CDE1"
-				"168C80C4E8C4D8E5A1B352DC"
-				"121A670917AD77E16383D711"
-				"A25742491C03F31F35567FBB"
-				"4E02304E6A503605BA3439B6"
-				"DBBD9190DF6AF03FA3051FA0"
-				"C4EAAB23471F125F0F42E638"
-				"B7166538FC1D0A9D9098F171"
-				"3D7DE3E1E9F0CE2FF16FCBB0"
-				"03F3F46536FED7F42F4A8BFC"
-				"67E1751F78D5AEE9DF407D63"
-				"89AA72D245DE23602BEB916A"
-				"524DFD4DB77B1F83A3D7D8F1"
-				"DB0383F4EA9E034E4C26E03C"
-				"6EC674DF87F6991685A62BFD"
-				"DF1AD491A4230997F64A0ED6"
-				"3E578812D74AD1E31707012A"
-				"CCE768FB1C1C50C5D70F2C06"
-				"B4D9193810325758FDEFF154"
-				"6D832BFDF025EC2B85CB52FF"
-				"A310A4D1E8C334B82D730BAC"
-				"89E383E2FA50F5F46738E8D4"
-				"7AF3A25F7D6CB06D61B01C74"
-				"C45FA1DD3A9C8A160A93DE24"
-				"9BA377E38297278519952D13"
-				"71C844959BD954B99F12DB75"
-				"EF07BAF518AE0E7124AE0029"
-				"4ACD3C79EF73A49535608455"
-				"4143A14E21C5C4664C975BE5"
-				"2304161D3AF6715C94C3CA12"
-				"ADE159CBF2133004F4247B67"
-				"749B22D537128D1E54C1EB3E"
-				"F3C841841C2367A6142ECB10"
-				"B4EAD832B20C5C83B132CEB4"
-				"79CE4C24C920977156FB8D93"
-				"2C3C97443C59AE48E0EF6590"
-				"2A0CF9F037348D5F82514986"
-				"993FD52FE46E0EFD08D1FC97"
-				"53079920D0704F17CF3A3106"
-				"4EEFBE4EE902E42D846C71C0"
-				"F91F043BAB686652EFC9278C"
-				"5B1BACFAF1D8F54019D12D52"
-				"57932F90310AB24A8CC79188"
-				"DC892EE8C04BF1A615560743"
-				"6B82B1F73AB472FB6CB14ECD"
-				"3C2F84E4002E02A0474F2B85"
-				"01F1AE83FC8B715C134049C9"
-				"A0E43C0DD027B7FDD951081E"
+				F7C2832BDE7F31C710E3A418 /* AgentToolTests.swift */,
+				3A8D81514AF737A2D834C82C /* ChatManagerTests.swift */,
+				06403EF93EB6A2FED7C6EFA0 /* HealthServiceTests.swift */,
+				F4CD7D36F882544B0B5CFF4E /* IntentTests.swift */,
+				FDDD70D78619A108EB89ACFF /* Mocks.swift */,
+				C6081530F4955580E6B3D387 /* ModelCatalogTests.swift */,
+				05A612B7D9804135767FFEA7 /* ModelDownloadManagerTests.swift */,
+				A7F0FF2BFFF62CCA97D1B605 /* ModelEngineTests.swift */,
+				EED2B35A7BC151D19C3D748F /* ModelManagerTests.swift */,
+				97D3330194C0371571B9FB64 /* PhotoServiceTests.swift */,
 			);
-			path = "iPhoneAgent";
+			path = iPhoneAgentTests;
 			sourceTree = "<group>";
 		};
-		F040EA884FB7ACD88B5D2BB0 = {
-			isa = "PBXGroup";
-			children = (
-				"F7C2832BDE7F31C710E3A418"
-				"3A8D81514AF737A2D834C82C"
-				"06403EF93EB6A2FED7C6EFA0"
-				"F4CD7D36F882544B0B5CFF4E"
-				"FDDD70D78619A108EB89ACFF"
-				"C6081530F4955580E6B3D387"
-				"05A612B7D9804135767FFEA7"
-				"A7F0FF2BFFF62CCA97D1B605"
-				"EED2B35A7BC151D19C3D748F"
-				"97D3330194C0371571B9FB64"
-			);
-			path = "iPhoneAgentTests";
-			sourceTree = "<group>";
-		};
-		5151B46607EBC8890D8DFCC2 = {
-			isa = "PBXGroup";
-			children = (
-				"9FEDD26E5C3CE5042CD1C860"
-				"67A77FA8FDC1E189E3EE3ED7"
-			);
-			name = "Products";
-			sourceTree = "<group>";
-		};
-		97E2F062F4CAED60377FCD83 = {
-			isa = "PBXNativeTarget";
-			buildConfigurationList = "35E14DCF22373D6AD132024C";
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		97E2F062F4CAED60377FCD83 /* iPhoneAgent */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 35E14DCF22373D6AD132024C /* Build configuration list for PBXNativeTarget "iPhoneAgent" */;
 			buildPhases = (
-				"507A349611DBB42F9CF9069B"
-				"4C29BBC16528FEA9E858725B"
-				"2D3446C63F9EEB9172CAE05B"
+				E39D18B115C55F55F5F0B75A /* Build InfoMap C++ Library */,
+				507A349611DBB42F9CF9069B /* Sources */,
+				4C29BBC16528FEA9E858725B /* Resources */,
+				2D3446C63F9EEB9172CAE05B /* Frameworks */,
 			);
-			buildRules = ( );
-			dependencies = ( );
-			name = "iPhoneAgent";
-			productName = "iPhoneAgent";
-			productReference = "9FEDD26E5C3CE5042CD1C860";
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iPhoneAgent;
+			packageProductDependencies = (
+				A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */,
+				A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */,
+				A7B8C9D0E1F2A3B4C5D6E7F8 /* MLXVLM */,
+				F2A3B4C5D6E7F8A9B0C1D2E3 /* Tokenizers */,
+			);
+			productName = iPhoneAgent;
+			productReference = 9FEDD26E5C3CE5042CD1C860 /* iPhoneAgent.app */;
 			productType = "com.apple.product-type.application";
 		};
-		D3AFED36B09A6A211117B210 = {
-			isa = "PBXNativeTarget";
-			buildConfigurationList = "F706941F3126431A9687FD27";
+		D3AFED36B09A6A211117B210 /* iPhoneAgentTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F706941F3126431A9687FD27 /* Build configuration list for PBXNativeTarget "iPhoneAgentTests" */;
 			buildPhases = (
-				"283236DFCBED01B817B33E02"
-				"CC40A40B1A5630AD4E7C4B11"
+				283236DFCBED01B817B33E02 /* Sources */,
+				CC40A40B1A5630AD4E7C4B11 /* Frameworks */,
 			);
-			buildRules = ( );
+			buildRules = (
+			);
 			dependencies = (
-				"8C6CC8DB85E0E4FCFD7EC63E"
+				8C6CC8DB85E0E4FCFD7EC63E /* PBXTargetDependency */,
 			);
-			name = "iPhoneAgentTests";
-			productName = "iPhoneAgentTests";
-			productReference = "67A77FA8FDC1E189E3EE3ED7";
+			name = iPhoneAgentTests;
+			productName = iPhoneAgentTests;
+			productReference = 67A77FA8FDC1E189E3EE3ED7 /* iPhoneAgentTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		B1402820E55A6D9A95B2855D = {
-			isa = "PBXProject";
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B1402820E55A6D9A95B2855D /* Project object */ = {
+			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastSwiftMigration = 1700;
 				TargetAttributes = {
 					D3AFED36B09A6A211117B210 = {
-						TestTargetID = "97E2F062F4CAED60377FCD83";
+						TestTargetID = 97E2F062F4CAED60377FCD83;
 					};
 				};
 			};
-			buildConfigurationList = "3759A43C0A19BE878AE103B4";
-			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = "en";
+			buildConfigurationList = 3759A43C0A19BE878AE103B4 /* Build configuration list for PBXProject "iPhoneAgent" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				"en"
-				"Base"
-				"zh-Hans"
+				en,
+				Base,
+				"zh-Hans",
 			);
-			mainGroup = "ADCF10F76EBF2A74473E9DC4";
-			productRefGroup = "5151B46607EBC8890D8DFCC2";
+			mainGroup = ADCF10F76EBF2A74473E9DC4;
+			packageReferences = (
+				A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */,
+				F1A2B3C4D5E6F7A8B9C0D1E2 /* XCRemoteSwiftPackageReference "swift-transformers" */,
+			);
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				"97E2F062F4CAED60377FCD83"
-				"D3AFED36B09A6A211117B210"
+				97E2F062F4CAED60377FCD83 /* iPhoneAgent */,
+				D3AFED36B09A6A211117B210 /* iPhoneAgentTests */,
 			);
 		};
-		4C29BBC16528FEA9E858725B = {
-			isa = "PBXResourcesBuildPhase";
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4C29BBC16528FEA9E858725B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				"2C15DCF29C481D00525C8E6D"
-				"174DE1F0803402AAA41D5529"
-				"E2365E9B662F4BA5813C4D0C"
+				2C15DCF29C481D00525C8E6D /* Resources/Assets.xcassets in Resources */,
+				174DE1F0803402AAA41D5529 /* Photo/ML/CLIPVocab/clip_merges.txt in Resources */,
+				E2365E9B662F4BA5813C4D0C /* Photo/ML/CLIPVocab/clip_vocab.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		507A349611DBB42F9CF9069B = {
-			isa = "PBXSourcesBuildPhase";
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		E39D18B115C55F55F5F0B75A /* Build InfoMap C++ Library */ = {
+			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				"1CE6CFA3C2EDCCC47D61CFC9"
-				"7A8267F1488FAA0ECB9228C9"
-				"1BC0DCBFEC71CC8E0C930353"
-				"3BE0FB2A64FE89A7579C4518"
-				"C4117D764F5D015E18D603FA"
-				"A4EAE3E9EF1DDD5D7DCF9EB4"
-				"1444D0DBDD21078A55903958"
-				"4EFF9E95D47C6E65C5BFEB8C"
-				"BCB5940D2EDFD8160FAC509F"
-				"3E7926FDFDC97766BAB1A000"
-				"4EF8BAC2CA7EF83BABCF3167"
-				"C3D4EF11FB95EC4AB7E34BAF"
-				"811D3CCA006BAD93D5C5B703"
-				"C5B6D8FB49831925F6D8A6DD"
-				"3C16624FA390642A9237D6D9"
-				"22A2CC17A35254B8BC4D2E13"
-				"5678354DE9182CB437528B52"
-				"175B15009E37A91C4EB7CFFC"
-				"BD49790419E5FABC52C68911"
-				"191FF31FBD79092691CD86D3"
-				"81186A79E86FC0F33ED87DBE"
-				"2FDDFCC63C6DB8895959E6E9"
-				"DC930BB1C4F7F97468A98D3A"
-				"8FEE7C8B988E71ABD3DED735"
-				"9EB87C37E08C2881A2505F28"
-				"6BBBA6E5C154387E9786864C"
-				"0BD8CDA9A48E7C6DDA7E0229"
-				"687CC298924ABC6056FF1995"
-				"6FDAABCC523C50C3AD6CB79D"
-				"235A46CEB00784C022004903"
-				"7CFC4FC502E1D2CDA90316C4"
-				"F556E196AC657D51E3A1DE85"
-				"70D8C485D752FF55A2B7566D"
-				"845A8F6C7DB0CBFAAB70B465"
-				"48D07F3615FEA91DF820B08E"
-				"0591B2F70AB2E1F1F30EEA10"
-				"963B9D32DE0229D2B08C7BE9"
-				"7D3EBDE32935E2EF5E7EF6F7"
-				"50053EDA7F0944FB654B5405"
-				"4AE352BA749CBCE23D684C2D"
-				"5921A5997E449171256152F6"
-				"485CBDC9CCD7D173399D7BBB"
-				"7321D39A01554025A186F197"
-				"D629794334F50B8E7A665FBC"
-				"617E9E5E535EF149192D4218"
-				"AA38F50DB9BEBA5A4F231549"
-				"2FFE232B1A1D3D8240716C1D"
-				"1885CE487E6DA7F06A678DFF"
-				"C44A5CE88C0C34214997C45A"
-				"2555E2F238B6BF44F8730139"
-				"4D82BF3EC7E50000A0C1A9C2"
-				"B6302F53569138E1CEE35B9C"
-				"8A0F1B096CF37B324D8D188E"
-				"21D6C1B042B7DC2FCA6D4F0B"
-				"D79B1DF95869E08CCD373283"
-				"4035CD7F78BFE41BC66E67F8"
-				"47BADF5FAAAE7835A18567BD"
-				"9B16E093A3A5D07062B0D330"
-				"DEC23D92F301352F4D2E055E"
-				"18535AFB087D1FCDDFF707DF"
-				"5D95A9B225AD8724D76A7CFC"
-				"F8586B81DC86CA0E65CB088B"
-				"243BD441BF163ACEEB25A7D5"
-				"348A35A85D5039CC37E890A3"
-				"C6E4372950135CDD0CEF7A6A"
-				"35AB4AC323B404228AFFE725"
-				"706F5FCD9C5D91708FF7C44F"
-				"439EED1430670F213D398A7A"
-				"1DB76276C60D8E0088659FF6"
-				"022D01CD29DC48308AC40501"
-				"C1C62725FB90F94CCD279A1B"
-				"7F1E12E7BD7FB5B30B18A227"
-				"2D8A23AE7BAE1EC3A6B83116"
-				"7598F98A8746DFF24E3ABD73"
-				"2C96070F5BCDB7A7591E91DB"
-				"479173090CE8D441A74D4286"
-				"DBEAF7A9978B14D24232079D"
-				"EB3443A680E7048B81796BAE"
-				"732D68964411210B74CCCD64"
-				"84217703DFA42B223E340F1D"
-				"55CE90970F92968BBB043992"
-				"651F60F1B717D185B9445989"
-				"ED9A31D8A54764A8E170B0E3"
-				"6CC46BFD439F3D22D947146E"
-				"5335066DD0CC391926C9C024"
-				"98F77C6E0DA3DB6B4386C97C"
-				"5A605E69B06EBE7080FB7156"
-				"BCB2FEB569CFFBC75F94C0A0"
-				"C0C21FD66974D6664BF2A7C3"
-				"0FFC1AF71D16AEF83A947C05"
-				"7526BF27C7186A0D8BD4905F"
-				"7F265F02C73CCA9B0C522B21"
-				"43EBA4CDE40A855885D8043A"
-				"A1CB621DF0A4963595FC97FB"
-				"DCECF568D9C0C1912126BE5E"
-				"50C741B125126C31C9835D93"
-				"9F5DD3BBDEEF0687F0B7223F"
-				"4D585485E5FC50D48772EFCF"
-				"8BE6D9F363C8A9EF7807A571"
-				"28DBD9E337B70EFEDB760F20"
-				"B105EA12BF86374F0F862925"
-				"4A71420CCB5115174A8151FB"
-				"61758F545FC38FFA0B5CE458"
-				"3F7F40D41571918CDD487D03"
-				"E50036C0919545F40B97FE58"
-				"8779C283E3D9D7FA75292761"
-				"D280ABAD8089E9696C62E69C"
-				"C3292AD95D58089D85FB7DD0"
-				"8E9F615D11FE5D2C65F97F06"
-				"0DA4E66571DB1395702A96BB"
-				"20544E56930F94451E6F8377"
-				"52C55DE6B09571823D87179F"
-				"22F501F01891B27C8565CF91"
-				"04BCD6C934E22CA6B1101D4A"
-				"1D145EC0A5F72D58A0D83F02"
-				"CFBCF873E2F44039B87DE26E"
-				"29FA47310A5DABA5EFD10348"
-				"D1BFB9A70B77F22579398D47"
-				"CEE95BFC968F4FF3818B980E"
-				"90A3E10DA3F6251C79845437"
-				"1329921C35F62C5245CA3D97"
-				"1F03C044CE4ECF7F4D92CBAB"
-				"D21EDA437CF71CFA0703205F"
-				"C85F7588A4A8837F012CB55A"
-				"2BD1B71AED1A04ADCA22129B"
-				"153EBDEC006872D73557E5C0"
-				"83610E414ACC542D02916163"
-				"B7A80760EF7DEAC28632AE2D"
-				"0528CED25352681EDB3E7102"
-				"78BFC15EEFA08CF9765582E4"
-				"2DA209DF2A0DB12BFF4C14DB"
-				"465D28F76FF43FD966EFC21F"
-				"66A6EAFF29C5CC5AF2E94C5F"
-				"461461B745A574DE2EAD4ABA"
-				"C21730654B355717567F74FD"
-				"965F542C64EA734A4A4C4111"
-				"680390F891A55E7399435FD2"
-				"A3C6011AE949B37499F406FE"
-				"14D481C094AFD442AB8A530B"
-				"E3BD59261E46EF189CEE652E"
-				"4651F1B397BD5F0BA9C130F0"
-				"DF4CBFF4EDDF57E9C092DFD5"
-				"73EE646B52A3757F4CB03DC9"
-				"D2468D91EDBE9E8A0DFC450E"
-				"B6972139B02E04A8444CD7E3"
-				"76CA789196DA71B9580E1FA5"
-				"200BA77682284DC0C98BFCA6"
-				"79CEFD69FD2CC9FCD29DE7AF"
-				"564BDAE4DF470C56C327B1DB"
-				"BBF3ADE44E7D4B4A86C232EF"
-				"D88257D6817FA25BACE63F7C"
-				"F31A721648C037E40E498AAA"
-				"C282360C442F2A50B9E23123"
-				"A1C565B1A74194A62CC7CCDB"
-				"29F3977A9905DAFD87F29BA8"
-				"09957955A557DB66243D98A2"
-				"36ED1B33D1865260359A94FC"
-				"1FD457F83343082221FAA9CC"
-				"5A577A0077EA0520ACAADE79"
-				"DFB02DB17FC7C610D940BD21"
-				"CFBD2F4EEA098EF9C0F9A431"
-				"0B77BC6DB9752AFE9E6E847B"
-				"156E8220F0F74649EAEB995C"
-				"AAC85C988F4DE1A60513F028"
-				"B87B9DF3F6DC6749CCCB8D57"
-				"A347CADD07104ADBD812972B"
-				"52DAEBF31E7DE5E67075C03B"
-				"C18CE7938424938DDB939F2F"
-				"527BBE6F47F69F79F2851472"
-				"82D1F2C2C5434DB9C16FFE8F"
-				"70946BDA6C490CFE97DA929D"
-				"7418D1FCABA7A449C9811DF0"
-				"DA20807DDD8AA45A13208F48"
+			);
+			inputPaths = (
+			);
+			name = "Build InfoMap C++ Library";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/libinfomapcluster.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "sh \"${SRCROOT}/iPhoneAgent/Photo/Clustering/InfoMapLib/build_infomap.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		283236DFCBED01B817B33E02 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF429E0CBBD1A5807C5E9264 /* AgentToolTests.swift in Sources */,
+				6AA9374F5888DB737D60663C /* ChatManagerTests.swift in Sources */,
+				2C065AB190B36188A5BD5349 /* HealthServiceTests.swift in Sources */,
+				DF5B55B991A11CCFE29F4D94 /* IntentTests.swift in Sources */,
+				8F5898905D576B158022368A /* Mocks.swift in Sources */,
+				FA8621FBC224B7E120FBD5E3 /* ModelCatalogTests.swift in Sources */,
+				ED62D246F16F0E9E528CDDB6 /* ModelDownloadManagerTests.swift in Sources */,
+				0E88C28294477A2E2B41AFD5 /* ModelEngineTests.swift in Sources */,
+				8D54560637C9B22C0F4A76FF /* ModelManagerTests.swift in Sources */,
+				6E654D9F695E152486672F7D /* PhotoServiceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		283236DFCBED01B817B33E02 = {
-			isa = "PBXSourcesBuildPhase";
+		507A349611DBB42F9CF9069B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				"BF429E0CBBD1A5807C5E9264"
-				"6AA9374F5888DB737D60663C"
-				"2C065AB190B36188A5BD5349"
-				"DF5B55B991A11CCFE29F4D94"
-				"8F5898905D576B158022368A"
-				"FA8621FBC224B7E120FBD5E3"
-				"ED62D246F16F0E9E528CDDB6"
-				"0E88C28294477A2E2B41AFD5"
-				"8D54560637C9B22C0F4A76FF"
-				"6E654D9F695E152486672F7D"
+				1CE6CFA3C2EDCCC47D61CFC9 /* Agent/AgentIntent.swift in Sources */,
+				7A8267F1488FAA0ECB9228C9 /* Agent/AgentSession.swift in Sources */,
+				1BC0DCBFEC71CC8E0C930353 /* Agent/ChatManager.swift in Sources */,
+				3BE0FB2A64FE89A7579C4518 /* Agent/ConversationStore.swift in Sources */,
+				C4117D764F5D015E18D603FA /* Agent/IntentParser.swift in Sources */,
+				A4EAE3E9EF1DDD5D7DCF9EB4 /* Agent/Message.swift in Sources */,
+				1444D0DBDD21078A55903958 /* Agent/ToolDispatcher.swift in Sources */,
+				4EFF9E95D47C6E65C5BFEB8C /* Agent/Tools/HealthTool.swift in Sources */,
+				BCB5940D2EDFD8160FAC509F /* Agent/Tools/LocationTool.swift in Sources */,
+				3E7926FDFDC97766BAB1A000 /* Agent/Tools/PhotoTool.swift in Sources */,
+				4EF8BAC2CA7EF83BABCF3167 /* AgentError.swift in Sources */,
+				C3D4EF11FB95EC4AB7E34BAF /* App/AppEnvironment.swift in Sources */,
+				811D3CCA006BAD93D5C5B703 /* Intents/AgentIntentHelpers.swift in Sources */,
+				C5B6D8FB49831925F6D8A6DD /* Intents/AgentShortcutsProvider.swift in Sources */,
+				3C16624FA390642A9237D6D9 /* Intents/AnalyzeHealthIntent.swift in Sources */,
+				22A2CC17A35254B8BC4D2E13 /* Intents/AskAgentIntent.swift in Sources */,
+				5678354DE9182CB437528B52 /* Intents/FindPhotoIntent.swift in Sources */,
+				175B15009E37A91C4EB7CFFC /* Intents/IntentModels.swift in Sources */,
+				BD49790419E5FABC52C68911 /* Intents/NewChatIntent.swift in Sources */,
+				191FF31FBD79092691CD86D3 /* Model/AppleOnDeviceEngine.swift in Sources */,
+				81186A79E86FC0F33ED87DBE /* Model/GemmaMLXEngine.swift in Sources */,
+				2FDDFCC63C6DB8895959E6E9 /* Model/LocalModelEngine.swift in Sources */,
+				DC930BB1C4F7F97468A98D3A /* Model/MockModelEngine.swift in Sources */,
+				8FEE7C8B988E71ABD3DED735 /* Model/ModelCatalog.swift in Sources */,
+				9EB87C37E08C2881A2505F28 /* Model/ModelDownloadManager.swift in Sources */,
+				6BBBA6E5C154387E9786864C /* Model/ModelManager.swift in Sources */,
+				0BD8CDA9A48E7C6DDA7E0229 /* Model/ModelPersistence.swift in Sources */,
+				687CC298924ABC6056FF1995 /* Model/ModelTypes.swift in Sources */,
+				6FDAABCC523C50C3AD6CB79D /* Model/RemoteAPIClient.swift in Sources */,
+				235A46CEB00784C022004903 /* Photo/Analysis/AnalysisOperation.swift in Sources */,
+				7CFC4FC502E1D2CDA90316C4 /* Photo/Analysis/AnalysisPipeline.swift in Sources */,
+				F556E196AC657D51E3A1DE85 /* Photo/Analysis/AnalysisScheduler.swift in Sources */,
+				70D8C485D752FF55A2B7566D /* Photo/Analysis/BackgroundAnalysisScheduler.swift in Sources */,
+				845A8F6C7DB0CBFAAB70B465 /* Photo/App/AppContainer.swift in Sources */,
+				48D07F3615FEA91DF820B08E /* Photo/App/AppSettings.swift in Sources */,
+				0591B2F70AB2E1F1F30EEA10 /* Photo/App/BackgroundTaskConfig.swift in Sources */,
+				963B9D32DE0229D2B08C7BE9 /* Photo/App/SemanticSearchService.swift in Sources */,
+				7D3EBDE32935E2EF5E7EF6F7 /* Photo/Clustering/FaceClusterer.swift in Sources */,
+				50053EDA7F0944FB654B5405 /* Photo/Clustering/FaceClusteringAlgorithm.swift in Sources */,
+				4AE352BA749CBCE23D684C2D /* Photo/Clustering/FaceClusteringConfig.swift in Sources */,
+				5921A5997E449171256152F6 /* Photo/Clustering/PerceptualHash.swift in Sources */,
+				485CBDC9CCD7D173399D7BBB /* Photo/Clustering/SceneGrouper.swift in Sources */,
+				7321D39A01554025A186F197 /* Photo/Clustering/SimilarityDetector.swift in Sources */,
+				D629794334F50B8E7A665FBC /* Photo/Controller/PhotoLibraryManager.swift in Sources */,
+				955E1969ACF0B0094985DA4B /* Photo/ML/CLIPQueryTranslator.swift in Sources */,
+				617E9E5E535EF149192D4218 /* Photo/ML/CLIPSceneClassifier.swift in Sources */,
+				AA38F50DB9BEBA5A4F231549 /* Photo/ML/CLIPSceneTags.swift in Sources */,
+				2FFE232B1A1D3D8240716C1D /* Photo/ML/CLIPTokenizer.swift in Sources */,
+				1885CE487E6DA7F06A678DFF /* Photo/ML/CoreMLFaceRecognizer.swift in Sources */,
+				C44A5CE88C0C34214997C45A /* Photo/ML/CoreMLSceneClassifier.swift in Sources */,
+				2555E2F238B6BF44F8730139 /* Photo/ML/Embedding.swift in Sources */,
+				4D82BF3EC7E50000A0C1A9C2 /* Photo/ML/FaceAligner.swift in Sources */,
+				B6302F53569138E1CEE35B9C /* Photo/ML/FaceRecognizer.swift in Sources */,
+				8A0F1B096CF37B324D8D188E /* Photo/ML/FeatureExtractor.swift in Sources */,
+				21D6C1B042B7DC2FCA6D4F0B /* Photo/ML/HeuristicSceneClassifier.swift in Sources */,
+				D79B1DF95869E08CCD373283 /* Photo/ML/MBFFaceRecognizer.swift in Sources */,
+				4035CD7F78BFE41BC66E67F8 /* Photo/ML/MLModelProvider.swift in Sources */,
+				47BADF5FAAAE7835A18567BD /* Photo/ML/MobileCLIP.swift in Sources */,
+				9B16E093A3A5D07062B0D330 /* Photo/ML/SceneClassifier.swift in Sources */,
+				DEC23D92F301352F4D2E055E /* Photo/ML/VisionFaceRecognizer.swift in Sources */,
+				18535AFB087D1FCDDFF707DF /* Photo/ML/VisionFeatureExtractor.swift in Sources */,
+				5D95A9B225AD8724D76A7CFC /* Photo/Model/AnalysisModels.swift in Sources */,
+				F8586B81DC86CA0E65CB088B /* Photo/Model/CoreDataClasses.swift in Sources */,
+				243BD441BF163ACEEB25A7D5 /* Photo/Model/PhotoModels.swift in Sources */,
+				348A35A85D5039CC37E890A3 /* Photo/Persistence/PersistenceController.swift in Sources */,
+				C6E4372950135CDD0CEF7A6A /* Photo/Persistence/Repositories/AnalysisProgressRepository.swift in Sources */,
+				35AB4AC323B404228AFFE725 /* Photo/Persistence/Repositories/DuplicateRepository.swift in Sources */,
+				706F5FCD9C5D91708FF7C44F /* Photo/Persistence/Repositories/PersonClusterRepository.swift in Sources */,
+				439EED1430670F213D398A7A /* Photo/Persistence/Repositories/PhotoAnalysisRepository.swift in Sources */,
+				1DB76276C60D8E0088659FF6 /* Photo/Persistence/Repositories/SceneTagRepository.swift in Sources */,
+				022D01CD29DC48308AC40501 /* Photo/View/AlbumListView.swift in Sources */,
+				C1C62725FB90F94CCD279A1B /* Photo/View/AnalysisDetailView.swift in Sources */,
+				7F1E12E7BD7FB5B30B18A227 /* Photo/View/AnalysisProgressView.swift in Sources */,
+				2D8A23AE7BAE1EC3A6B83116 /* Photo/View/DesignSystem.swift in Sources */,
+				7598F98A8746DFF24E3ABD73 /* Photo/View/DuplicateCleanupView.swift in Sources */,
+				2C96070F5BCDB7A7591E91DB /* Photo/View/EmptyStateView.swift in Sources */,
+				479173090CE8D441A74D4286 /* Photo/View/MergeSheet.swift in Sources */,
+				DBEAF7A9978B14D24232079D /* Photo/View/PersonClusterDetailView.swift in Sources */,
+				EB3443A680E7048B81796BAE /* Photo/View/PersonClusterView.swift in Sources */,
+				732D68964411210B74CCCD64 /* Photo/View/PhotoDetailView.swift in Sources */,
+				84217703DFA42B223E340F1D /* Photo/View/PhotoGridView.swift in Sources */,
+				55CE90970F92968BBB043992 /* Photo/View/PhotoHomeView.swift in Sources */,
+				651F60F1B717D185B9445989 /* Photo/View/SceneAlbumView.swift in Sources */,
+				ED9A31D8A54764A8E170B0E3 /* Photo/View/SceneCategoryView.swift in Sources */,
+				6CC46BFD439F3D22D947146E /* Photo/View/SemanticSearchView.swift in Sources */,
+				5335066DD0CC391926C9C024 /* Photo/View/TagBadge.swift in Sources */,
+				98F77C6E0DA3DB6B4386C97C /* Photo/ViewModels/AnalysisProgressViewModel.swift in Sources */,
+				5A605E69B06EBE7080FB7156 /* Photo/ViewModels/DuplicateCleanupViewModel.swift in Sources */,
+				BCB2FEB569CFFBC75F94C0A0 /* Photo/ViewModels/PersonClusterViewModel.swift in Sources */,
+				C0C21FD66974D6664BF2A7C3 /* Photo/ViewModels/PhotoDetailAnalysisViewModel.swift in Sources */,
+				0FFC1AF71D16AEF83A947C05 /* Photo/ViewModels/SceneTagViewModel.swift in Sources */,
+				7526BF27C7186A0D8BD4905F /* Photo/ViewModels/SemanticSearchViewModel.swift in Sources */,
+				7F265F02C73CCA9B0C522B21 /* Relateo/App/RelateoEnvironment.swift in Sources */,
+				43EBA4CDE40A855885D8043A /* Relateo/App/Route.swift in Sources */,
+				A1CB621DF0A4963595FC97FB /* Relateo/Design/FullScreenContainer.swift in Sources */,
+				DCECF568D9C0C1912126BE5E /* Relateo/Design/Haptics.swift in Sources */,
+				50C741B125126C31C9835D93 /* Relateo/Design/RelateoDesignSystem.swift in Sources */,
+				9F5DD3BBDEEF0687F0B7223F /* Relateo/Design/SkeletonView.swift in Sources */,
+				4D585485E5FC50D48772EFCF /* Relateo/Design/Tokens.swift in Sources */,
+				8BE6D9F363C8A9EF7807A571 /* Relateo/Design/ViewModifiers.swift in Sources */,
+				20059C934B7599D046038958 /* Relateo/Features/RelationshipGraph/ForceDirectedLayout.swift in Sources */,
+				28DBD9E337B70EFEDB760F20 /* Relateo/Features/RelationshipGraph/RelationshipGraphView.swift in Sources */,
+				B105EA12BF86374F0F862925 /* Relateo/Models/Enums.swift in Sources */,
+				4A71420CCB5115174A8151FB /* Relateo/Models/Person.swift in Sources */,
+				61758F545FC38FFA0B5CE458 /* Relateo/Models/PersonImage.swift in Sources */,
+				3F7F40D41571918CDD487D03 /* Relateo/Models/PersonMoment.swift in Sources */,
+				E50036C0919545F40B97FE58 /* Relateo/Models/SourceMeta.swift in Sources */,
+				8779C283E3D9D7FA75292761 /* Relateo/Models/Tag.swift in Sources */,
+				D280ABAD8089E9696C62E69C /* Relateo/Services/AI/AIService.swift in Sources */,
+				C3292AD95D58089D85FB7DD0 /* Relateo/Services/AI/AITypes.swift in Sources */,
+				8E9F615D11FE5D2C65F97F06 /* Relateo/Services/AI/LocalAIService.swift in Sources */,
+				0DA4E66571DB1395702A96BB /* Relateo/Services/Contacts/ContactsImportService.swift in Sources */,
+				20544E56930F94451E6F8377 /* Relateo/Services/Contacts/LocalContactsImportService.swift in Sources */,
+				52C55DE6B09571823D87179F /* Relateo/Services/FaceCluster/Clustering.swift in Sources */,
+				22F501F01891B27C8565CF91 /* Relateo/Services/FaceCluster/FaceClusterService.swift in Sources */,
+				04BCD6C934E22CA6B1101D4A /* Relateo/Services/FaceCluster/LocalFaceClusterService.swift in Sources */,
+				1D145EC0A5F72D58A0D83F02 /* Relateo/Services/OCR/LocalOCRService.swift in Sources */,
+				CFBCF873E2F44039B87DE26E /* Relateo/Services/OCR/OCRService.swift in Sources */,
+				29FA47310A5DABA5EFD10348 /* Relateo/Services/OCR/WeChatScreenshotParser.swift in Sources */,
+				D1BFB9A70B77F22579398D47 /* Relateo/Services/Permissions/PermissionService.swift in Sources */,
+				CEE95BFC968F4FF3818B980E /* Relateo/Utilities/Errors.swift in Sources */,
+				90A3E10DA3F6251C79845437 /* Relateo/Utilities/Extensions.swift in Sources */,
+				1329921C35F62C5245CA3D97 /* Relateo/Utilities/ImageUtils.swift in Sources */,
+				1F03C044CE4ECF7F4D92CBAB /* Relateo/ViewModels/ContactsImportViewModel.swift in Sources */,
+				D21EDA437CF71CFA0703205F /* Relateo/ViewModels/PersonDetailViewModel.swift in Sources */,
+				C85F7588A4A8837F012CB55A /* Relateo/ViewModels/PersonLibraryViewModel.swift in Sources */,
+				2BD1B71AED1A04ADCA22129B /* Relateo/ViewModels/PhotoImportViewModel.swift in Sources */,
+				153EBDEC006872D73557E5C0 /* Relateo/ViewModels/WeChatOCRViewModel.swift in Sources */,
+				83610E414ACC542D02916163 /* Relateo/Views/Add/AIAnalysisImporterView.swift in Sources */,
+				B7A80760EF7DEAC28632AE2D /* Relateo/Views/Add/AddSourceView.swift in Sources */,
+				0528CED25352681EDB3E7102 /* Relateo/Views/Add/ContactsImportView.swift in Sources */,
+				78BFC15EEFA08CF9765582E4 /* Relateo/Views/Add/ManualPersonAddView.swift in Sources */,
+				2DA209DF2A0DB12BFF4C14DB /* Relateo/Views/Add/PhotoClusterResultView.swift in Sources */,
+				465D28F76FF43FD966EFC21F /* Relateo/Views/Add/PhotoImportView.swift in Sources */,
+				66A6EAFF29C5CC5AF2E94C5F /* Relateo/Views/Add/WeChatOCRImportView.swift in Sources */,
+				461461B745A574DE2EAD4ABA /* Relateo/Views/Components/AvatarView.swift in Sources */,
+				C21730654B355717567F74FD /* Relateo/Views/Components/LoadingOverlay.swift in Sources */,
+				965F542C64EA734A4A4C4111 /* Relateo/Views/Components/PermissionDeniedView.swift in Sources */,
+				680390F891A55E7399435FD2 /* Relateo/Views/Detail/ImageGalleryView.swift in Sources */,
+				A3C6011AE949B37499F406FE /* Relateo/Views/Detail/PersonDetailView.swift in Sources */,
+				14D481C094AFD442AB8A530B /* Relateo/Views/Detail/PersonEditView.swift in Sources */,
+				E3BD59261E46EF189CEE652E /* Relateo/Views/Detail/PersonHomeDetailView.swift in Sources */,
+				4651F1B397BD5F0BA9C130F0 /* Relateo/Views/Detail/TagEditorView.swift in Sources */,
+				DF4CBFF4EDDF57E9C092DFD5 /* Relateo/Views/Library/PersonGridView.swift in Sources */,
+				73EE646B52A3757F4CB03DC9 /* Relateo/Views/Library/PersonHomeView.swift in Sources */,
+				D2468D91EDBE9E8A0DFC450E /* Relateo/Views/Library/PersonLibraryView.swift in Sources */,
+				B6972139B02E04A8444CD7E3 /* Relateo/Views/Library/PersonRowView.swift in Sources */,
+				76CA789196DA71B9580E1FA5 /* Relateo/Views/Library/PersonSearchView.swift in Sources */,
+				200BA77682284DC0C98BFCA6 /* Relateo/Views/Library/TagFilterBar.swift in Sources */,
+				79CEFD69FD2CC9FCD29DE7AF /* Services/HealthService.swift in Sources */,
+				564BDAE4DF470C56C327B1DB /* Services/LocationService.swift in Sources */,
+				BBF3ADE44E7D4B4A86C232EF /* Services/Permissions.swift in Sources */,
+				D88257D6817FA25BACE63F7C /* Services/PhotoService.swift in Sources */,
+				F31A721648C037E40E498AAA /* Services/VisionService.swift in Sources */,
+				C282360C442F2A50B9E23123 /* UI/ChatView.swift in Sources */,
+				A1C565B1A74194A62CC7CCDB /* UI/Components/ComposerBar.swift in Sources */,
+				29F3977A9905DAFD87F29BA8 /* UI/Components/MarkdownText.swift in Sources */,
+				09957955A557DB66243D98A2 /* UI/Components/MessageBubble.swift in Sources */,
+				36ED1B33D1865260359A94FC /* UI/Components/ToolCallView.swift in Sources */,
+				1FD457F83343082221FAA9CC /* UI/ContentView.swift in Sources */,
+				5A577A0077EA0520ACAADE79 /* UI/ConversationListView.swift in Sources */,
+				DFB02DB17FC7C610D940BD21 /* UI/DownloadedModelsView.swift in Sources */,
+				CFBD2F4EEA098EF9C0F9A431 /* UI/GlassPillStyle.swift in Sources */,
+				0B77BC6DB9752AFE9E6E847B /* UI/ModelCatalogView.swift in Sources */,
+				156E8220F0F74649EAEB995C /* UI/ModelDownloadRow.swift in Sources */,
+				AAC85C988F4DE1A60513F028 /* UI/PermissionsView.swift in Sources */,
+				B87B9DF3F6DC6749CCCB8D57 /* UI/RootTabView.swift in Sources */,
+				A347CADD07104ADBD812972B /* UI/SettingsHomeView.swift in Sources */,
+				52DAEBF31E7DE5E67075C03B /* UI/SettingsView.swift in Sources */,
+				C18CE7938424938DDB939F2F /* UI/Theme.swift in Sources */,
+				527BBE6F47F69F79F2851472 /* iPhoneAgentApp.swift in Sources */,
+				82D1F2C2C5434DB9C16FFE8F /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage in Sources */,
+				70946BDA6C490CFE97DA929D /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage in Sources */,
+				7418D1FCABA7A449C9811DF0 /* Photo/ML/MLModels/w600k_mbf.mlpackage in Sources */,
+				DA20807DDD8AA45A13208F48 /* Photo/Model/PhotoManager.xcdatamodeld in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8C6CC8DB85E0E4FCFD7EC63E = {
-			isa = "PBXTargetDependency";
-			target = "97E2F062F4CAED60377FCD83";
-			targetProxy = "F1981E74AB3786725C5F3BF1";
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8C6CC8DB85E0E4FCFD7EC63E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 97E2F062F4CAED60377FCD83 /* iPhoneAgent */;
+			targetProxy = F1981E74AB3786725C5F3BF1 /* PBXContainerItemProxy */;
 		};
-		F1981E74AB3786725C5F3BF1 = {
-			isa = "PBXContainerItemProxy";
-			containerPortal = "B1402820E55A6D9A95B2855D";
-			proxyType = 1;
-			remoteGlobalIDString = "97E2F062F4CAED60377FCD83";
-			remoteInfo = "iPhoneAgent";
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		54AC8BA992473279B4287C54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.iPhoneAgentTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/$(BUNDLE_EXECUTABLE)";
+			};
+			name = Release;
 		};
-		7FF147ACBEAC69AD2D4CDA66 = {
-			isa = "XCBuildConfiguration";
+		7FF147ACBEAC69AD2D4CDA66 /* Debug */ = {
+			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = "YES_AGGRESSIVE";
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
@@ -2415,7 +1008,7 @@
 				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = "YES_ERROR";
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
@@ -2424,53 +1017,104 @@
 				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = "YES_ERROR";
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = "YES_AGGRESSIVE";
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_BITCODE = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = "gnu17";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1"
-					"$(inherited)"
+					"DEBUG=1",
+					"$(inherited)",
 				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = "YES_ERROR";
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = "YES_AGGRESSIVE";
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MTL_ENABLE_DEBUG_INFO = "INCLUDE_SOURCE";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				SDKROOT = "iphoneos";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = (
-					"DEBUG"
-					"$(inherited)"
-				);
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_STRICT_CONCURRENCY = "minimal";
-				SWIFT_VERSION = "5.9";
-				ENABLE_BITCODE = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
 			};
-			name = "Debug";
+			name = Debug;
 		};
-		C9000F6CB1462B41E056A5CD = {
-			isa = "XCBuildConfiguration";
+		957627E078121EC5849F361F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.iPhoneAgentTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/$(BUNDLE_EXECUTABLE)";
+			};
+			name = Debug;
+		};
+		B978A2A7897539C2B1C7879E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iPhoneAgent/Resources/iPhoneAgent.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = S6UKJ5YS9C;
+				ENABLE_BITCODE = NO;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/iPhoneAgent/Photo/Clustering/InfoMapLib";
+				INFOPLIST_FILE = iPhoneAgent/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-linfomapcluster",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.weituo.artest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = iPhoneAgent/Photo/Clustering/InfoMapBridge.h;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C9000F6CB1462B41E056A5CD /* Release */ = {
+			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = "YES_AGGRESSIVE";
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
@@ -2479,7 +1123,7 @@
 				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = "YES_ERROR";
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
@@ -2488,165 +1132,151 @@
 				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = "YES_ERROR";
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = "YES_AGGRESSIVE";
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_BITCODE = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = "gnu17";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1"
-					"$(inherited)"
+					"DEBUG=1",
+					"$(inherited)",
 				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = "YES_ERROR";
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = "YES_AGGRESSIVE";
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				SDKROOT = "iphoneos";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = (
-					"$(inherited)"
-				);
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_STRICT_CONCURRENCY = "minimal";
-				SWIFT_VERSION = "5.9";
-				ENABLE_BITCODE = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
 			};
-			name = "Release";
+			name = Release;
 		};
-		B978A2A7897539C2B1C7879E = {
-			isa = "XCBuildConfiguration";
+		D3A781875343152B9D6310FA /* Release */ = {
+			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
-				CODE_SIGN_ENTITLEMENTS = "iPhoneAgent/Resources/iPhoneAgent.entitlements";
-				CODE_SIGN_STYLE = "Automatic";
-				CURRENT_PROJECT_VERSION = "1";
-				ENABLE_TESTABILITY = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "iPhoneAgent/Resources/Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)"
-					"@executable_path/Frameworks"
-				);
-				MARKETING_VERSION = "1.0";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.example.iPhoneAgent";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_STRICT_CONCURRENCY = "minimal";
-				SWIFT_VERSION = "5.9";
-				TARGETED_DEVICE_FAMILY = "1,2";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iPhoneAgent/Resources/iPhoneAgent.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = S6UKJ5YS9C;
 				ENABLE_BITCODE = NO;
-			};
-			name = "Debug";
-		};
-		D3A781875343152B9D6310FA = {
-			isa = "XCBuildConfiguration";
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
-				CODE_SIGN_ENTITLEMENTS = "iPhoneAgent/Resources/iPhoneAgent.entitlements";
-				CODE_SIGN_STYLE = "Automatic";
-				CURRENT_PROJECT_VERSION = "1";
 				ENABLE_TESTABILITY = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "iPhoneAgent/Resources/Info.plist";
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/iPhoneAgent/Photo/Clustering/InfoMapLib";
+				INFOPLIST_FILE = iPhoneAgent/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)"
-					"@executable_path/Frameworks"
+					"$(inherited)",
+					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = "1.0";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.example.iPhoneAgent";
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-linfomapcluster",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.weituo.artest;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_STRICT_CONCURRENCY = "minimal";
-				SWIFT_VERSION = "5.9";
+				SWIFT_OBJC_BRIDGING_HEADER = iPhoneAgent/Photo/Clustering/InfoMapBridge.h;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				ENABLE_BITCODE = NO;
 			};
-			name = "Release";
+			name = Release;
 		};
-		957627E078121EC5849F361F = {
-			isa = "XCBuildConfiguration";
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = "Automatic";
-				CURRENT_PROJECT_VERSION = "1";
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
-				MARKETING_VERSION = "1.0";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.example.iPhoneAgentTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_STRICT_CONCURRENCY = "minimal";
-				SWIFT_VERSION = "5.9";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/$(BUNDLE_EXECUTABLE)";
-				ENABLE_BITCODE = NO;
-			};
-			name = "Debug";
-		};
-		54AC8BA992473279B4287C54 = {
-			isa = "XCBuildConfiguration";
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = "Automatic";
-				CURRENT_PROJECT_VERSION = "1";
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
-				MARKETING_VERSION = "1.0";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.example.iPhoneAgentTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_STRICT_CONCURRENCY = "minimal";
-				SWIFT_VERSION = "5.9";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/$(BUNDLE_EXECUTABLE)";
-				ENABLE_BITCODE = NO;
-			};
-			name = "Release";
-		};
-		3759A43C0A19BE878AE103B4 = {
-			isa = "XCConfigurationList";
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		35E14DCF22373D6AD132024C /* Build configuration list for PBXNativeTarget "iPhoneAgent" */ = {
+			isa = XCConfigurationList;
 			buildConfigurations = (
-				"7FF147ACBEAC69AD2D4CDA66"
-				"C9000F6CB1462B41E056A5CD"
+				B978A2A7897539C2B1C7879E /* Debug */,
+				D3A781875343152B9D6310FA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = "Release";
+			defaultConfigurationName = Release;
 		};
-		35E14DCF22373D6AD132024C = {
-			isa = "XCConfigurationList";
+		3759A43C0A19BE878AE103B4 /* Build configuration list for PBXProject "iPhoneAgent" */ = {
+			isa = XCConfigurationList;
 			buildConfigurations = (
-				"B978A2A7897539C2B1C7879E"
-				"D3A781875343152B9D6310FA"
+				7FF147ACBEAC69AD2D4CDA66 /* Debug */,
+				C9000F6CB1462B41E056A5CD /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = "Release";
+			defaultConfigurationName = Release;
 		};
-		F706941F3126431A9687FD27 = {
-			isa = "XCConfigurationList";
+		F706941F3126431A9687FD27 /* Build configuration list for PBXNativeTarget "iPhoneAgentTests" */ = {
+			isa = XCConfigurationList;
 			buildConfigurations = (
-				"957627E078121EC5849F361F"
-				"54AC8BA992473279B4287C54"
+				957627E078121EC5849F361F /* Debug */,
+				54AC8BA992473279B4287C54 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = "Release";
+			defaultConfigurationName = Release;
 		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ml-explore/mlx-swift-lm";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+		F1A2B3C4D5E6F7A8B9C0D1E2 /* XCRemoteSwiftPackageReference "swift-transformers" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/huggingface/swift-transformers";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXLLM;
+		};
+		A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXLMCommon;
+		};
+		A7B8C9D0E1F2A3B4C5D6E7F8 /* MLXVLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D4E5F6A7B8C9D0E1F2 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXVLM;
+		};
+		F2A3B4C5D6E7F8A9B0C1D2E3 /* Tokenizers */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1A2B3C4D5E6F7A8B9C0D1E2 /* XCRemoteSwiftPackageReference "swift-transformers" */;
+			productName = Tokenizers;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = "B1402820E55A6D9A95B2855D";
+	rootObject = B1402820E55A6D9A95B2855D /* Project object */;
 }

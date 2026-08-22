@@ -85,15 +85,11 @@ final class CLIPSceneClassifier: SceneClassifier {
     /// - Parameter imageEmbedding: 照片的 CLIP image embedding。
     /// - Returns: 命中的场景标签列表（按置信度降序，最多 maxLabels 个）。
     func classifyByEmbedding(_ imageEmbedding: CLIPEmbedding) -> [PhotoSceneClassification] {
-        var results: [PhotoSceneClassification] = []
+        var results: [(label: String, confidence: Float)] = []
         for (i, tag) in tags.enumerated() {
             let sim = imageEmbedding.cosine(to: tagEmbeddings[i])
             if sim >= confidenceThreshold {
-                results.append(CLIPSceneClassification(
-                    tagID: tag.id,
-                    label: tag.label,
-                    confidence: sim
-                ))
+                results.append((label: tag.label, confidence: sim))
             }
         }
         // 按置信度降序，取 top-K。
@@ -104,7 +100,7 @@ final class CLIPSceneClassifier: SceneClassifier {
         }
     }
 
-    /// 把 CLIPSceneClassification 数组转为 label 数组（供 SceneTag 关系持久化用）。
+    /// 把 PhotoSceneClassification 数组转为 label 数组（供 SceneTag 关系持久化用）。
     static func toLabels(_ classifications: [PhotoSceneClassification]) -> [String] {
         classifications.map { $0.label }
     }

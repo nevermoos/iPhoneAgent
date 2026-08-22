@@ -37,7 +37,15 @@ struct LocalFaceClusterService: FaceClusterService {
             let repIndex = indices.first ?? 0
             let representative = samples[repIndex]
             let data = ImageUtils.jpegData(from: representative.crop, quality: 0.85) ?? Data()
-            let members = indices.map { samples[$0].identifier }
+            // 成员数量 = 去重后的照片数（同一人一图多脸只计一张），保序。
+            var seen = Set<String>()
+            var members: [String] = []
+            for idx in indices {
+                let id = samples[idx].identifier
+                if seen.insert(id).inserted {
+                    members.append(id)
+                }
+            }
             return FaceCluster(
                 clusterId: UUID(),
                 representativeImageData: data,

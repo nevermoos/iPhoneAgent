@@ -19,6 +19,9 @@ protocol PersonClusterRepository {
     func setPinned(clusterID: String, pinned: Bool) async throws
     /// 用聚类结果整体替换现有人物组（重聚类时调用）。
     func storeClusters(_ results: [PersonClusterResult]) async throws
+    /// 人物组代表照片中该人物的人脸框（Vision 归一化坐标，原点左下）。
+    /// 供 UI 按「与人脉聚类结果同款」的方式裁切人脸头像。
+    func representativeFaceBox(forCluster clusterID: String) async -> CGRect?
 }
 
 struct CoreDataPersonClusterRepository: PersonClusterRepository {
@@ -27,15 +30,27 @@ struct CoreDataPersonClusterRepository: PersonClusterRepository {
 
     func listClusters() async -> [PersonClusterValue] {
         (try? await controller.performBackgroundRead { context in
+            // memberCount 语义 = 该人物出现的照片数（localIdentifier 去重），
+            // 与关系图谱 fetchCooccurrence 的 photoCount 口径一致；
+            // 不能用 FaceRecord 关系数（同一人一图多脸会被重复计）。
+            let faceReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
+            faceReq.propertiesToFetch = ["personClusterID", "localIdentifier"]
+            let faces = try context.fetch(faceReq)
+            var photoCountByCluster: [String: Set<String>] = [:]
+            for f in faces {
+                guard let cid = f.personClusterID,
+                      let localID = f.localIdentifier else { continue }
+                photoCountByCluster[cid, default: []].insert(localID)
+            }
+
             let req: NSFetchRequest<PersonCluster> = PersonCluster.fetchRequest()
             let all = try context.fetch(req)
             return all.map { cluster in
-                let count = (cluster.faces as? Set<FaceRecord>)?.count ?? 0
-                return PersonClusterValue(
+                PersonClusterValue(
                     clusterID: cluster.clusterID,
                     displayName: cluster.displayName,
                     representativeLocalIdentifier: cluster.representativeLocalIdentifier,
-                    memberCount: count,
+                    memberCount: photoCountByCluster[cluster.clusterID]?.count ?? 0,
                     isPinned: cluster.isPinned
                 )
             }.sorted {
@@ -66,14 +81,23 @@ struct CoreDataPersonClusterRepository: PersonClusterRepository {
             let clusterReq: NSFetchRequest<PersonCluster> = PersonCluster.fetchRequest()
             clusterReq.predicate = NSPredicate(format: "clusterID IN %@", clusterIDs)
             let clusters = try context.fetch(clusterReq)
+            // memberCount = 去重照片数（与 listClusters 口径一致）。
+            let allFaceReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
+            allFaceReq.predicate = NSPredicate(format: "personClusterID IN %@", clusterIDs)
+            allFaceReq.propertiesToFetch = ["personClusterID", "localIdentifier"]
+            var photoCountByCluster: [String: Set<String>] = [:]
+            for f in try context.fetch(allFaceReq) {
+                guard let cid = f.personClusterID,
+                      let localID = f.localIdentifier else { continue }
+                photoCountByCluster[cid, default: []].insert(localID)
+            }
             return clusters
                 .map { cluster in
-                    let count = (cluster.faces as? Set<FaceRecord>)?.count ?? 0
-                    return PersonClusterValue(
+                    PersonClusterValue(
                         clusterID: cluster.clusterID,
                         displayName: cluster.displayName,
                         representativeLocalIdentifier: cluster.representativeLocalIdentifier,
-                        memberCount: count,
+                        memberCount: photoCountByCluster[cluster.clusterID]?.count ?? 0,
                         isPinned: cluster.isPinned
                     )
                 }
@@ -112,12 +136,20 @@ struct CoreDataPersonClusterRepository: PersonClusterRepository {
 
     func storeClusters(_ results: [PersonClusterResult]) async throws {
         try await controller.performBackgroundTask { context in
-            // 清空旧分组（FaceRecord 因 Nullify 规则保留）。
+            // 清空旧分组（FaceRecord 因 Nullify 规则保留，personClusterID 需显式重置）。
             let oldReq: NSFetchRequest<PersonCluster> = PersonCluster.fetchRequest()
-            for c in try context.fetch(oldReq) { context.delete(c) }
+            let oldClusters = try context.fetch(oldReq)
+            let oldIDs = oldClusters.compactMap { $0.clusterID }
+            if !oldIDs.isEmpty {
+                let faceResetReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
+                faceResetReq.predicate = NSPredicate(format: "personClusterID IN %@", oldIDs)
+                for fr in try context.fetch(faceResetReq) {
+                    fr.personClusterID = nil
+                }
+            }
+            for c in oldClusters { context.delete(c) }
 
             for result in results {
-                let uniqueMembers = Array(Set(result.memberLocalIdentifiers))
                 let cluster = PersonCluster(context: context)
                 cluster.clusterID = result.clusterID
                 cluster.representativeLocalIdentifier = result.representativeLocalIdentifier
@@ -125,15 +157,48 @@ struct CoreDataPersonClusterRepository: PersonClusterRepository {
                 cluster.createdAt = Date()
                 cluster.updatedAt = Date()
 
-                let faceReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
-                faceReq.predicate = NSPredicate(format: "localIdentifier IN %@", uniqueMembers)
-                let faces = try context.fetch(faceReq)
-                for fr in faces {
-                    fr.personClusterID = result.clusterID
-                    fr.person = cluster
+                // 关键：按人脸记录 id 精确指派，绝不能按 localIdentifier 查——
+                // 后者会把同一张合影里属于其他人物的人脸也抢给当前簇，
+                // 导致 memberCount 与共现关系（关系图谱）全部错乱。
+                if !result.memberFaceIDs.isEmpty {
+                    let faceReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
+                    faceReq.predicate = NSPredicate(format: "id IN %@", result.memberFaceIDs)
+                    for fr in try context.fetch(faceReq) {
+                        fr.personClusterID = result.clusterID
+                        fr.person = cluster
+                    }
+                } else {
+                    // 兼容旧调用（无 faceID）：按照片查出的脸只指派未被认领的，
+                    // 避免后处理的簇抢走先处理簇已指派的人脸。
+                    let uniqueMembers = Array(Set(result.memberLocalIdentifiers))
+                    let faceReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
+                    faceReq.predicate = NSPredicate(format: "localIdentifier IN %@ AND personClusterID == nil", uniqueMembers)
+                    for fr in try context.fetch(faceReq) {
+                        fr.personClusterID = result.clusterID
+                        fr.person = cluster
+                    }
                 }
             }
         }
+    }
+
+    func representativeFaceBox(forCluster clusterID: String) async -> CGRect? {
+        (try? await controller.performBackgroundRead { context in
+            // 先取该人物组的代表照片 localIdentifier。
+            let clusterReq: NSFetchRequest<PersonCluster> = PersonCluster.fetchRequest()
+            clusterReq.predicate = NSPredicate(format: "clusterID == %@", clusterID)
+            clusterReq.fetchLimit = 1
+            guard let cluster = try context.fetch(clusterReq).first,
+                  let repID = cluster.representativeLocalIdentifier,
+                  !repID.isEmpty else { return nil }
+            // 再取代表照片中属于该人物的人脸框（一张照片同一人可能有多条记录，取第一条）。
+            let faceReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
+            faceReq.predicate = NSPredicate(format: "personClusterID == %@ AND localIdentifier == %@",
+                                             clusterID, repID)
+            faceReq.fetchLimit = 1
+            guard let fr = try context.fetch(faceReq).first else { return nil }
+            return CGRect(x: fr.bboxX, y: fr.bboxY, width: fr.bboxW, height: fr.bboxH)
+        }) ?? nil
     }
 
     // MARK: - 内部

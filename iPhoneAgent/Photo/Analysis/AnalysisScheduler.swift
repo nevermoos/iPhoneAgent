@@ -14,6 +14,11 @@ final class AnalysisScheduler: ObservableObject {
     private let queue = OperationQueue()
     /// 当前正在执行的 Operation（用于暂停时取消其内部 Task）。
     private var currentOp: AnalysisOperation?
+    /// 运行代际计数：每次 start/restart/pause 递增。
+    /// 旧 Operation 的 completionBlock 是异步派发到主线程的，可能在新一轮运行
+    /// 已开始后才执行——若不区分代际，会把新运行的 isRunning 错误置回 false
+    /// （表现为「点了继续又开始，但按钮状态乱跳」）。completion 只处理自己代际的收尾。
+    private var runGeneration = 0
 
     @Published var isRunning = false
     @Published var progress: AnalysisProgressValue
@@ -39,7 +44,23 @@ final class AnalysisScheduler: ObservableObject {
             .compactMap { $0.object as? AnalysisProgressValue }
             .receive(on: DispatchQueue.main)
             .sink { [weak self] latest in
-                self?.progress = latest
+                guard let self else { return }
+                // 丢弃迟到的 running 通知：pause() 同步置 paused 后，pipeline 在退出前
+                // post 的最后一条 running 进度可能仍排在主队列里晚到，
+                // 不过滤会把 UI 状态从「已暂停」错误翻回「正在分析」。
+                if !self.isRunning && latest.status == .running { return }
+                self.progress = latest
+            }
+            .store(in: &cancellables)
+
+        // 退后台 / 切换 APP（含下拉控制中心等失活场景）自动暂停分析：
+        // iOS 后台 CPU 时间受限，长任务继续跑只会被系统冻结、留下脏进度，
+        // 主动暂停 + 断点续算才是正确姿势。
+        NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)
+            .merge(with: NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification))
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.pauseIfRunning()
             }
             .store(in: &cancellables)
 
@@ -51,13 +72,16 @@ final class AnalysisScheduler: ObservableObject {
         guard !isRunning else { return }
         guard canRun() else { return }
         isRunning = true
+        runGeneration += 1
+        let gen = runGeneration
         let op = AnalysisOperation(pipeline: pipeline)
         currentOp = op
         op.completionBlock = { [weak self] in
             DispatchQueue.main.async {
-                self?.currentOp = nil
-                self?.isRunning = false
-                Task { await self?.reloadProgress() }
+                guard let self, self.runGeneration == gen else { return }
+                self.currentOp = nil
+                self.isRunning = false
+                Task { await self.reloadProgress() }
             }
         }
         queue.addOperation(op)
@@ -68,23 +92,30 @@ final class AnalysisScheduler: ObservableObject {
         guard !isRunning else { return }
         guard canRun() else { return }
         isRunning = true
+        runGeneration += 1
+        let gen = runGeneration
         let op = AnalysisOperation(pipeline: pipeline, resetFirst: true)
         currentOp = op
         op.completionBlock = { [weak self] in
             DispatchQueue.main.async {
-                self?.currentOp = nil
-                self?.isRunning = false
-                Task { await self?.reloadProgress() }
+                guard let self, self.runGeneration == gen else { return }
+                self.currentOp = nil
+                self.isRunning = false
+                Task { await self.reloadProgress() }
             }
         }
         queue.addOperation(op)
     }
 
     /// 暂停（取消正在运行的 Operation 的 Task，进度记为 paused 以便续算）。
-    /// 关键修复：之前 UI 状态（isRunning/progress.status）在异步 Task 里更新，
-    /// 按下暂停后按钮不会立即从「暂停分析」变为「继续分析」，给用户「按钮没反应」的感觉。
-    /// 现改为：同步设置 isRunning=false 与 progress.status=.paused（主线程 @Published 立即触发重绘），
-    /// 持久化保存放后台 Task（不影响 UI 响应速度）。
+    ///
+    /// 生效链路（三层，全部同步/立即）：
+    ///   1. currentOp.cancel() → Operation 内部 Task.cancel()
+    ///      → pipeline 循环在「批/张/照片内」三级检查 Task.isCancelled，立即退出
+    ///      → pipeline 在退出前把真实进度（processed）以 paused 状态落盘；
+    ///   2. UI 状态同步翻转（@Published 主线程立即重绘，按钮文案即时变化）；
+    ///   3. runGeneration 递增，使旧 Operation 的 completionBlock 失效——
+    ///      它是异步派发回主线程的，若不失效会在新一轮运行开始后把 isRunning 错误置回 false。
     func pause() {
         // 1) 同步取消当前 Operation 的 Task + 排队 Operation（主线程，立即生效）。
         currentOp?.cancel()
@@ -92,7 +123,6 @@ final class AnalysisScheduler: ObservableObject {
         queue.isSuspended = false
 
         // 2) 同步刷新 UI 状态（@Published，主线程立即触发重绘，按钮文案即时变化）。
-        //    progress 持久化值由后台 Task 读取并保存，但 UI 展示的 status 先置 paused。
         let snapshot = progress
         let updated = AnalysisProgressValue(
             singletonID: snapshot.singletonID, totalCount: snapshot.totalCount,
@@ -104,17 +134,20 @@ final class AnalysisScheduler: ObservableObject {
         self.isRunning = false
         self.currentOp = nil
 
-        // 3) 后台异步持久化 paused 状态（不阻塞 UI）。
+        // 3) 使旧 Operation 的 completionBlock 失效（防止其晚到把新运行状态改坏）。
+        runGeneration += 1
+
+        // 4) 兜底持久化：用当前 UI 快照落盘 paused（不 load——避免读到中间态把进度回退）。
+        //    权威值由 pipeline 取消退出路径写入（processed 为真实完成数），此处仅兜底。
         Task {
-            let loaded = await progressRepo.load()
-            let persisted = AnalysisProgressValue(
-                singletonID: loaded.singletonID, totalCount: loaded.totalCount,
-                processedCount: loaded.processedCount, status: .paused,
-                lastProcessedLocalIdentifier: loaded.lastProcessedLocalIdentifier,
-                faceThresholdSnapshot: loaded.faceThresholdSnapshot
-            )
-            try? await progressRepo.save(persisted)
+            try? await progressRepo.save(updated)
         }
+    }
+
+    /// 仅在运行中才暂停（退后台 / 切 APP 通知回调用）。
+    func pauseIfRunning() {
+        guard isRunning else { return }
+        pause()
     }
 
     /// 恢复。

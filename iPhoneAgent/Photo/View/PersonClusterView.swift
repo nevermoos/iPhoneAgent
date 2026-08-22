@@ -71,7 +71,7 @@ struct PersonClusterView: View {
     private func personCell(_ cluster: PersonClusterValue) -> some View {
         NavigationLink(value: cluster) {
             VStack(alignment: .leading, spacing: 6) {
-                PersonFaceImage(localID: cluster.representativeLocalIdentifier, vm: vm)
+                PersonFaceCropImage(cluster: cluster, vm: vm)
                     .frame(height: 110)
                     .frame(maxWidth: .infinity)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -170,6 +170,39 @@ struct PersonFaceImage: View {
     private func load() {
         guard let localID, !localID.isEmpty else { return }
         vm.loadImage(for: localID, size: CGSize(width: 240, height: 240)) { img in
+            image = img
+        }
+    }
+}
+
+/// 人脸裁切头像：按人物组代表照片中该人物的人脸框裁切，
+/// 与人脉「相册聚类添加人物」的代表头像同一视觉（人脸特写，非整图）。
+struct PersonFaceCropImage: View {
+    let cluster: PersonClusterValue
+    let vm: PersonClusterViewModel
+    @State private var image: UIImage?
+
+    var body: some View {
+        Group {
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                // 占位：中性灰底 + 人形剪影（深浅两种主题风格下均适用）。
+                ZStack {
+                    Color(.systemGray5)
+                    Image(systemName: "person.crop.circle")
+                        .font(.system(size: 30, weight: .regular))
+                        .foregroundStyle(Color(.systemGray3))
+                }
+            }
+        }
+        .onAppear { load() }
+    }
+
+    private func load() {
+        vm.loadFaceCrop(for: cluster, size: CGSize(width: 240, height: 240)) { img in
             image = img
         }
     }

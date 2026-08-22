@@ -10,8 +10,23 @@ struct FaceClusterInput {
 /// 聚类结果：一个人物组。
 struct PersonClusterResult {
     let clusterID: String
+    /// 成员照片 localIdentifier（已去重，语义 = 该人物出现的照片数）。
     let memberLocalIdentifiers: [String]
+    /// 成员人脸记录 id（精确到每张脸，storeClusters 按此指派归属）。
+    /// 必须保留：一张合影里多张脸分属不同人物，若只按 localIdentifier 回写，
+    /// 会把照片里别人的脸也抢给当前簇，导致 memberCount 与共现关系统计错乱。
+    let memberFaceIDs: [String]
     let representativeLocalIdentifier: String
+
+    init(clusterID: String,
+         memberLocalIdentifiers: [String],
+         memberFaceIDs: [String] = [],
+         representativeLocalIdentifier: String) {
+        self.clusterID = clusterID
+        self.memberLocalIdentifiers = memberLocalIdentifiers
+        self.memberFaceIDs = memberFaceIDs
+        self.representativeLocalIdentifier = representativeLocalIdentifier
+    }
 }
 
 /// 人脸聚类入口。

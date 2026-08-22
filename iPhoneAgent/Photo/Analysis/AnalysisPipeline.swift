@@ -58,13 +58,15 @@ struct AnalysisPipeline {
         post(progress)
 
         var processed = baseProcessed
-        for batch in stride(from: 0, to: pending.count, by: batchSize) {
+        // 暂停响应：批与张两级检查 Task.isCancelled，取消后立即退出（当前张不再开始）。
+        // 注意不能用 `try? await Task.checkCancellation()`——try? 会吞掉 CancellationError
+        // 继续执行下一行，循环根本不会退出（这正是「按暂停后分析还在偷偷跑」的根因）。
+        outerLoop: for batch in stride(from: 0, to: pending.count, by: batchSize) {
+            if Task.isCancelled { break }
             let end = min(batch + batchSize, pending.count)
             let slice = Array(pending[batch..<end])
             for localID in slice {
-                // 暂停响应：在每张照片处理前检查 Task 取消状态，
-                // 取消后立即退出循环，保证「点击暂停就暂停」。
-                try? await Task.checkCancellation()
+                if Task.isCancelled { break outerLoop }
                 await processOne(localID)
                 processed += 1
                 progress.processedCount = processed
@@ -116,7 +118,12 @@ struct AnalysisPipeline {
     // MARK: - 单张处理
 
     private func processOne(_ localID: String) async {
+        // 暂停响应：任务已取消时不再开始新照片（含最耗时的原图 IO）。
+        guard !Task.isCancelled else { return }
         guard let image = await photoLibrary.analysisImage(for: localID) else { return }
+        // 图片加载后再次检查：IO 期间用户可能按了暂停，此时放弃该张
+        // （未写库、未计数，续算时会重新处理，进度不会错）。
+        guard !Task.isCancelled else { return }
         do {
             let faces = try await mlProvider.faceRecognizer.detectAndEmbed(image)
 
@@ -173,24 +180,82 @@ struct AnalysisPipeline {
     // MARK: - 聚类
 
     private func clusterAll() async {
+        // 人物聚类：与人脉模块「从相册聚类添加人物」（LocalFaceClusterService）使用
+        // 同一套算法与阈值——RelateoFaceClusteringAlgorithm 两阶段（贪心指派 + 簇间合并），
+        // 保证照片页人物与人脉聚类的人物数量、分组逻辑完全一致。
+        // 样本粒度也一致：每张照片的每张人脸（FaceRecord）都是独立聚类样本。
         let faceInputs = await photoRepo.fetchFaceInputs()
-        let clusterResults = FaceClusterer().cluster(faceInputs, threshold: settings.faceThreshold)
+        let clusterResults = Self.clusterFaces(faceInputs)
         try? await personRepo.storeClusters(clusterResults)
 
-        // 场景分组：合并两类标签。
-        //   1) CLIP 语义标签：基于每张照片命中的 50 个 CLIP 场景 tag（sceneLabelsCSV）。
-        //   2) 视觉相似分组：基于 FeaturePrint 余弦相似度的视觉聚类（同一场景/事件）。
-        // 两者都存入 SceneTag 关系，UI 可统一展示。
-        let sceneLabelInputs = await photoRepo.fetchSceneInputs()
-        let semanticResults = SceneGrouper().groupByLabels(sceneLabelInputs)
-        let featureInputs = await photoRepo.fetchFeaturePrintInputs()
-        let visualResults = SceneGrouper().group(featureInputs)
-        let allSceneResults = semanticResults + visualResults
-        try? await sceneRepo.storeSceneTags(allSceneResults)
+        // 场景分组：完全由 CLIP 语义标签驱动（多标签，一张照片可归入多个场景）。
+        // 每次整理都用「最新标签库 + 已存 CLIP embedding」重新分类并写回 sceneLabelsCSV——
+        // 标签库/阈值调整后无需重新编码照片（秒级重分类）。
+        // 不再使用 FeaturePrint 视觉聚类（它只能产出「场景一/场景二」这类无语义名称）。
+        if let clipClassifier = mlProvider.clipSceneClassifier {
+            let clipInputs = await photoRepo.fetchCLIPInputs()
+            var labelEntries: [(localIdentifier: String, labels: [String])] = []
+            labelEntries.reserveCapacity(clipInputs.count)
+            for input in clipInputs {
+                let labels = CLIPSceneClassifier.toLabels(
+                    clipClassifier.classifyByEmbedding(input.embedding)
+                )
+                labelEntries.append((localIdentifier: input.localIdentifier, labels: labels))
+            }
+            if !labelEntries.isEmpty {
+                try? await photoRepo.updateSceneLabels(labelEntries)
+            }
+            // 用重分类后的标签直接生成分组（无需再读回数据库）。
+            let groupInputs = labelEntries.map { entry in
+                SceneGroupInput(localIdentifier: entry.localIdentifier, labels: entry.labels)
+            }
+            let semanticResults = SceneGrouper().groupByLabels(groupInputs)
+            try? await sceneRepo.storeSceneTags(semanticResults)
+        } else {
+            // MobileCLIP 不可用：回退读已存标签（HeuristicSceneClassifier 写入的）。
+            let sceneLabelInputs = await photoRepo.fetchSceneInputs()
+            let semanticResults = SceneGrouper().groupByLabels(sceneLabelInputs)
+            try? await sceneRepo.storeSceneTags(semanticResults)
+        }
 
         let simInputs = await photoRepo.fetchSimilarityInputs()
         let dupResults = SimilarityDetector().detect(simInputs)
         try? await duplicateRepo.storeGroups(dupResults)
+    }
+
+    /// 人脸聚类（与人脉 LocalFaceClusterService 完全同款）。
+    ///
+    /// 使用 RelateoFaceClusteringAlgorithm 默认配置（embeddingThreshold 0.45 /
+    /// groupMergeThreshold 0.40 / minClusterSize 1），簇内按到质心距离升序排列，
+    /// 首位即代表样本——与人脉聚类结果页的代表头像选择逻辑一致。
+    ///
+    /// 成员统计语义：
+    ///   - memberFaceIDs：簇内全部人脸记录 id（精确指派归属用）；
+    ///   - memberLocalIdentifiers：去重后的照片 id（同一人一图多脸只计一张照片），
+    ///     与关系图谱 fetchCooccurrence 的 photoCount 口径一致。
+    static func clusterFaces(_ faces: [FaceClusterInput]) -> [PersonClusterResult] {
+        guard !faces.isEmpty else { return [] }
+        let embeddings = faces.map { $0.embedding.vector }
+        let groups = RelateoFaceClusteringAlgorithm.cluster(
+            embeddings: embeddings,
+            config: RelateoFaceClusteringConfig.default
+        )
+        return groups.map { indices in
+            let ordered = indices.map { faces[$0] }
+            // 照片数：按 localIdentifier 去重（保序），一人一图多脸只算一张。
+            var seenIDs = Set<String>()
+            var uniqueLocalIDs: [String] = []
+            for f in ordered where seenIDs.insert(f.localIdentifier).inserted {
+                uniqueLocalIDs.append(f.localIdentifier)
+            }
+            let representative = ordered.first?.localIdentifier ?? ""
+            return PersonClusterResult(
+                clusterID: UUID().uuidString,
+                memberLocalIdentifiers: uniqueLocalIDs,
+                memberFaceIDs: ordered.map { $0.faceID },
+                representativeLocalIdentifier: representative
+            )
+        }
     }
 
     private func post(_ progress: AnalysisProgressValue) {

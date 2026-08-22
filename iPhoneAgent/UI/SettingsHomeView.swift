@@ -23,7 +23,6 @@ struct SettingsHomeView: View {
     @State private var contactsAuth: AuthState = .unknown
     @State private var calendarAuth: AuthState = .unknown
     @State private var remindersAuth: AuthState = .unknown
-    @State private var notesAuth: AuthState = .denied  // 备忘录无法查询真实状态，固定显示「去设置」
 
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
@@ -79,6 +78,12 @@ struct SettingsHomeView: View {
         // 一级页面（path 为空）显示 Tab 栏；进入二级页面（path 非空）自动隐藏，返回时恢复。
         .toolbar(settingsPath.isEmpty ? .visible : .hidden, for: .tabBar)
         .task { await refreshAuth() }
+        // 从二级页面（模型下载/管理等）返回一级页面时刷新权限与模型状态。
+        .onChange(of: settingsPath) { _, newPath in
+            if newPath.isEmpty {
+                Task { await refreshAuth() }
+            }
+        }
         // 用户从系统设置返回（scenePhase 回到 active）时，及时刷新各权限开关状态。
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
@@ -133,11 +138,6 @@ struct SettingsHomeView: View {
                 permissionRow(icon: "checklist", tint: Theme.warning,
                               title: "提醒事项", subtitle: "读取待办，分析任务完成度",
                               auth: remindersAuth) { await requestReminders() }
-                divider
-                permissionRow(icon: "note.text", tint: Theme.photoBlue,
-                              title: "备忘录", subtitle: "读取笔记内容，辅助记忆检索",
-                              auth: notesAuth,
-                              settingsURL: nil) { await requestNotes() }
             }
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(
@@ -410,8 +410,6 @@ struct SettingsHomeView: View {
             notificationAuth = Self.mapNotificationAuth(notif.authorizationStatus)
             calendarAuth = Self.mapEventAuth(eventStatus)
             remindersAuth = Self.mapEventAuth(reminderStatus)
-            // 备忘录无 App 内状态查询/请求 API（iOS 17+ 沙盒式访问），固定显示「去设置」。
-            notesAuth = .denied
         }
     }
 
@@ -505,11 +503,6 @@ struct SettingsHomeView: View {
         }
         remindersAuth = granted ? .granted : .denied
         await refreshAuth()
-    }
-
-    private func requestNotes() async {
-        // 备忘录无 App 内请求 API（iOS 17+ 沙盒式访问），引导用户到系统设置中开启。
-        openSystemSettings()
     }
 
     private func openSystemSettings() {
@@ -648,7 +641,7 @@ private struct UserGuideView: View {
                           tint: Theme.warning,
                           title: "设置",
                           points: [
-                            "「数据权限」：管理健康、照片、位置、通讯录、日历、提醒事项、备忘录等系统授权，点击已授权项可跳转到对应系统授权详情页。",
+                            "「数据权限」：管理健康、照片、位置、通讯录、日历、提醒事项等系统授权，点击已授权项可跳转到对应系统授权详情页。",
                             "「模型下载」：从模型目录下载本地推理模型（Gemma / Qwen 等 MLX 模型）。",
                             "「模型管理」：查看、启用、删除已下载模型，切换当前推理引擎。",
                             "「思考模式」：关闭时推理更快更省显存，开启时模型可深入思考更准确。",

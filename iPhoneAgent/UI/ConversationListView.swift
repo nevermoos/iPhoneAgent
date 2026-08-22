@@ -38,6 +38,13 @@ struct ConversationListView: View {
                 ChatView(conversation: conv)
                     .toolbar(.hidden, for: .tabBar)
             }
+            // 从聊天页返回列表（selected 弹回 nil）时重新读盘刷新：
+            // 对话标题/摘要/时间可能在聊天过程中被更新（首条消息自动改名等）。
+            .onChange(of: selected) { _, newValue in
+                if newValue == nil {
+                    conversations = (try? AppEnvironment.shared.store.loadAll()) ?? []
+                }
+            }
             .alert("重命名对话", isPresented: Binding(
                 get: { renameTarget != nil },
                 set: { if !$0 { renameTarget = nil } }

@@ -127,7 +127,8 @@ struct PersonClusterDetailView: View {
 
     private var profileCard: some View {
         VStack(spacing: 16) {
-            PersonFaceImage(localID: cluster.representativeLocalIdentifier, vm: vm)
+            // 人脸裁切头像（与人脉聚类同款视觉）。
+            PersonFaceCropImage(cluster: cluster, vm: vm)
                 .frame(width: 96, height: 96)
                 .clipShape(Circle())
                 .overlay(Circle().stroke(PMColor.textSecondary.opacity(0.4), lineWidth: 1))

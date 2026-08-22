@@ -57,7 +57,7 @@ struct MergeSheet: View {
                                     dismiss()
                                 } label: {
                                     HStack(spacing: 12) {
-                                        PersonFaceImage(localID: target.representativeLocalIdentifier, vm: vm)
+                                        PersonFaceCropImage(cluster: target, vm: vm)
                                             .frame(width: 44, height: 44)
                                             .clipShape(Circle())
                                         VStack(alignment: .leading, spacing: 3) {

@@ -17,7 +17,7 @@ TEST_REL = "iPhoneAgentTests"
 PBX_DIR = os.path.join(ROOT, "iPhoneAgent.xcodeproj")
 PBX_PATH = os.path.join(PBX_DIR, "project.pbxproj")
 
-OBJECT_VERSION = "56"  # Xcode 14+
+OBJECT_VERSION = 70  # Xcode 16+（与 Xcode 26 兼容，objectVersion 70）
 
 
 def uid(seed: str) -> str:
@@ -82,8 +82,8 @@ def fmt(val, indent=0):
         return '"' + s + '"'
     if isinstance(val, list):
         if not val:
-            return "( )"
-        lines = [pad + "\t" + fmt(item, indent + 1) for item in val]
+            return "(\n" + pad + "\t)"
+        lines = [pad + "\t" + fmt(item, indent + 1) + "," for item in val]
         return "(\n" + "\n".join(lines) + "\n" + pad + ")"
     if isinstance(val, dict):
         return fmt_dict(val, indent)
@@ -93,7 +93,8 @@ def fmt(val, indent=0):
 def fmt_dict(d, indent=0):
     pad = "\t" * indent
     if not d:
-        return "{ }"
+        # 空 dict：输出 {\n<pad>}（与 Xcode 生成的空 classes 一致，避免 plutil 解析失败）
+        return "{\n" + pad + "}"
     lines = []
     for k, v in d.items():
         lines.append(pad + "\t" + str(k) + " = " + fmt(v, indent + 1) + ";")
@@ -117,10 +118,22 @@ def main():
     app_src = uid("phase:app-sources")
     app_res = uid("phase:app-resources")
     app_fw = uid("phase:app-frameworks")
+    app_script = uid("phase:app-script")  # Run Script: build InfoMap C++ static lib
     test_src = uid("phase:test-sources")
     test_fw = uid("phase:test-frameworks")
     test_dep = uid("dep:test->app")
     test_proxy = uid("proxy:test->app")
+
+    # ---- SPM package references (fixed UUIDs, must be stable for cross-ref) ----
+    # 与历史 commit 69b4d88 一致，确保 packageReferences / packageProductDependencies /
+    # XCRemoteSwiftPackageReference / XCSwiftPackageProductDependency 四处引用同一 ID。
+    pkg_mlx_lm        = "A1B2C3D4E5F6A7B8C9D0E1F2"  # XCRemoteSwiftPackageReference "mlx-swift-lm"
+    pkg_transformers  = "F1A2B3C4D5E6F7A8B9C0D1E2"  # XCRemoteSwiftPackageReference "swift-transformers"
+    prod_mlx_llm      = "A2B3C4D5E6F7A8B9C0D1E2F3"  # XCSwiftPackageProductDependency "MLXLLM"
+    prod_mlx_lm_common = "A3B4C5D6E7F8A9B0C1D2E3F4"  # XCSwiftPackageProductDependency "MLXLMCommon"
+    prod_mlx_vlm      = "A7B8C9D0E1F2A3B4C5D6E7F8"  # XCSwiftPackageProductDependency "MLXVLM"
+    prod_tokenizers   = "F2A3B4C5D6E7F8A9B0C1D2E3"  # XCSwiftPackageProductDependency "Tokenizers"
+
     proj_bcl = uid("bcl:project")
     app_bcl = uid("bcl:app")
     test_bcl = uid("bcl:test")
@@ -319,10 +332,16 @@ def main():
     objects[app_target] = {
         "isa": "PBXNativeTarget",
         "buildConfigurationList": app_bcl,
-        "buildPhases": [app_src, app_res, app_fw],
+        "buildPhases": [app_script, app_src, app_res, app_fw],
         "buildRules": [],
         "dependencies": [],
         "name": "iPhoneAgent",
+        "packageProductDependencies": [
+            prod_mlx_llm,
+            prod_mlx_lm_common,
+            prod_mlx_vlm,
+            prod_tokenizers,
+        ],
         "productName": "iPhoneAgent",
         "productReference": app_product,
         "productType": "com.apple.product-type.application",
@@ -350,11 +369,12 @@ def main():
             },
         },
         "buildConfigurationList": proj_bcl,
-        "compatibilityVersion": "Xcode 14.0",
+        "compatibilityVersion": "Xcode 15.0",
         "developmentRegion": "en",
         "hasScannedForEncodings": 0,
         "knownRegions": ["en", "Base", "zh-Hans"],
         "mainGroup": main_group,
+        "packageReferences": [pkg_mlx_lm, pkg_transformers],
         "productRefGroup": products_group,
         "projectDirPath": "",
         "projectRoot": "",
@@ -383,6 +403,20 @@ def main():
         "runOnlyForDeploymentPostprocessing": 0,
     }
 
+    # PBXShellScriptBuildPhase: 编译 InfoMap C++ 静态库（libinfomapcluster.a）
+    # 在 Sources 之前运行，产物放 BUILT_PRODUCTS_DIR 供 OTHER_LDFLAGS=-linfomapcluster 链接。
+    objects[app_script] = {
+        "isa": "PBXShellScriptBuildPhase",
+        "buildActionMask": 2147483647,
+        "files": [],
+        "inputPaths": [],
+        "name": "Build InfoMap C++ Library",
+        "outputPaths": ["$(BUILT_PRODUCTS_DIR)/libinfomapcluster.a"],
+        "runOnlyForDeploymentPostprocessing": 0,
+        "shellPath": "/bin/sh",
+        "shellScript": "sh \"${SRCROOT}/iPhoneAgent/Photo/Clustering/InfoMapLib/build_infomap.sh\"\n",
+    }
+
     # PBXTargetDependency + PBXContainerItemProxy
     objects[test_dep] = {
         "isa": "PBXTargetDependency",
@@ -395,6 +429,48 @@ def main():
         "proxyType": 1,
         "remoteGlobalIDString": app_target,
         "remoteInfo": "iPhoneAgent",
+    }
+
+    # XCRemoteSwiftPackageReference section
+    # mlx-swift-lm: 提供 MLXLLM / MLXLMCommon / MLXVLM 三个产品（端侧 LLM/VLM 推理）。
+    objects[pkg_mlx_lm] = {
+        "isa": "XCRemoteSwiftPackageReference",
+        "repositoryURL": "https://github.com/ml-explore/mlx-swift-lm",
+        "requirement": {
+            "branch": "main",
+            "kind": "branch",
+        },
+    }
+    # swift-transformers: 提供 Tokenizers 产品（BPE 分词，Gemma/Qwen 共用）。
+    objects[pkg_transformers] = {
+        "isa": "XCRemoteSwiftPackageReference",
+        "repositoryURL": "https://github.com/huggingface/swift-transformers",
+        "requirement": {
+            "branch": "main",
+            "kind": "branch",
+        },
+    }
+
+    # XCSwiftPackageProductDependency section
+    objects[prod_mlx_llm] = {
+        "isa": "XCSwiftPackageProductDependency",
+        "package": pkg_mlx_lm,
+        "productName": "MLXLLM",
+    }
+    objects[prod_mlx_lm_common] = {
+        "isa": "XCSwiftPackageProductDependency",
+        "package": pkg_mlx_lm,
+        "productName": "MLXLMCommon",
+    }
+    objects[prod_mlx_vlm] = {
+        "isa": "XCSwiftPackageProductDependency",
+        "package": pkg_mlx_lm,
+        "productName": "MLXVLM",
+    }
+    objects[prod_tokenizers] = {
+        "isa": "XCSwiftPackageProductDependency",
+        "package": pkg_transformers,
+        "productName": "Tokenizers",
     }
 
     # XCBuildConfiguration
@@ -431,7 +507,7 @@ def main():
         "DEBUG_INFORMATION_FORMAT": "dwarf",
         "ENABLE_STRICT_OBJC_MSGSEND": True,
         "ENABLE_TESTABILITY": True,
-        "ENABLE_USER_SCRIPT_SANDBOXING": True,
+        "ENABLE_USER_SCRIPT_SANDBOXING": False,
         "GCC_C_LANGUAGE_STANDARD": "gnu17",
         "GCC_NO_COMMON_BLOCKS": True,
         "GCC_PREPROCESSOR_DEFINITIONS": ["DEBUG=1", "$(inherited)"],
@@ -464,6 +540,7 @@ def main():
     app_settings_dbg = {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": True,
         "CODE_SIGN_ENTITLEMENTS": APP_REL + "/Resources/iPhoneAgent.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
@@ -472,9 +549,12 @@ def main():
         "INFOPLIST_FILE": APP_REL + "/Resources/Info.plist",
         "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks"],
         "MARKETING_VERSION": "1.0",
+        "OTHER_LDFLAGS": ["-linfomapcluster", "-lc++"],
         "PRODUCT_BUNDLE_IDENTIFIER": "com.example.iPhoneAgent",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "SWIFT_EMIT_LOC_STRINGS": True,
+        "SWIFT_OBJC_BRIDGING_HEADER": APP_REL + "/Photo/Clustering/InfoMapBridge.h",
+        "HEADER_SEARCH_PATHS": ["$(SRCROOT)/" + APP_REL + "/Photo/Clustering/InfoMapLib"],
         "SWIFT_STRICT_CONCURRENCY": "minimal",
         "SWIFT_VERSION": "5.9",
         "TARGETED_DEVICE_FAMILY": "1,2",

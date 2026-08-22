@@ -48,6 +48,8 @@ struct PhotoDetailView: View {
         } message: {
             Text("此操作将从相册中永久删除该照片，且无法撤销。")
         }
+        // PhotoDetailView 是叶子页面（三级），无论从哪条路径进入都隐藏底部 Tab 栏。
+        .toolbar(.hidden, for: .tabBar)
     }
 
     // MARK: - 视图组件

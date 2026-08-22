@@ -23,8 +23,37 @@ protocol PhotoAnalysisRepository {
     func fetchSimilarityInputs() async -> [SimilarityInput]
     /// 提取所有照片的 CLIP embedding（用于语义搜索对比）。
     func fetchCLIPInputs() async -> [CLIPSearchInput]
+    /// 批量更新照片的场景标签（sceneLabelsCSV）。
+    /// 标签库/阈值调整后用已存 CLIP embedding 快速重分类（无需重新编码照片）。
+    func updateSceneLabels(_ entries: [(localIdentifier: String, labels: [String])]) async throws
     /// 读取单张照片分析结果（含场景标签）。
     func fetchAnalysis(for localIdentifier: String) async -> PhotoAnalysisValue?
+    /// 人物共现快照（关系图谱）：每个人物的出现照片数 + 两两同框次数。
+    func fetchCooccurrence() async -> PersonCooccurrenceSnapshot
+}
+
+/// 关系图谱共现快照（基于照片人脸检测结果）。
+struct PersonCooccurrenceSnapshot {
+    /// 图谱节点：一个人物聚类。
+    struct Node: Identifiable {
+        let clusterID: String
+        let displayName: String?
+        /// 该人物出现的照片数。
+        let photoCount: Int
+        /// 代表照片（用于头像裁切）。
+        let representativeLocalID: String?
+        var id: String { clusterID }
+    }
+    /// 图谱边：两个人物在 ≥1 张照片中同框。
+    struct Edge: Identifiable {
+        let clusterA: String
+        let clusterB: String
+        /// 两人同框的照片数（连线粗细 ∝ 该值）。
+        let coCount: Int
+        var id: String { clusterA < clusterB ? "\(clusterA)|\(clusterB)" : "\(clusterB)|\(clusterA)" }
+    }
+    let nodes: [Node]
+    let edges: [Edge]
 }
 
 struct CoreDataPhotoAnalysisRepository: PhotoAnalysisRepository {
@@ -170,6 +199,91 @@ struct CoreDataPhotoAnalysisRepository: PhotoAnalysisRepository {
                 return CLIPSearchInput(localIdentifier: localID, embedding: emb)
             }
         }) ?? []
+    }
+
+    func updateSceneLabels(_ entries: [(localIdentifier: String, labels: [String])]) async throws {
+        guard !entries.isEmpty else { return }
+        try await controller.performBackgroundTask { context in
+            // 一次批量取出，避免逐条查询（几千张照片时差一个量级）。
+            let ids = entries.map { $0.localIdentifier }
+            let req: NSFetchRequest<PhotoAnalysis> = PhotoAnalysis.fetchRequest()
+            req.predicate = NSPredicate(format: "localIdentifier IN %@", ids)
+            var byID: [String: PhotoAnalysis] = [:]
+            for pa in try context.fetch(req) {
+                byID[pa.localIdentifier] = pa
+            }
+            for entry in entries {
+                guard let pa = byID[entry.localIdentifier] else { continue }
+                pa.sceneLabelsCSV = entry.labels.joined(separator: ",")
+            }
+        }
+    }
+
+    func fetchCooccurrence() async -> PersonCooccurrenceSnapshot {
+        (try? await controller.performBackgroundRead { context in
+            // 1. 取全部已聚类的人脸记录，按照片分组。
+            let faceReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
+            faceReq.predicate = NSPredicate(format: "personClusterID != nil")
+            let faces = try context.fetch(faceReq)
+
+            // photoID -> 出现的人物簇集合（同图同人去重）
+            var photoToClusters: [String: Set<String>] = [:]
+            for f in faces {
+                guard let photoID = f.localIdentifier,
+                      let clusterID = f.personClusterID else { continue }
+                photoToClusters[photoID, default: []].insert(clusterID)
+            }
+            guard !photoToClusters.isEmpty else {
+                return PersonCooccurrenceSnapshot(nodes: [], edges: [])
+            }
+
+            // 2. 每簇出现照片数 + 两两同框计数。
+            var clusterPhotoCount: [String: Int] = [:]
+            var pairCount: [String: Int] = [:]  // "a|b"（a<b）-> coCount
+            for (_, clusters) in photoToClusters {
+                let list = Array(clusters)
+                for c in list { clusterPhotoCount[c, default: 0] += 1 }
+                for i in 0..<list.count {
+                    for j in (i + 1)..<list.count {
+                        let key = list[i] < list[j] ? "\(list[i])|\(list[j])" : "\(list[j])|\(list[i])"
+                        pairCount[key, default: 0] += 1
+                    }
+                }
+            }
+
+            // 3. 簇展示名与代表照片。
+            let clusterReq: NSFetchRequest<PersonCluster> = PersonCluster.fetchRequest()
+            var clusterInfo: [String: (name: String?, repID: String?)] = [:]
+            for c in try context.fetch(clusterReq) {
+                clusterInfo[c.clusterID] = (c.displayName, c.representativeLocalIdentifier)
+            }
+
+            // 4. 组装节点（含无同框关系的人物）与边。
+            let nodes: [PersonCooccurrenceSnapshot.Node] = clusterPhotoCount
+                .map { clusterID, count in
+                    let info = clusterInfo[clusterID]
+                    return PersonCooccurrenceSnapshot.Node(
+                        clusterID: clusterID,
+                        displayName: info?.name,
+                        photoCount: count,
+                        representativeLocalID: info?.repID
+                    )
+                }
+                .sorted { $0.photoCount > $1.photoCount }
+
+            let edges: [PersonCooccurrenceSnapshot.Edge] = pairCount
+                .map { key, count in
+                    let parts = key.split(separator: "|").map(String.init)
+                    guard parts.count == 2 else {
+                        return PersonCooccurrenceSnapshot.Edge(clusterA: "", clusterB: "", coCount: count)
+                    }
+                    return PersonCooccurrenceSnapshot.Edge(clusterA: parts[0], clusterB: parts[1], coCount: count)
+                }
+                .filter { !$0.clusterA.isEmpty && !$0.clusterB.isEmpty }
+                .sorted { $0.coCount > $1.coCount }
+
+            return PersonCooccurrenceSnapshot(nodes: nodes, edges: edges)
+        }) ?? PersonCooccurrenceSnapshot(nodes: [], edges: [])
     }
 
     func fetchAnalysis(for localIdentifier: String) async -> PhotoAnalysisValue? {
