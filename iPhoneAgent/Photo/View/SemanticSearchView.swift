@@ -1,5 +1,5 @@
 // SemanticSearchView.swift
-// 语义搜索页：用户输入文本描述，MobileCLIP text encoder 编码后与 Core Data 中所有照片
+// 语义搜索页：用户输入中文文本描述，Chinese-CLIP text encoder 编码后与 Core Data 中所有照片
 // CLIP image embedding 对比，返回最相似的 5 张照片。
 //
 // 与关键词搜索的区别：CLIP 把文本和图像映射到同一语义空间，
@@ -133,75 +133,43 @@ struct SemanticSearchView: View {
 
     private var resultsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // 翻译说明：中文查询命中词典后展示「已理解为」。
-            if !vm.understoodLabels.isEmpty {
-                HStack(spacing: 6) {
-                    Image(systemName: "character.bubble")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(Theme.accent)
-                    Text("已理解为：\(vm.understoodLabels.joined(separator: "、"))")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Theme.textSecondary)
-                }
-                .padding(.horizontal, Theme.spacing)
+            HStack {
+                Text("最匹配的 \(vm.results.count) 张")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Theme.textTertiary)
+                Spacer()
             }
+            .padding(.horizontal, Theme.spacing)
 
-            // 中文查询词典未命中：明确提示（而不是返回随机结果）。
-            if vm.translationMissed && !vm.isSearching {
+            if vm.isSearching {
+                HStack {
+                    Spacer()
+                    ProgressView().tint(Theme.accent)
+                    Spacer()
+                }
+                .padding(.vertical, 40)
+            } else if vm.results.isEmpty {
                 VStack(spacing: 6) {
-                    Image(systemName: "character.bubble")
+                    Image(systemName: "photo.badge.magnifyingglass")
                         .font(.system(size: 28, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
-                    Text("暂时听不懂这个描述")
+                    Text("未找到匹配照片")
                         .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(Theme.textPrimary)
-                    Text("试试更常见的描述词，比如「晚霞」「合影」「美食」，\n或直接用英文描述（英文原生支持）。")
+                    Text("尝试更换描述词，或先完成相册分析以建立图片索引。")
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.textSecondary)
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 30)
-                .padding(.horizontal, Theme.spacing)
             } else {
-                HStack {
-                    Text("最匹配的 \(vm.results.count) 张")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(Theme.textTertiary)
-                    Spacer()
+                VStack(spacing: 10) {
+                    ForEach(Array(vm.results.enumerated()), id: \.element.id) { idx, result in
+                        resultCard(result, rank: idx + 1)
+                    }
                 }
                 .padding(.horizontal, Theme.spacing)
-
-                if vm.isSearching {
-                    HStack {
-                        Spacer()
-                        ProgressView().tint(Theme.accent)
-                        Spacer()
-                    }
-                    .padding(.vertical, 40)
-                } else if vm.results.isEmpty {
-                    VStack(spacing: 6) {
-                        Image(systemName: "photo.badge.magnifyingglass")
-                            .font(.system(size: 28, weight: .medium))
-                            .foregroundStyle(Theme.textSecondary)
-                        Text("未找到匹配照片")
-                            .font(.system(size: 15, weight: .medium))
-                            .foregroundStyle(Theme.textPrimary)
-                        Text("尝试更换描述词，或先完成相册分析以建立图片索引。")
-                            .font(.system(size: 13))
-                            .foregroundStyle(Theme.textSecondary)
-                            .multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 30)
-                } else {
-                    VStack(spacing: 10) {
-                        ForEach(Array(vm.results.enumerated()), id: \.element.id) { idx, result in
-                            resultCard(result, rank: idx + 1)
-                        }
-                    }
-                    .padding(.horizontal, Theme.spacing)
-                }
             }
         }
     }

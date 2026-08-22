@@ -2,10 +2,10 @@ import Foundation
 
 /// 人脸聚类核心算法。
 ///
-/// 完整对齐参考工程 `GYFaceImageCluster` 的 `GYFaceClusterManager.firstClusterEmbeddings`：
+/// 完整对齐既有聚类实现：
 ///
 /// 1. 对每个人脸 embedding 做 L2 归一化（使余弦相似度 = 点积）；
-/// 2. 按字典序对 embedding 行重排（与参考工程一致，保证 InfoMap 的可复现性），记录重排映射；
+/// 2. 按字典序对 embedding 行重排（保证 InfoMap 的可复现性），记录重排映射；
 /// 3. 构建**有向** KNN 图：对每个 `i`，仅考虑 `j > i` 的节点，保留余弦相似度 `≥ embeddingThreshold`
 ///    的边，并对每个节点取相似度最高的 `K` 条边（`K = min(n*topKScale + topKBase, topKCap)`）；
 /// 4. 社区发现：在 KNN 图上跑 **InfoMap**（有向、两级），得到初始粗粒度社区；
@@ -15,7 +15,7 @@ import Foundation
 /// 6. 过滤掉规模 `< minClusterSize` 的簇，按规模降序返回，簇内按到质心（非归一化均值）距离升序排列。
 ///
 /// 第 2~5 步全部运行在 vendored 的 InfoMap C++ 实现（`infomap_cluster_faces`）中，
-/// 因此与参考工程的结果逐字节一致；Swift 侧仅负责内存布局与结果分组。
+/// 因此聚类结果逐字节一致；Swift 侧仅负责内存布局与结果分组。
 enum FaceClusteringAlgorithm {
 
     /// 执行聚类。内部委托给 `infomap_cluster_faces`（C）。
@@ -67,7 +67,7 @@ enum FaceClusteringAlgorithm {
         // 重建不保证顺序，这里再排一次以确定。
         let sorted = groups.sorted { $0.count > $1.count }
 
-        // 簇内排序：参考工程 `sortClustersBySquaredDistance` 在 L2 归一化后的数据上
+        // 簇内排序：在 L2 归一化后的数据上
         // 计算质心并按到质心的平方欧氏距离升序排列。这里用归一化后的向量复现该顺序。
         let normalized = embeddings.map { Self.l2Normalize($0) }
         return sorted.map { Self.orderByCentroid($0, data: normalized) }
@@ -75,7 +75,7 @@ enum FaceClusteringAlgorithm {
 
     // MARK: - 向量工具
 
-    /// L2 归一化（与参考工程 `normalEmbedding` / C 侧 `normalizeInPlace` 一致）。
+    /// L2 归一化。
     static func l2Normalize(_ v: [Float]) -> [Float] {
         var sum: Float = 0
         for x in v { sum += x * x }
@@ -96,7 +96,7 @@ enum FaceClusteringAlgorithm {
     // MARK: - 簇内排序
 
     /// 将簇内人脸按下标到质心（成员向量均值）的欧氏距离升序排列，
-    /// 首位为最有代表性的样本。与参考工程 `sortClustersBySquaredDistance` 一致：
+    /// 首位为最有代表性的样本：
     /// 传入的 `data` 应为 L2 归一化后的向量，质心为成员均值（非归一化）。
     static func orderByCentroid(_ indices: [Int], data: [[Float]]) -> [Int] {
         guard !indices.isEmpty else { return indices }

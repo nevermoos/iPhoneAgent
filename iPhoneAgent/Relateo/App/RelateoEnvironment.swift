@@ -2,7 +2,7 @@ import SwiftData
 import Foundation
 import Observation
 
-/// 人脉库依赖注入（DI）容器（迁移自 relateo，重命名避免与 iPhoneAgent 全局 AppEnvironment 冲突）。
+/// 人脉库依赖注入（DI）容器（重命名避免与 iPhoneAgent 全局 AppEnvironment 冲突）。
 ///
 /// 集中持有 `ModelContainer` 与主上下文，以及人脉库所需的本地服务实现单例。
 /// 使用 `@Observable` 以便通过 `@Environment(RelateoEnvironment.self)` 注入并被视图观察。

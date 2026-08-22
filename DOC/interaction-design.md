@@ -1,8 +1,8 @@
 # iPhoneAgent 交互文档（Interaction Design）
 
-> 版本：v1.0 · 面向产品 / 设计 / 交互 / 研发 · 与 `docs/prd.md`、`docs/system_design.md` 配套
+> 版本：v1.0 · 面向产品 / 设计 / 交互 / 研发 · 与 `DOC/prd.md`、`DOC/system_design.md` 配套
 > 最后更新：2026-08-25（随代码重构：首屏改为底部 Tab 栏 聊天 / 相册 / 人脉设置）
-> 关联视觉稿：`design/iPhoneAgent-UI-Prototype.html`（整合设计原型）
+> 关联视觉稿：`DOC/design/iPhoneAgent-UI-Prototype.html`（整合设计原型）
 
 ---
 
@@ -224,7 +224,7 @@ SettingsView（由人脉库 ⚙ 进入）
 
 ## 8. 与视觉稿的差异说明（待对齐）
 
-`design/iPhoneAgent-UI-Prototype.html` 为早期整合原型，其 Tab 顺序为「照片 / 人脉 / 关系图谱 / 模型 / 设置」，与当前代码（聊天 / 相册 / 人脉设置）不一致。原型应随本次交互模型更新：
+`DOC/design/iPhoneAgent-UI-Prototype.html` 为早期整合原型，其 Tab 顺序为「照片 / 人脉 / 关系图谱 / 模型 / 设置」，与当前代码（聊天 / 相册 / 人脉设置）不一致。原型应随本次交互模型更新：
 - Tab 收敛为 3 个（聊天 / 相册 / 人脉设置）；
 - 移除独立的「模型 / 设置」Tab，模型与设置并入「人脉设置」Tab 的设置页；
 - 「关系图谱」作为「人脉设置」内的子页保留。

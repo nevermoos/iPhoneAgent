@@ -2,7 +2,7 @@
 // 照片 Tab（设计稿 02）：浅色背景、顶栏「照片」+ 右上菜单 icon、三段控件（人物/场景/重复）、
 // 整理进度白卡 + 人物头像 3 列网格。
 //
-// 与原 PhotoManager 暗色视觉的差异：移除紫黑色 hero 大卡，改为浅色 hero 进度卡（白底/紫边），
+// 与暗色视觉的差异：移除紫黑色 hero 大卡，改为浅色 hero 进度卡（白底/紫边），
 // 段控件采用紫渐变选中态。人物网格头像用真实相册聚类结果（PersonClusterValue + PersonFaceImage）。
 
 import SwiftUI
@@ -222,7 +222,7 @@ struct PhotoHomeView: View {
             }
             .padding(.horizontal, Theme.spacing)
 
-            // 语义搜索入口：MobileCLIP 可用时显示，点击进入搜索页。
+            // 语义搜索入口：Chinese-CLIP 可用时显示，点击进入搜索页。
             NavigationLink(value: PhotoRoute.semanticSearch) {
                 HStack(spacing: 12) {
                     ZStack {

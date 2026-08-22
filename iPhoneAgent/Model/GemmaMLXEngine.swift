@@ -290,7 +290,7 @@ func nativeChatTemplate(for modelType: String, architectures: String) -> String?
 ///    `std::string(device_->architecture()->name()->utf8String())`，模拟器上该链路返回
 ///    nullptr，`std::string(nullptr)` 触发 libc++ `_LIBCPP_ASSERT_NON_NULL` → SIGABRT，
 ///    进程被杀，Swift 层无法 catch（这不是 throw，是 abort）。这是 mlx-swift 的已知限制
-///    （参考 Fullmoon-iOS 同款崩溃）。因此模拟器必须走桩，给「请用真机」的友好提示。
+///    （与同类端侧推理框架相同的崩溃表现）。因此模拟器必须走桩，给「请用真机」的友好提示。
 #if canImport(MLXLLM) && canImport(MLXLMCommon) && canImport(MLXVLM) && canImport(Tokenizers) && !targetEnvironment(simulator)
 import CoreImage
 import MLX

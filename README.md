@@ -1,121 +1,165 @@
 # iPhoneAgent
 
-> 一个**完全运行在 iPhone 端侧**的本地 AI Agent。它在你的设备上分析健康、运动、睡眠、地理位置与照片等本地数据，也能回答常规的对话问题——所有推理都在手机本地完成，**不上传任何隐私数据**。
+> **A fully on-device local AI agent for iPhone** — ask your phone about your own private data (health, activity, sleep, location, photos, and your personal network), with all inference and data reading happening locally on the device. Nothing is uploaded to the cloud.
+
+iPhoneAgent 是一个**完全运行在 iPhone 端侧**的本地 AI 助手。它把「端侧 AI 推理」和「本地隐私数据」连接起来，让你用自然语言问手机关于自己的问题，也能帮你自动整理照片、管理人脉关系——**所有推理与数据读取都在设备本地完成，不上传任何隐私数据**。
 
 ---
 
-## 它能做什么（产品视角）
+## 这个 App 能做什么
 
-iPhoneAgent 把"本地 AI 推理"和"本地隐私数据"连接起来，让你用自然语言问手机：
+App 首屏即底部 4 个 Tab，对应四个高频场景，打开即用、零门槛：
 
-| 能力 | 示例问法 | 数据来源 |
+| Tab | 是什么 | 你能用它做什么 |
 |---|---|---|
-| 健康体征分析 | "我今天走了多少步？心率怎么样？" | HealthKit（步数/心率/静息心率/活动能量） |
-| 运动分析 | "我最近运动了多少？" | HealthKit（锻炼记录） |
-| 睡眠分析 | "昨晚睡了多久？" | HealthKit（睡眠） |
-| 地理位置 | "我现在在哪？" | CoreLocation + 逆地理编码 |
-| 照片分析 | "找找最近拍的照片并分析内容" | PhotoKit + Vision 端侧视觉（场景分类/文字识别） |
-| 常规对话 | "帮我写一段文案" | 本地模型 |
+| **聊天** | 端侧 AI 对话 | 用自然语言问手机：「我今天走了多少步、心率怎样？」「昨晚睡了多久？」「我在哪？」「找找最近拍的照片并分析内容」。涉及本地数据时，App 先调用系统框架拿到**真实数据**，再由本地模型生成结论；纯闲聊直接交给本地模型。 |
+| **照片** | 本地照片智能整理 | 端侧人脸识别聚类（人物）、场景分类（场景）、相似/重复检测（重复）三大整理；前台 + 后台分析，整理进度一目了然；还支持语义检索（如「找有猫的照片」）。 |
+| **人脉** | 本地人脉关系库 | 把散落在通讯录、微信截图、相册人脸中的人脉集中管理：可从通讯录 / 微信截图 OCR / 相册聚类 / 手动 / AI 智能补全导入，构建可搜索、可关联的关系库，并用人脉图谱直观呈现关联。 |
+| **设置** | 权限与模型管理 | 统一管理健康 / 照片 / 位置 / 通知等系统授权；下载并启用端侧模型（Apple 端侧模型 / Gemma 等 MLX 本地模型）；查看推理引擎状态、调整外观（系统 / 浅色 / 深色）、阅读使用指南与隐私说明。 |
 
-**核心体验**：当问题涉及本地数据时，App 会先调用对应系统框架拿到**真实数据**，再把结构化数据交给本地模型生成结论；纯闲聊则直接交给本地模型。
+---
+
+## 核心体验与设计原则
+
+- **端侧优先、隐私可见**：所有分析与推理在本地完成，UI 持续传达「数据不出设备」的心智——聊天空态、照片整理态、设置隐私说明均强化这一点。
+- **首屏即 Tab，零门槛**：启动即落在底部 Tab 栏，无需引导页或登录，第一步就是在四个高频入口间切换。
+- **状态可感知**：长任务（模型下载、照片分析、引擎加载）都有进度 / 中间态；聊天中工具读取本地数据时会显示「正在读取健康数据…」的过渡态，模型逐字流式输出，绝不留白。
+- **按需授权、优雅降级**：健康、照片、位置等均为系统授权，未授权时对应功能优雅降级并提示去设置开启，不会报错。
+
+### 聊天（端侧 AI 对话）
+
+打开即见英雄态：图标 + 问候语 + 引擎状态徽标 + 几条建议 chips。输入问题或点选建议即可开始：
+
+1. 自然语言被解析为意图（健康 / 运动 / 睡眠 / 照片 / 位置 / 闲聊）。
+2. 意图被路由到对应工具，调用系统框架读取**真实数据**，以结构化结果回填。
+3. 本地模型生成自然语言结论，UI 流式渲染。闲聊意图不触发任何本地工具，直接由模型回答。
+
+支持多模态：已启用支持多模态的本地模型时，输入框出现「+」选图，可附带图片提问。
+
+### 照片（本地照片智能整理）
+
+进入即见端侧整理结果：分段控件切换「人物 / 场景 / 重复」。
+
+- **人物**：端侧人脸聚类自动分组，头像网格直接浏览。
+- **场景**：端侧场景分类，按标签聚合进入对应相册。
+- **重复**：相似 / 重复检测与清理建议，释放空间。
+- **语义检索**：用自然语言找照片（如「找有猫的照片」）。
+- 分析在后台断点续算 / 每日增量，进入二级页面返回时自动刷新。
+
+### 人脉（本地人脉关系库）
+
+顶栏「人脉」+ 搜索 + 「新增人物 / 关系图谱」操作。可从多种来源导入人脉（通讯录 / 微信截图 OCR / 相册人脸聚类 / 手动 / AI 智能补全），构建可搜索、可关联的关系库；点「关系图谱」可视化人脉关联；支持详情、编辑、关联照片与动态。
+
+### 设置（权限与模型管理）
+
+独立 Tab，三组白卡：
+
+- **权限**：相册 / 健康 / 位置 / 通知 / 通讯录 / 日历 / 提醒，Toggle 即真实发起系统授权。
+- **模型**：模型目录（下载 Gemma 等 MLX 本地模型）、已下载模型管理（启用 / 删除）、推理引擎状态。
+- **关于**：版本、使用指南、隐私说明。
+
+---
+
+## 界面预览（真机截图）
+
+以下为 App 在真机上的运行截图，按底部四个 Tab 组织。所有推理与数据读取均在设备本地完成，截图仅用于展示交互与布局。
+
+### 聊天 · 端侧 AI 对话
+首屏即见历史会话与「所有分析都在本机完成」的隐私提示；输入自然语言后，App 会先调用系统框架读取真实数据，再生成结论。下图左为会话列表，右为「我现在大概在哪里？」的位置问答（含工具读取结果与本地总结，底部支持附带图片提问）。
+
+| 会话列表 | 位置工具调用 + 本地总结 |
+| --- | --- |
+| <img src="images/1.PNG" width="200" alt="聊天-会话列表"> | <img src="images/2.PNG" width="200" alt="聊天-位置问答"> |
+
+### 照片 · 本地照片智能整理
+端侧人脸聚类自动分组（左，示例 35 位），场景分类按标签聚合（中），并支持自然语言语义检索、按相似度排序结果（右，示例「聚餐美食」）。
+
+| 人物聚类 | 场景分类 | 语义搜索 |
+| --- | --- | --- |
+| <img src="images/3.PNG" width="170" alt="照片-人物聚类"> | <img src="images/4.PNG" width="170" alt="照片-场景分类"> | <img src="images/5.PNG" width="170" alt="照片-语义搜索"> |
+
+### 人脉 · 本地人脉关系库
+可从相册人脸聚类 / 微信截图 OCR / 通讯录 / 手动四种来源导入人脉（左）；关系图谱可视化人脉节点与关系连线，并按关系强度排序（右）。
+
+| 多来源添加 | 关系图谱 |
+| --- | --- |
+| <img src="images/6.PNG" width="200" alt="人脉-多来源添加"> | <img src="images/7.PNG" width="200" alt="人脉-关系图谱"> |
+
+### 设置 · 权限与模型管理
+相册 / 健康 / 位置 / 通知 / 通讯录 / 日历 / 提醒事项的授权状态集中呈现，模型下载、启用与推理引擎状态同处一屏。
+
+<img src="images/8.PNG" width="220" alt="设置-权限与模型管理">
 
 ---
 
 ## 隐私承诺
 
-- **端侧优先**：模型与推理默认全部在设备本地（Mock 演示引擎 / 可插拔的 Gemma·MLX 引擎）。
+- **端侧优先**：模型与推理默认全部在设备本地。
 - **数据不出设备**：健康、位置、照片等敏感数据只在本地读取、本地分析，不通过网络上传。
-- **按需授权**：健康、照片、位置均为系统授权，未授权时对应功能优雅降级并提示。
+- **按需授权**：相关权限均为系统授权，未授权时功能优雅降级。
 
 ---
 
 ## 快速开始
 
-1. 用 Xcode 打开 `iPhoneAgent.xcodeproj`（部署目标 iOS 17.0+，建议真机或带隐私数据的模拟器）。
-2. 进入底部 **人脉设置** Tab，点右上角齿轮进入 **设置 → 数据权限**，分别授予 健康 / 照片 / 位置 权限。
-3. 在 **人脉设置 → 设置 → 本地模型** 中，下载并**启用**一个端侧模型（Apple 端侧模型 iOS 26+，或下载 Gemma / Qwen 等 MLX 本地模型；未配置可用引擎时聊天会引导你去启用，不会返回演示数据）。
-4. 在对话页输入问题，或从快捷建议中选择一条本地数据分析示例开始。
-
-> 关于"启用模型"：启用操作**只切换当前推理引擎的标记**，不会删除任何已下载的模型权重。
+1. 用 Xcode 打开 `iPhoneAgent.xcodeproj`（部署目标 iOS 17.0+，建议真机或具备隐私数据的模拟器）。
+2. 进入底部 **设置** Tab，分别授予 健康 / 照片 / 位置 等权限。
+3. 在 **设置 → 模型** 中下载并**启用**一个端侧模型（Apple 端侧模型 iOS 26+，或下载 Gemma / Qwen 等 MLX 本地模型；未配置可用引擎时聊天会引导你去启用，不会返回演示数据）。
+4. 在 **聊天** Tab 输入问题，或从快捷建议中选择一条本地数据分析示例开始；在 **照片** / **人脉** Tab 体验本地整理与关系管理。
 
 ---
 
-## 项目结构（清晰分层）
+## 技术概览
 
-工程采用**四层 + Siri 意图层**的清晰架构，目录职责单一、易于扩展：
+iPhoneAgent 采用 **Swift + SwiftUI** 构建，整体为「模型层 / 业务（Agent）层 / 数据服务层 / UI 层 + Siri 意图层」的分层架构；推理通过可插拔的本地引擎协议在 **Apple 端侧模型（iOS 26+ Foundation Models）** 与 **MLX 本地模型（Gemma / Qwen 等 4-bit 量化权重）** 之间切换，所有本地数据读取均封装在系统框架（HealthKit / PhotoKit / Vision / CoreLocation）之上并以协议注入以便测试。
+
+## 项目结构（简要）
 
 ```
 iPhoneAgent/
-├── App/                      # 应用入口与依赖装配
-│   ├── iPhoneAgentApp.swift  # @main 入口
-│   └── AppEnvironment.swift  # 共享单例容器（模型/服务/调度器装配）
-├── Model/                    # 模型层（可插拔推理引擎）
-│   ├── LocalModelEngine.swift# 引擎协议与统一消息/流式类型
-│   ├── MockModelEngine.swift # 默认离线演示引擎（可编译/可测试）
-│   ├── GemmaMLXEngine.swift  # 可选 Gemma·MLX 真实端侧引擎（条件引入）
-│   ├── ModelManager.swift    # 模型下载/启用/删除/持久化
-│   └── ModelDownloadManager* # 下载与权重目录管理
-├── Services/                 # 数据服务层（封装系统框架，暴露 async 接口）
-│   ├── HealthService.swift   # HealthKit：步数/心率/静息心率/活动能量/锻炼/睡眠
-│   ├── PhotoService.swift    # PhotoKit：按时间区间检索与导出
-│   ├── VisionService.swift   # Vision：端侧场景分类与文字识别
-│   ├── LocationService.swift # CoreLocation：当前位置 + 逆地理编码
-│   └── Permissions.swift     # 统一权限申请与状态查询
-├── Agent/                    # 业务逻辑层（会话/意图/工具编排）
-│   ├── AgentSession.swift    # 会话模型
-│   ├── AgentIntent.swift     # 意图定义（健康/运动/睡眠/照片/位置/闲聊）
-│   ├── IntentParser.swift    # 自然语言 → 意图
-│   ├── ToolDispatcher.swift  # 意图 → 工具路由
-│   ├── ChatManager.swift     # 对话编排（工具回填 + 模型生成）
-│   └── Tools/                # 具体工具实现（health/photo/location）
-├── UI/                       # UI 层（SwiftUI）
-│   ├── ChatView.swift        # 对话界面 + 快捷建议
-│   ├── SettingsView.swift    # 设置
-│   ├── PermissionsView.swift # 数据权限面板
-│   ├── DownloadedModelsView* # 模型管理（下载/启用/删除）
-│   └── ModelCatalogView*     # 模型目录
-├── Intents/                  # Siri / 快捷指令意图层（可选）
-└── Model/ModelTypes 等       # 类型与持久化
-
-iPhoneAgentTests/            # 测试（通过协议 Mock 掉服务层）
-docs/                        # 架构设计 / 产品需求 / 图表
+├── App/            入口与依赖装配（AppEnvironment）
+├── Model/          可插拔推理引擎、模型下载与管理
+├── Services/       封装 HealthKit / PhotoKit / Vision / CoreLocation
+├── Agent/          会话 / 意图解析 / 工具编排 / 对话编排
+├── UI/             聊天、设置等 SwiftUI 界面
+├── Photo/          本地照片智能整理（人脸聚类 / 场景 / 重复 / 语义检索）
+├── Relateo/        本地人脉关系库（导入 / 图谱 / 关系库）
+├── Intents/        Siri / 快捷指令意图层
+└── Resources/      Info.plist / entitlements / Assets
+iPhoneAgentTests/   单元测试与集成测试
+DOC/                架构设计、产品需求、交互文档与图表
 ```
 
 ---
 
-## 技术架构要点
+## 文档
 
-- **模型可插拔**：统一协议 `LocalModelEngine`，运行时在 `AppleOnDeviceEngine`（iOS 26+ 设备内置）与 `GemmaMLXEngine`（MLX 本地权重）间解析；二者皆不可用时为 `NoopEngine`（给出引导，不返回演示数据）。MLX 以 SPM 包链接、`canImport(MLXLLM)` 运行时判定，Apple 端侧以 `canImport(FoundationModels)` 条件编译。
-- **工具编排不依赖原生 function-calling**：由 `IntentParser` + `ToolDispatcher` + `Tools` 在业务层完成，因此逻辑确定性、可测试、可脱离设备框架跑通核心逻辑。
-- **流式体验**：模型流式输出、工具状态（"正在读取健康数据…"）以 `AsyncThrowingStream` 逐条回报，UI 逐字渲染。
-- **测试友好**：`Services` 通过 `Servicing` 协议注入 Mock，`iPhoneAgentTests` 覆盖引擎、服务、工具、意图与对话编排。
+更详细的架构设计、产品需求与交互文档集中在 **`DOC/`** 目录：
 
----
-
-## 文档导航
-
-- `docs/system_design.md` —— 分层架构设计 + 任务分解（面向工程师）
-- `docs/prd.md` —— 产品需求文档（面向产品/需求）
-- `docs/interaction-design.md` —— 交互文档（导航结构 / 分 Tab 交互 / 屏幕清单）
-- `docs/class-diagram.mermaid` / `docs/sequence-diagram.mermaid` —— 类图与时序图
+- `DOC/system_design.md` —— 分层架构设计
+- `DOC/prd.md` —— 产品需求文档
+- `DOC/interaction-design.md` —— 交互文档
+- `DOC/prd-settings-model-download.md` / `DOC/design-settings-model-download.md` —— 设置页本地模型下载与管理
+- `DOC/class-diagram.mermaid` / `DOC/sequence-diagram.mermaid` 等 —— 类图与时序图
+- `DOC/design/` —— 视觉交互原型
 
 ---
 
-## 开发与贡献
+## 致谢（Acknowledgments）
 
-```bash
-# 编译（无需签名，便于 CI / 快速验证）
-xcodebuild -scheme iPhoneAgent -configuration Debug \
-  -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+iPhoneAgent 在设计与实现上受益于以下开源项目与资源，在此致谢：
 
-# 跑测试
-xcodebuild test -scheme iPhoneAgent -destination 'platform=iOS Simulator,name=iPhone 15'
-```
-
-提交信息建议遵循现有风格：`fix:` / `feat(services):` / `feat(agent):` 等，便于追溯。
+- **OpenMinis** —— 其「本地 Agent + 原生能力桥接」的架构思路（意图解析 → 工具分发 → 本地模型生成结论）与 Siri 快捷指令模式，为本项目的意图编排与快捷指令层提供了启发。
+- **PhotoManager** —— 本地照片整理子系统（人脸聚类 / 场景分类 / 重复检测）的设计与实现基础。
+- **relateo** —— 本地人脉关系库子系统（人脉导入 / 关系图谱）的设计与实现基础。
+- **GYFaceImageCluster** —— 人脸聚类「两阶段」（KNN 连边 + HAC 平均连接）算法与阈值设定的参考实现。
+- **mlx-swift**（github.com/ml-explore/mlx-swift）—— 本地 Gemma 等模型的端侧推理能力。
+- **Apple Foundation Models（iOS 26+）** —— 设备内置的端侧推理引擎。
+- **Noema 的 AFMLLMClient** —— Apple 端侧模型流式输出的实现思路。
+- **Fullmoon-iOS** —— 端侧推理框架在模拟器上的已知行为参考。
+- **Infomap（Map Equation，mapequation.org）** —— 社区发现算法（人脸聚类中的社区合并），以 `InfoMapLib` 形式内置于 `iPhoneAgent/Photo/Clustering/InfoMapLib/`，遵循其原有许可证。
+- **CLIP / Apple Vision FeaturePrint** —— 场景聚类的视觉特征思路。
 
 ---
 
-## 许可证
-
-本项目仅供学习与端侧 AI 研究使用。涉及 HealthKit / PhotoKit / CoreLocation 等权限的功能需在真机或具备隐私数据的模拟器上才能体现完整效果。
+> 本项目仅供学习与端侧 AI 研究使用。涉及 HealthKit / PhotoKit / CoreLocation 等权限的功能需在真机或具备隐私数据的模拟器上才能体现完整效果。

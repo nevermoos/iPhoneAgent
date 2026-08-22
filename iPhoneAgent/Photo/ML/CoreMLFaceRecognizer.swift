@@ -2,7 +2,7 @@
 // 基于 Core ML 的人脸识别。
 //
 // 关键：使用 FaceAligner 做ArcFace 标准 5 点对齐后再送 FaceEmbedding.mlmodel（112×112 输入）。
-// 不对齐直接喂模型会导致 embedding 近乎随机，聚类必然不准——这是参考工程能「聚得准」的根本前提。
+// 不对齐直接喂模型会导致 embedding 近乎随机，聚类必然不准——这是聚类准确的根本前提。
 
 import CoreML
 import Vision
@@ -54,7 +54,7 @@ struct CoreMLFaceRecognizer: FaceRecognizer {
         try handler.perform([request])
         if let obs = request.results?.first as? VNCoreMLFeatureValueObservation,
            let array = obs.featureValue.multiArrayValue {
-            // L2 归一化，使余弦相似度 = 点积（与参考工程一致）
+            // L2 归一化，使余弦相似度 = 点积
             return FaceEmbedding(Self.normalize(Self.toFloats(array)))
         }
         return FaceEmbedding([Float](repeating: 0, count: 64))

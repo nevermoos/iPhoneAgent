@@ -1,6 +1,6 @@
 # iPhoneAgent 产品需求文档（PRD）
 
-> 版本：v2.0 · 面向产品 / 需求 / 设计 · 与 `docs/system_design.md`（架构设计）、`docs/interaction-design.md`（交互文档）配套
+> 版本：v2.0 · 面向产品 / 需求 / 设计 · 与 `DOC/system_design.md`（架构设计）、`DOC/interaction-design.md`（交互文档）配套
 > 平台：iPhone / iOS 17.0+（Apple 端侧模型需 iOS 26+） · 语言：Swift · UI：SwiftUI
 > 最后更新：2026-08-25（随代码重构同步 —— 首屏改为底部 Tab 栏：聊天 / 相册 / 人脉设置）
 
@@ -19,8 +19,6 @@ iPhoneAgent 把「端侧 AI 推理」与「本地隐私数据」连接起来，�
 - **相册（本地照片智能整理）**：端侧人脸识别 / 场景分类 / 相似重复检测，自动整理照片，不出云。
 - **人脉设置（本地人脉关系库 + 设置）**：从通讯录 / 微信截图 OCR / 相册人脸聚类导入人脉，构建可搜索、可关联的关系库；设置（推理引擎、权限、外观等）由此 Tab 进入。
 
-### 1.3 参考
-参考开源工程 OpenMinis 的「本地 Agent + 原生能力桥接」架构（意图解析 → 工具分发 → 本地模型生成结论），并将其能力从「云端模型 + 通用 native offload」落地为「端侧模型 + iPhone 本地数据（健康 / 位置 / 照片 / 人脉）分析」。相册与人脉两个子系统分别迁移自独立的 `PhotoManager` 与 `relateo` 工程，统一整合进 iPhoneAgent。
 
 ---
 
@@ -46,7 +44,7 @@ App 启动后**首屏即底部 Tab 栏**，三个 Tab 对应三大能力域，�
 
 > 设计原则：**聊天**是核心助手入口；**相册**是本地照片整理入口；**人脉设置**把「人脉关系库」与「App 设置」合并为一个 Tab——人脉库是主页面，点右上角齿轮进入设置。这样首屏只有三个高频 Tab，信息密度低、上手快。
 
-详细交互流程见 `docs/interaction-design.md`。
+详细交互流程见 `DOC/interaction-design.md`。
 
 ---
 
@@ -142,7 +140,7 @@ App 启动后**首屏即底部 Tab 栏**，三个 Tab 对应三大能力域，�
 - **性能**：工具读取与模型生成均为异步流式，不阻塞 UI；相册分析支持后台断点续算。
 - **可测试**：服务层以协议抽象，测试用 Mock 注入，核心逻辑可在无设备环境下验证。
 - **可编译**：MLX 推理内核通过 `canImport(MLXLLM)` / `isMLXLinked` 运行时判定，未链接时 `GemmaMLXEngine` 退化为抛错的桩，空克隆即可编译运行；Apple 端侧引擎通过 `canImport(FoundationModels)` 条件编译，旧 SDK 下整文件排除。
-- **视觉一致性**：三 Tab 各自沿用迁移前的视觉语言（聊天 / 人脉浅色，相册暗色），通过 `RootTabView` 的 `.preferredColorScheme` 与各自设计系统（Theme / PMColor / Relateo Tokens）隔离。
+- **视觉一致性**：三 Tab 各自沿用既有的视觉语言（聊天 / 人脉浅色，相册暗色），通过 `RootTabView` 的 `.preferredColorScheme` 与各自设计系统（Theme / PMColor / Relateo Tokens）隔离。
 
 ---
 

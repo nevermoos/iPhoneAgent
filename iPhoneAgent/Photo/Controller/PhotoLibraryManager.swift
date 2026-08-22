@@ -162,7 +162,7 @@ final class PhotoLibraryManager: ObservableObject {
     /// 都基于完整图像坐标系，缺半边脸会让关键点定位失败。
     /// `.aspectFit` 保证完整图像被保留（短边缩放、长边等比），不丢任何像素。
     ///
-    /// 分辨率参考工程 `mbfAlignInputImageWidth = 384*4 = 1536`（最长边），
+    /// 分辨率按 `mbfAlignInputImageWidth = 384*4 = 1536`（最长边），
     /// 用 1536 既保证小脸可被检测，也控制峰值内存。
     func analysisImage(for localIdentifier: String) async -> UIImage? {
         guard let asset = fetchAsset(localIdentifier: localIdentifier) else { return nil }

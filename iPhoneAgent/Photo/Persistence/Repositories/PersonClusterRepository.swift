@@ -139,6 +139,13 @@ struct CoreDataPersonClusterRepository: PersonClusterRepository {
             // 清空旧分组（FaceRecord 因 Nullify 规则保留，personClusterID 需显式重置）。
             let oldReq: NSFetchRequest<PersonCluster> = PersonCluster.fetchRequest()
             let oldClusters = try context.fetch(oldReq)
+            // 保留用户手动打的标签 / 置顶状态，按「代表照片」匹配，避免重新聚类后丢失（人脉里新增/改名的人物不丢）。
+            var preserved: [String: (label: String, pinned: Bool)] = [:]
+            for c in oldClusters {
+                if let rep = c.representativeLocalIdentifier, !rep.isEmpty {
+                    preserved[rep] = (c.displayName ?? "", c.isPinned)
+                }
+            }
             let oldIDs = oldClusters.compactMap { $0.clusterID }
             if !oldIDs.isEmpty {
                 let faceResetReq: NSFetchRequest<FaceRecord> = FaceRecord.fetchRequest()
@@ -153,7 +160,14 @@ struct CoreDataPersonClusterRepository: PersonClusterRepository {
                 let cluster = PersonCluster(context: context)
                 cluster.clusterID = result.clusterID
                 cluster.representativeLocalIdentifier = result.representativeLocalIdentifier
-                cluster.isPinned = false
+                // 复用用户此前给同一代表照片打过的人工标签 / 置顶（聚类本身不带标签时恢复），避免每次重新聚类丢失。
+                if let p = preserved[result.representativeLocalIdentifier] {
+                    cluster.displayName = p.label
+                    cluster.isPinned = p.pinned
+                } else {
+                    cluster.displayName = ""
+                    cluster.isPinned = false
+                }
                 cluster.createdAt = Date()
                 cluster.updatedAt = Date()
 

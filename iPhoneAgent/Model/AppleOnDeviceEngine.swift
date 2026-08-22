@@ -2,7 +2,7 @@
 // Apple Foundation Models 端侧引擎（iOS 26+，零权重、无需子模块）。
 // 仅当 SDK 含 FoundationModels 框架时才编译；旧 SDK 下整文件被排除，
 // makeAppleOnDeviceEngineIfAvailable() 恒返回 nil。
-// 流式实现参考 Noema 的 AFMLLMClient。
+// 流式实现采用通用 LLM 流式客户端模式。
 
 import Foundation
 

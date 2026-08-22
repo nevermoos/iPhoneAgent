@@ -94,7 +94,7 @@ struct PersonDetailView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 HStack(spacing: Spacing.sm) {
                     Button {
-                        shareText = "\(person.name)（relateo 人脉）"
+                        shareText = "\(person.name)（人脉）"
                         showShare = true
                     } label: {
                         Image(systemName: "square.and.arrow.up")

@@ -22,7 +22,6 @@
 		14D481C094AFD442AB8A530B /* Relateo/Views/Detail/PersonEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D7DE3E1E9F0CE2FF16FCBB0 /* Relateo/Views/Detail/PersonEditView.swift */; };
 		153EBDEC006872D73557E5C0 /* Relateo/ViewModels/WeChatOCRViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0240457C9473DA4F2C490685 /* Relateo/ViewModels/WeChatOCRViewModel.swift */; };
 		156E8220F0F74649EAEB995C /* UI/ModelDownloadRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C841841C2367A6142ECB10 /* UI/ModelDownloadRow.swift */; };
-		174DE1F0803402AAA41D5529 /* Photo/ML/CLIPVocab/clip_merges.txt in Resources */ = {isa = PBXBuildFile; fileRef = 01F1AE83FC8B715C134049C9 /* Photo/ML/CLIPVocab/clip_merges.txt */; };
 		175B15009E37A91C4EB7CFFC /* Intents/IntentModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117D041E7844AB0D7A0F1DD4 /* Intents/IntentModels.swift */; };
 		18535AFB087D1FCDDFF707DF /* Photo/ML/VisionFeatureExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDFA9E3D4043928C78B60718 /* Photo/ML/VisionFeatureExtractor.swift */; };
 		1885CE487E6DA7F06A678DFF /* Photo/ML/CoreMLFaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375AADD238C89B3E1447F36F /* Photo/ML/CoreMLFaceRecognizer.swift */; };
@@ -52,7 +51,6 @@
 		2D8A23AE7BAE1EC3A6B83116 /* Photo/View/DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3D5B697FE24C944236D7FE /* Photo/View/DesignSystem.swift */; };
 		2DA209DF2A0DB12BFF4C14DB /* Relateo/Views/Add/PhotoClusterResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86D3EFF35E991E2AD845CDE1 /* Relateo/Views/Add/PhotoClusterResultView.swift */; };
 		2FDDFCC63C6DB8895959E6E9 /* Model/LocalModelEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEDDF695AC5FF186351C24C /* Model/LocalModelEngine.swift */; };
-		2FFE232B1A1D3D8240716C1D /* Photo/ML/CLIPTokenizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4B26999254E746786FB00B /* Photo/ML/CLIPTokenizer.swift */; };
 		348A35A85D5039CC37E890A3 /* Photo/Persistence/PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DDD57EA722F2ED0486A5410 /* Photo/Persistence/PersistenceController.swift */; };
 		35AB4AC323B404228AFFE725 /* Photo/Persistence/Repositories/DuplicateRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60CA0A3C1297F21989AE2CE9 /* Photo/Persistence/Repositories/DuplicateRepository.swift */; };
 		36ED1B33D1865260359A94FC /* UI/Components/ToolCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF07BAF518AE0E7124AE0029 /* UI/Components/ToolCallView.swift */; };
@@ -67,7 +65,6 @@
 		4651F1B397BD5F0BA9C130F0 /* Relateo/Views/Detail/TagEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67E1751F78D5AEE9DF407D63 /* Relateo/Views/Detail/TagEditorView.swift */; };
 		465D28F76FF43FD966EFC21F /* Relateo/Views/Add/PhotoImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168C80C4E8C4D8E5A1B352DC /* Relateo/Views/Add/PhotoImportView.swift */; };
 		479173090CE8D441A74D4286 /* Photo/View/MergeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8311EB15FD9556EC069C98F8 /* Photo/View/MergeSheet.swift */; };
-		47BADF5FAAAE7835A18567BD /* Photo/ML/MobileCLIP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055588B6C275DF5E05C3EF52 /* Photo/ML/MobileCLIP.swift */; };
 		485CBDC9CCD7D173399D7BBB /* Photo/Clustering/SceneGrouper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0E09FF15E9CA331F02007E2 /* Photo/Clustering/SceneGrouper.swift */; };
 		48D07F3615FEA91DF820B08E /* Photo/App/AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195BBB2A377EB1BAC8D5781E /* Photo/App/AppSettings.swift */; };
 		4A71420CCB5115174A8151FB /* Relateo/Models/Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E3C0A261A755965E8E8A89 /* Relateo/Models/Person.swift */; };
@@ -77,6 +74,7 @@
 		4EF8BAC2CA7EF83BABCF3167 /* AgentError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6020342309F50FA22619BDD2 /* AgentError.swift */; };
 		4EFF9E95D47C6E65C5BFEB8C /* Agent/Tools/HealthTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6E27C75A6AE71F0D318CD9 /* Agent/Tools/HealthTool.swift */; };
 		50053EDA7F0944FB654B5405 /* Photo/Clustering/FaceClusteringAlgorithm.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA94783A1496352227D2CBC /* Photo/Clustering/FaceClusteringAlgorithm.swift */; };
+		503C85F9623EF1A55A6C07F1 /* ChineseCLIPSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A67EC83894C77FD4CF569074 /* ChineseCLIPSmokeTests.swift */; };
 		50C741B125126C31C9835D93 /* Relateo/Design/RelateoDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B90357D7774C89C324D52BF4 /* Relateo/Design/RelateoDesignSystem.swift */; };
 		527BBE6F47F69F79F2851472 /* iPhoneAgentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53079920D0704F17CF3A3106 /* iPhoneAgentApp.swift */; };
 		52C55DE6B09571823D87179F /* Relateo/Services/FaceCluster/Clustering.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E35F60230230B425AAA873C /* Relateo/Services/FaceCluster/Clustering.swift */; };
@@ -101,7 +99,6 @@
 		6E654D9F695E152486672F7D /* PhotoServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D3330194C0371571B9FB64 /* PhotoServiceTests.swift */; };
 		6FDAABCC523C50C3AD6CB79D /* Model/RemoteAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68FFDE9B9F93234636576AD6 /* Model/RemoteAPIClient.swift */; };
 		706F5FCD9C5D91708FF7C44F /* Photo/Persistence/Repositories/PersonClusterRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC4446C6BDB54523C1CF70F3 /* Photo/Persistence/Repositories/PersonClusterRepository.swift */; };
-		70946BDA6C490CFE97DA929D /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = DC892EE8C04BF1A615560743 /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage */; };
 		70D8C485D752FF55A2B7566D /* Photo/Analysis/BackgroundAnalysisScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA58D7AD79BF95E8C238513 /* Photo/Analysis/BackgroundAnalysisScheduler.swift */; };
 		7321D39A01554025A186F197 /* Photo/Clustering/SimilarityDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93EBB109810307069B7484E2 /* Photo/Clustering/SimilarityDetector.swift */; };
 		732D68964411210B74CCCD64 /* Photo/View/PhotoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75488A9DC826AC64D33C054D /* Photo/View/PhotoDetailView.swift */; };
@@ -109,6 +106,7 @@
 		7418D1FCABA7A449C9811DF0 /* Photo/ML/MLModels/w600k_mbf.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 6B82B1F73AB472FB6CB14ECD /* Photo/ML/MLModels/w600k_mbf.mlpackage */; };
 		7526BF27C7186A0D8BD4905F /* Photo/ViewModels/SemanticSearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 883E133DA18E53C8C6E91704 /* Photo/ViewModels/SemanticSearchViewModel.swift */; };
 		7598F98A8746DFF24E3ABD73 /* Photo/View/DuplicateCleanupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66BE81E632581192E5469FE /* Photo/View/DuplicateCleanupView.swift */; };
+		764C6EE46EE1589CB82E2F1C /* Photo/ML/MLModels/chineseclip_vitb16_image.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 7E4AD75710E96C56B62787DA /* Photo/ML/MLModels/chineseclip_vitb16_image.mlpackage */; };
 		76CA789196DA71B9580E1FA5 /* Relateo/Views/Library/PersonSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1AD491A4230997F64A0ED6 /* Relateo/Views/Library/PersonSearchView.swift */; };
 		78BFC15EEFA08CF9765582E4 /* Relateo/Views/Add/ManualPersonAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B6FAA4DBA94478B9379207 /* Relateo/Views/Add/ManualPersonAddView.swift */; };
 		79CEFD69FD2CC9FCD29DE7AF /* Services/HealthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCE768FB1C1C50C5D70F2C06 /* Services/HealthService.swift */; };
@@ -119,7 +117,6 @@
 		7F265F02C73CCA9B0C522B21 /* Relateo/App/RelateoEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C76AF84E1145417408C9180 /* Relateo/App/RelateoEnvironment.swift */; };
 		81186A79E86FC0F33ED87DBE /* Model/GemmaMLXEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632132210F0606F7E83D391C /* Model/GemmaMLXEngine.swift */; };
 		811D3CCA006BAD93D5C5B703 /* Intents/AgentIntentHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E7A1CBB89FD8EE2CF3840F /* Intents/AgentIntentHelpers.swift */; };
-		82D1F2C2C5434DB9C16FFE8F /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 57932F90310AB24A8CC79188 /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage */; };
 		83610E414ACC542D02916163 /* Relateo/Views/Add/AIAnalysisImporterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 774BA4E93BEAE020975D21FA /* Relateo/Views/Add/AIAnalysisImporterView.swift */; };
 		84217703DFA42B223E340F1D /* Photo/View/PhotoGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2958AA5A58D4F8C1E2F6F47 /* Photo/View/PhotoGridView.swift */; };
 		845A8F6C7DB0CBFAAB70B465 /* Photo/App/AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414B1C842C3733BB6723D9BA /* Photo/App/AppContainer.swift */; };
@@ -131,7 +128,6 @@
 		8F5898905D576B158022368A /* Mocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDDD70D78619A108EB89ACFF /* Mocks.swift */; };
 		8FEE7C8B988E71ABD3DED735 /* Model/ModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B25F2DBABF964B5E57D423DD /* Model/ModelCatalog.swift */; };
 		90A3E10DA3F6251C79845437 /* Relateo/Utilities/Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDDE93BED4D33A762195BF62 /* Relateo/Utilities/Extensions.swift */; };
-		955E1969ACF0B0094985DA4B /* Photo/ML/CLIPQueryTranslator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 711D926BDCB803D5F84A023D /* Photo/ML/CLIPQueryTranslator.swift */; };
 		963B9D32DE0229D2B08C7BE9 /* Photo/App/SemanticSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A13F353809ABEB033D4DFC /* Photo/App/SemanticSearchService.swift */; };
 		965F542C64EA734A4A4C4111 /* Relateo/Views/Components/PermissionDeniedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBD9190DF6AF03FA3051FA0 /* Relateo/Views/Components/PermissionDeniedView.swift */; };
 		98F77C6E0DA3DB6B4386C97C /* Photo/ViewModels/AnalysisProgressViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E53FC5308F67025D535DC61 /* Photo/ViewModels/AnalysisProgressViewModel.swift */; };
@@ -143,22 +139,26 @@
 		A347CADD07104ADBD812972B /* UI/SettingsHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3C97443C59AE48E0EF6590 /* UI/SettingsHomeView.swift */; };
 		A3C6011AE949B37499F406FE /* Relateo/Views/Detail/PersonDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7166538FC1D0A9D9098F171 /* Relateo/Views/Detail/PersonDetailView.swift */; };
 		A4EAE3E9EF1DDD5D7DCF9EB4 /* Agent/Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDDE74413EFB98051D0A1FA /* Agent/Message.swift */; };
-		A8A61D61303E8B1700BD8193 /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */; };
-		A8A61D62303E8B1700BD8193 /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */; };
-		A8A61D63303E8B1700BD8193 /* MLXVLM in Frameworks */ = {isa = PBXBuildFile; productRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* MLXVLM */; };
-		A8A61D64303E8B1700BD8193 /* Tokenizers in Frameworks */ = {isa = PBXBuildFile; productRef = F2A3B4C5D6E7F8A9B0C1D2E3 /* Tokenizers */; };
+		A8A61D6D303EB25800BD8193 /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = A2B3C4D5E6F7A8B9C0D1E2F3 /* MLXLLM */; };
+		A8A61D6E303EB25800BD8193 /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = A3B4C5D6E7F8A9B0C1D2E3F4 /* MLXLMCommon */; };
+		A8A61D6F303EB25800BD8193 /* MLXVLM in Frameworks */ = {isa = PBXBuildFile; productRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* MLXVLM */; };
+		A8A61D70303EB25800BD8193 /* Tokenizers in Frameworks */ = {isa = PBXBuildFile; productRef = F2A3B4C5D6E7F8A9B0C1D2E3 /* Tokenizers */; };
 		AA38F50DB9BEBA5A4F231549 /* Photo/ML/CLIPSceneTags.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B2F8A5652107CE4C84A201 /* Photo/ML/CLIPSceneTags.swift */; };
+		AAA8729CA1255135DE3B173C /* Photo/ML/MLModels/chineseclip_vitb16_text_int8.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 8ECBC263B1BD21BEAFA30003 /* Photo/ML/MLModels/chineseclip_vitb16_text_int8.mlpackage */; };
 		AAC85C988F4DE1A60513F028 /* UI/PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4EAD832B20C5C83B132CEB4 /* UI/PermissionsView.swift */; };
 		B105EA12BF86374F0F862925 /* Relateo/Models/Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0989D452CC15EDE8DDBA7BFC /* Relateo/Models/Enums.swift */; };
 		B6302F53569138E1CEE35B9C /* Photo/ML/FaceRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE49D59558277250C3411FD5 /* Photo/ML/FaceRecognizer.swift */; };
 		B6972139B02E04A8444CD7E3 /* Relateo/Views/Library/PersonRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC674DF87F6991685A62BFD /* Relateo/Views/Library/PersonRowView.swift */; };
 		B7A80760EF7DEAC28632AE2D /* Relateo/Views/Add/AddSourceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF76AEB516743CA41EDDD4CC /* Relateo/Views/Add/AddSourceView.swift */; };
 		B87B9DF3F6DC6749CCCB8D57 /* UI/RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79CE4C24C920977156FB8D93 /* UI/RootTabView.swift */; };
+		BBC67BC53F7897FD25BF7388 /* Photo/ML/ChineseCLIP.swift in Sources */ = {isa = PBXBuildFile; fileRef = D057347BC4822E9663133106 /* Photo/ML/ChineseCLIP.swift */; };
 		BBF3ADE44E7D4B4A86C232EF /* Services/Permissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D832BFDF025EC2B85CB52FF /* Services/Permissions.swift */; };
 		BCB2FEB569CFFBC75F94C0A0 /* Photo/ViewModels/PersonClusterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C779FD15FB1499752A0DB9 /* Photo/ViewModels/PersonClusterViewModel.swift */; };
 		BCB5940D2EDFD8160FAC509F /* Agent/Tools/LocationTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F55B3CD226F055C93E8CC51 /* Agent/Tools/LocationTool.swift */; };
 		BD49790419E5FABC52C68911 /* Intents/NewChatIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71AA0133E7F462FD8D5B6E1E /* Intents/NewChatIntent.swift */; };
 		BF429E0CBBD1A5807C5E9264 /* AgentToolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C2832BDE7F31C710E3A418 /* AgentToolTests.swift */; };
+		BF8FCA4C7CFD8B941379501A /* Photo/ML/CLIPVocab/chinese_bert_vocab.txt in Resources */ = {isa = PBXBuildFile; fileRef = CC41F1645612A1184B2F3A4F /* Photo/ML/CLIPVocab/chinese_bert_vocab.txt */; };
+		C0A66FFFC7464D790C902264 /* Photo/ML/BERTWordPieceTokenizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9074E144D5607973F42588AE /* Photo/ML/BERTWordPieceTokenizer.swift */; };
 		C0C21FD66974D6664BF2A7C3 /* Photo/ViewModels/PhotoDetailAnalysisViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CBACEED2935C2A75E12F37 /* Photo/ViewModels/PhotoDetailAnalysisViewModel.swift */; };
 		C18CE7938424938DDB939F2F /* UI/Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 993FD52FE46E0EFD08D1FC97 /* UI/Theme.swift */; };
 		C1C62725FB90F94CCD279A1B /* Photo/View/AnalysisDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A6740B4712C1EF55CB6714 /* Photo/View/AnalysisDetailView.swift */; };
@@ -189,7 +189,6 @@
 		DF4CBFF4EDDF57E9C092DFD5 /* Relateo/Views/Library/PersonGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89AA72D245DE23602BEB916A /* Relateo/Views/Library/PersonGridView.swift */; };
 		DF5B55B991A11CCFE29F4D94 /* IntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4CD7D36F882544B0B5CFF4E /* IntentTests.swift */; };
 		DFB02DB17FC7C610D940BD21 /* UI/DownloadedModelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2304161D3AF6715C94C3CA12 /* UI/DownloadedModelsView.swift */; };
-		E2365E9B662F4BA5813C4D0C /* Photo/ML/CLIPVocab/clip_vocab.json in Resources */ = {isa = PBXBuildFile; fileRef = A0E43C0DD027B7FDD951081E /* Photo/ML/CLIPVocab/clip_vocab.json */; };
 		E3BD59261E46EF189CEE652E /* Relateo/Views/Detail/PersonHomeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F3F46536FED7F42F4A8BFC /* Relateo/Views/Detail/PersonHomeDetailView.swift */; };
 		E50036C0919545F40B97FE58 /* Relateo/Models/SourceMeta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14C4F586396FAC8F5176C66E /* Relateo/Models/SourceMeta.swift */; };
 		EB3443A680E7048B81796BAE /* Photo/View/PersonClusterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 996F9683C93CADD06E507EA0 /* Photo/View/PersonClusterView.swift */; };
@@ -212,12 +211,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		01F1AE83FC8B715C134049C9 /* Photo/ML/CLIPVocab/clip_merges.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Photo/ML/CLIPVocab/clip_merges.txt; sourceTree = "<group>"; };
 		0240457C9473DA4F2C490685 /* Relateo/ViewModels/WeChatOCRViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/ViewModels/WeChatOCRViewModel.swift; sourceTree = "<group>"; };
 		03DAF791FA555C87089B46AD /* Model/ModelTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/ModelTypes.swift; sourceTree = "<group>"; };
 		03F3F46536FED7F42F4A8BFC /* Relateo/Views/Detail/PersonHomeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Detail/PersonHomeDetailView.swift; sourceTree = "<group>"; };
 		04245C06A5A169FB06D174B3 /* Relateo/Services/OCR/OCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/OCR/OCRService.swift; sourceTree = "<group>"; };
-		055588B6C275DF5E05C3EF52 /* Photo/ML/MobileCLIP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/MobileCLIP.swift; sourceTree = "<group>"; };
 		05A612B7D9804135767FFEA7 /* ModelDownloadManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelDownloadManagerTests.swift; sourceTree = "<group>"; };
 		06403EF93EB6A2FED7C6EFA0 /* HealthServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthServiceTests.swift; sourceTree = "<group>"; };
 		07400D8C6CBC3E5CA42C883A /* Relateo/Design/Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Design/Haptics.swift; sourceTree = "<group>"; };
@@ -273,13 +270,11 @@
 		4E02304E6A503605BA3439B6 /* Relateo/Views/Components/LoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Components/LoadingOverlay.swift; sourceTree = "<group>"; };
 		4E4D8BAC42DBC32D4B039861 /* Photo/View/AnalysisProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/AnalysisProgressView.swift; sourceTree = "<group>"; };
 		4EEFBE4EE902E42D846C71C0 /* Resources/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Resources/Assets.xcassets; sourceTree = "<group>"; };
-		4F4B26999254E746786FB00B /* Photo/ML/CLIPTokenizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/CLIPTokenizer.swift; sourceTree = "<group>"; };
 		4F55B3CD226F055C93E8CC51 /* Agent/Tools/LocationTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/Tools/LocationTool.swift; sourceTree = "<group>"; };
 		4F783129E120AA769BACBEB4 /* Intents/AnalyzeHealthIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/AnalyzeHealthIntent.swift; sourceTree = "<group>"; };
 		524DFD4DB77B1F83A3D7D8F1 /* Relateo/Views/Library/PersonHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonHomeView.swift; sourceTree = "<group>"; };
 		53079920D0704F17CF3A3106 /* iPhoneAgentApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPhoneAgentApp.swift; sourceTree = "<group>"; };
 		54D32AD69C21817E381A3B4E /* Relateo/Services/FaceCluster/LocalFaceClusterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Services/FaceCluster/LocalFaceClusterService.swift; sourceTree = "<group>"; };
-		57932F90310AB24A8CC79188 /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; path = Photo/ML/MLModels/mobileclip_s0_image.mlpackage; sourceTree = "<group>"; };
 		5B1BACFAF1D8F54019D12D52 /* Resources/iPhoneAgent.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Resources/iPhoneAgent.entitlements; sourceTree = "<group>"; };
 		5C08AEF2CCA0ED4FBE9D64FC /* Photo/ML/CoreMLSceneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/CoreMLSceneClassifier.swift; sourceTree = "<group>"; };
 		5C098EE3BF188184C4B06CFD /* Model/MockModelEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/MockModelEngine.swift; sourceTree = "<group>"; };
@@ -296,7 +291,6 @@
 		6BA06D23F3E360B83AAD5161 /* Photo/ML/HeuristicSceneClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/HeuristicSceneClassifier.swift; sourceTree = "<group>"; };
 		6D832BFDF025EC2B85CB52FF /* Services/Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Permissions.swift; sourceTree = "<group>"; };
 		6EC674DF87F6991685A62BFD /* Relateo/Views/Library/PersonRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonRowView.swift; sourceTree = "<group>"; };
-		711D926BDCB803D5F84A023D /* Photo/ML/CLIPQueryTranslator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/CLIPQueryTranslator.swift; sourceTree = "<group>"; };
 		71AA0133E7F462FD8D5B6E1E /* Intents/NewChatIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/NewChatIntent.swift; sourceTree = "<group>"; };
 		71C844959BD954B99F12DB75 /* UI/Components/MessageBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Components/MessageBubble.swift; sourceTree = "<group>"; };
 		749B22D537128D1E54C1EB3E /* UI/ModelCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ModelCatalogView.swift; sourceTree = "<group>"; };
@@ -310,6 +304,7 @@
 		79CE4C24C920977156FB8D93 /* UI/RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/RootTabView.swift; sourceTree = "<group>"; };
 		7AF3A25F7D6CB06D61B01C74 /* UI/ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/ChatView.swift; sourceTree = "<group>"; };
 		7DF2CD8914AADCFC56731BC1 /* Relateo/Design/SkeletonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Design/SkeletonView.swift; sourceTree = "<group>"; };
+		7E4AD75710E96C56B62787DA /* Photo/ML/MLModels/chineseclip_vitb16_image.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; path = Photo/ML/MLModels/chineseclip_vitb16_image.mlpackage; sourceTree = "<group>"; };
 		8311EB15FD9556EC069C98F8 /* Photo/View/MergeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/MergeSheet.swift; sourceTree = "<group>"; };
 		856645E315B3203A571C5106 /* Agent/AgentSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/AgentSession.swift; sourceTree = "<group>"; };
 		86D3EFF35E991E2AD845CDE1 /* Relateo/Views/Add/PhotoClusterResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/PhotoClusterResultView.swift; sourceTree = "<group>"; };
@@ -318,6 +313,8 @@
 		89AA72D245DE23602BEB916A /* Relateo/Views/Library/PersonGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonGridView.swift; sourceTree = "<group>"; };
 		89E383E2FA50F5F46738E8D4 /* Services/VisionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VisionService.swift; sourceTree = "<group>"; };
 		8D1006C0385D8F9A57E11985 /* Photo/ML/MBFFaceRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/MBFFaceRecognizer.swift; sourceTree = "<group>"; };
+		8ECBC263B1BD21BEAFA30003 /* Photo/ML/MLModels/chineseclip_vitb16_text_int8.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; path = Photo/ML/MLModels/chineseclip_vitb16_text_int8.mlpackage; sourceTree = "<group>"; };
+		9074E144D5607973F42588AE /* Photo/ML/BERTWordPieceTokenizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/BERTWordPieceTokenizer.swift; sourceTree = "<group>"; };
 		937DDCF04BE092A97CED06FC /* Photo/View/EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/EmptyStateView.swift; sourceTree = "<group>"; };
 		93EBB109810307069B7484E2 /* Photo/Clustering/SimilarityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Clustering/SimilarityDetector.swift; sourceTree = "<group>"; };
 		94BBEBDBE3070037ACD4356F /* Intents/FindPhotoIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/FindPhotoIntent.swift; sourceTree = "<group>"; };
@@ -329,11 +326,11 @@
 		996F9683C93CADD06E507EA0 /* Photo/View/PersonClusterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/PersonClusterView.swift; sourceTree = "<group>"; };
 		9BA377E38297278519952D13 /* UI/Components/MarkdownText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/Components/MarkdownText.swift; sourceTree = "<group>"; };
 		9FEDD26E5C3CE5042CD1C860 /* iPhoneAgent.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iPhoneAgent.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A0E43C0DD027B7FDD951081E /* Photo/ML/CLIPVocab/clip_vocab.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Photo/ML/CLIPVocab/clip_vocab.json; sourceTree = "<group>"; };
 		A25742491C03F31F35567FBB /* Relateo/Views/Components/AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Components/AvatarView.swift; sourceTree = "<group>"; };
 		A310A4D1E8C334B82D730BAC /* Services/PhotoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/PhotoService.swift; sourceTree = "<group>"; };
 		A39EC1C67CD328FEA1D7D6A7 /* Photo/ML/Embedding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/Embedding.swift; sourceTree = "<group>"; };
 		A452B05E6E8BFF8576128787 /* Photo/Controller/PhotoLibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Controller/PhotoLibraryManager.swift; sourceTree = "<group>"; };
+		A67EC83894C77FD4CF569074 /* ChineseCLIPSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChineseCLIPSmokeTests.swift; sourceTree = "<group>"; };
 		A78E9D14F6B52CA64D1B5389 /* Model/ModelDownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model/ModelDownloadManager.swift; sourceTree = "<group>"; };
 		A7F0FF2BFFF62CCA97D1B605 /* ModelEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelEngineTests.swift; sourceTree = "<group>"; };
 		A88948BB0A8A7E18F208823C /* Photo/Clustering/FaceClusterer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Clustering/FaceClusterer.swift; sourceTree = "<group>"; };
@@ -360,9 +357,11 @@
 		C6081530F4955580E6B3D387 /* ModelCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelCatalogTests.swift; sourceTree = "<group>"; };
 		C9B6FAA4DBA94478B9379207 /* Relateo/Views/Add/ManualPersonAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/ManualPersonAddView.swift; sourceTree = "<group>"; };
 		CB6E27C75A6AE71F0D318CD9 /* Agent/Tools/HealthTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agent/Tools/HealthTool.swift; sourceTree = "<group>"; };
+		CC41F1645612A1184B2F3A4F /* Photo/ML/CLIPVocab/chinese_bert_vocab.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Photo/ML/CLIPVocab/chinese_bert_vocab.txt; sourceTree = "<group>"; };
 		CC4446C6BDB54523C1CF70F3 /* Photo/Persistence/Repositories/PersonClusterRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Persistence/Repositories/PersonClusterRepository.swift; sourceTree = "<group>"; };
 		CCE768FB1C1C50C5D70F2C06 /* Services/HealthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/HealthService.swift; sourceTree = "<group>"; };
 		CF90CB1ED20512732F8BC827 /* Photo/View/SceneCategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/SceneCategoryView.swift; sourceTree = "<group>"; };
+		D057347BC4822E9663133106 /* Photo/ML/ChineseCLIP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/ChineseCLIP.swift; sourceTree = "<group>"; };
 		D5590BE2F94F825FBA1DB465 /* Photo/ML/FaceAligner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ML/FaceAligner.swift; sourceTree = "<group>"; };
 		D66BE81E632581192E5469FE /* Photo/View/DuplicateCleanupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/View/DuplicateCleanupView.swift; sourceTree = "<group>"; };
 		D8350045703CC3F5CE89FF56 /* Relateo/Views/Add/ContactsImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Add/ContactsImportView.swift; sourceTree = "<group>"; };
@@ -370,7 +369,6 @@
 		DA8B9E8A2F4F081787735C23 /* Photo/ViewModels/DuplicateCleanupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/ViewModels/DuplicateCleanupViewModel.swift; sourceTree = "<group>"; };
 		DB0383F4EA9E034E4C26E03C /* Relateo/Views/Library/PersonLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonLibraryView.swift; sourceTree = "<group>"; };
 		DBBD9190DF6AF03FA3051FA0 /* Relateo/Views/Components/PermissionDeniedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Components/PermissionDeniedView.swift; sourceTree = "<group>"; };
-		DC892EE8C04BF1A615560743 /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper.mlpackage; path = Photo/ML/MLModels/mobileclip_s0_text.mlpackage; sourceTree = "<group>"; };
 		DD3EC0265B45526D21B419AB /* Photo/Clustering/FaceClusteringConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo/Clustering/FaceClusteringConfig.swift; sourceTree = "<group>"; };
 		DDDE93BED4D33A762195BF62 /* Relateo/Utilities/Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Utilities/Extensions.swift; sourceTree = "<group>"; };
 		DF1AD491A4230997F64A0ED6 /* Relateo/Views/Library/PersonSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Relateo/Views/Library/PersonSearchView.swift; sourceTree = "<group>"; };
@@ -411,10 +409,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A8A61D64303E8B1700BD8193 /* Tokenizers in Frameworks */,
-				A8A61D63303E8B1700BD8193 /* MLXVLM in Frameworks */,
-				A8A61D62303E8B1700BD8193 /* MLXLMCommon in Frameworks */,
-				A8A61D61303E8B1700BD8193 /* MLXLLM in Frameworks */,
+				A8A61D70303EB25800BD8193 /* Tokenizers in Frameworks */,
+				A8A61D6F303EB25800BD8193 /* MLXVLM in Frameworks */,
+				A8A61D6E303EB25800BD8193 /* MLXLMCommon in Frameworks */,
+				A8A61D6D303EB25800BD8193 /* MLXLLM in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -475,10 +473,10 @@
 				F0E09FF15E9CA331F02007E2 /* Photo/Clustering/SceneGrouper.swift */,
 				93EBB109810307069B7484E2 /* Photo/Clustering/SimilarityDetector.swift */,
 				A452B05E6E8BFF8576128787 /* Photo/Controller/PhotoLibraryManager.swift */,
-				711D926BDCB803D5F84A023D /* Photo/ML/CLIPQueryTranslator.swift */,
+				9074E144D5607973F42588AE /* Photo/ML/BERTWordPieceTokenizer.swift */,
 				4397A805BB29310C8DBFB21A /* Photo/ML/CLIPSceneClassifier.swift */,
 				C5B2F8A5652107CE4C84A201 /* Photo/ML/CLIPSceneTags.swift */,
-				4F4B26999254E746786FB00B /* Photo/ML/CLIPTokenizer.swift */,
+				D057347BC4822E9663133106 /* Photo/ML/ChineseCLIP.swift */,
 				375AADD238C89B3E1447F36F /* Photo/ML/CoreMLFaceRecognizer.swift */,
 				5C08AEF2CCA0ED4FBE9D64FC /* Photo/ML/CoreMLSceneClassifier.swift */,
 				A39EC1C67CD328FEA1D7D6A7 /* Photo/ML/Embedding.swift */,
@@ -488,7 +486,6 @@
 				6BA06D23F3E360B83AAD5161 /* Photo/ML/HeuristicSceneClassifier.swift */,
 				8D1006C0385D8F9A57E11985 /* Photo/ML/MBFFaceRecognizer.swift */,
 				F830FBCF336DBA4BC4098722 /* Photo/ML/MLModelProvider.swift */,
-				055588B6C275DF5E05C3EF52 /* Photo/ML/MobileCLIP.swift */,
 				7846F38DAFD662C229F39FD1 /* Photo/ML/SceneClassifier.swift */,
 				EA274EE9C0656BFF390E25E1 /* Photo/ML/VisionFaceRecognizer.swift */,
 				FDFA9E3D4043928C78B60718 /* Photo/ML/VisionFeatureExtractor.swift */,
@@ -605,12 +602,11 @@
 				4EEFBE4EE902E42D846C71C0 /* Resources/Assets.xcassets */,
 				F91F043BAB686652EFC9278C /* Resources/Info.plist */,
 				5B1BACFAF1D8F54019D12D52 /* Resources/iPhoneAgent.entitlements */,
-				57932F90310AB24A8CC79188 /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage */,
-				DC892EE8C04BF1A615560743 /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage */,
+				7E4AD75710E96C56B62787DA /* Photo/ML/MLModels/chineseclip_vitb16_image.mlpackage */,
+				8ECBC263B1BD21BEAFA30003 /* Photo/ML/MLModels/chineseclip_vitb16_text_int8.mlpackage */,
 				6B82B1F73AB472FB6CB14ECD /* Photo/ML/MLModels/w600k_mbf.mlpackage */,
 				3C2F84E4002E02A0474F2B85 /* Photo/Model/PhotoManager.xcdatamodeld */,
-				01F1AE83FC8B715C134049C9 /* Photo/ML/CLIPVocab/clip_merges.txt */,
-				A0E43C0DD027B7FDD951081E /* Photo/ML/CLIPVocab/clip_vocab.json */,
+				CC41F1645612A1184B2F3A4F /* Photo/ML/CLIPVocab/chinese_bert_vocab.txt */,
 			);
 			path = iPhoneAgent;
 			sourceTree = "<group>";
@@ -638,6 +634,7 @@
 			children = (
 				F7C2832BDE7F31C710E3A418 /* AgentToolTests.swift */,
 				3A8D81514AF737A2D834C82C /* ChatManagerTests.swift */,
+				A67EC83894C77FD4CF569074 /* ChineseCLIPSmokeTests.swift */,
 				06403EF93EB6A2FED7C6EFA0 /* HealthServiceTests.swift */,
 				F4CD7D36F882544B0B5CFF4E /* IntentTests.swift */,
 				FDDD70D78619A108EB89ACFF /* Mocks.swift */,
@@ -738,8 +735,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2C15DCF29C481D00525C8E6D /* Resources/Assets.xcassets in Resources */,
-				174DE1F0803402AAA41D5529 /* Photo/ML/CLIPVocab/clip_merges.txt in Resources */,
-				E2365E9B662F4BA5813C4D0C /* Photo/ML/CLIPVocab/clip_vocab.json in Resources */,
+				BF8FCA4C7CFD8B941379501A /* Photo/ML/CLIPVocab/chinese_bert_vocab.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -770,6 +766,7 @@
 			files = (
 				BF429E0CBBD1A5807C5E9264 /* AgentToolTests.swift in Sources */,
 				6AA9374F5888DB737D60663C /* ChatManagerTests.swift in Sources */,
+				503C85F9623EF1A55A6C07F1 /* ChineseCLIPSmokeTests.swift in Sources */,
 				2C065AB190B36188A5BD5349 /* HealthServiceTests.swift in Sources */,
 				DF5B55B991A11CCFE29F4D94 /* IntentTests.swift in Sources */,
 				8F5898905D576B158022368A /* Mocks.swift in Sources */,
@@ -829,10 +826,10 @@
 				485CBDC9CCD7D173399D7BBB /* Photo/Clustering/SceneGrouper.swift in Sources */,
 				7321D39A01554025A186F197 /* Photo/Clustering/SimilarityDetector.swift in Sources */,
 				D629794334F50B8E7A665FBC /* Photo/Controller/PhotoLibraryManager.swift in Sources */,
-				955E1969ACF0B0094985DA4B /* Photo/ML/CLIPQueryTranslator.swift in Sources */,
+				C0A66FFFC7464D790C902264 /* Photo/ML/BERTWordPieceTokenizer.swift in Sources */,
 				617E9E5E535EF149192D4218 /* Photo/ML/CLIPSceneClassifier.swift in Sources */,
 				AA38F50DB9BEBA5A4F231549 /* Photo/ML/CLIPSceneTags.swift in Sources */,
-				2FFE232B1A1D3D8240716C1D /* Photo/ML/CLIPTokenizer.swift in Sources */,
+				BBC67BC53F7897FD25BF7388 /* Photo/ML/ChineseCLIP.swift in Sources */,
 				1885CE487E6DA7F06A678DFF /* Photo/ML/CoreMLFaceRecognizer.swift in Sources */,
 				C44A5CE88C0C34214997C45A /* Photo/ML/CoreMLSceneClassifier.swift in Sources */,
 				2555E2F238B6BF44F8730139 /* Photo/ML/Embedding.swift in Sources */,
@@ -842,7 +839,6 @@
 				21D6C1B042B7DC2FCA6D4F0B /* Photo/ML/HeuristicSceneClassifier.swift in Sources */,
 				D79B1DF95869E08CCD373283 /* Photo/ML/MBFFaceRecognizer.swift in Sources */,
 				4035CD7F78BFE41BC66E67F8 /* Photo/ML/MLModelProvider.swift in Sources */,
-				47BADF5FAAAE7835A18567BD /* Photo/ML/MobileCLIP.swift in Sources */,
 				9B16E093A3A5D07062B0D330 /* Photo/ML/SceneClassifier.swift in Sources */,
 				DEC23D92F301352F4D2E055E /* Photo/ML/VisionFaceRecognizer.swift in Sources */,
 				18535AFB087D1FCDDFF707DF /* Photo/ML/VisionFeatureExtractor.swift in Sources */,
@@ -956,8 +952,8 @@
 				52DAEBF31E7DE5E67075C03B /* UI/SettingsView.swift in Sources */,
 				C18CE7938424938DDB939F2F /* UI/Theme.swift in Sources */,
 				527BBE6F47F69F79F2851472 /* iPhoneAgentApp.swift in Sources */,
-				82D1F2C2C5434DB9C16FFE8F /* Photo/ML/MLModels/mobileclip_s0_image.mlpackage in Sources */,
-				70946BDA6C490CFE97DA929D /* Photo/ML/MLModels/mobileclip_s0_text.mlpackage in Sources */,
+				764C6EE46EE1589CB82E2F1C /* Photo/ML/MLModels/chineseclip_vitb16_image.mlpackage in Sources */,
+				AAA8729CA1255135DE3B173C /* Photo/ML/MLModels/chineseclip_vitb16_text_int8.mlpackage in Sources */,
 				7418D1FCABA7A449C9811DF0 /* Photo/ML/MLModels/w600k_mbf.mlpackage in Sources */,
 				DA20807DDD8AA45A13208F48 /* Photo/Model/PhotoManager.xcdatamodeld in Sources */,
 			);
@@ -990,7 +986,7 @@
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/$(BUNDLE_EXECUTABLE)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/iPhoneAgent";
 			};
 			name = Release;
 		};
@@ -1071,7 +1067,7 @@
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/$(BUNDLE_EXECUTABLE)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/iPhoneAgent";
 			};
 			name = Debug;
 		};

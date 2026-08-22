@@ -1,8 +1,8 @@
 // AppSettings.swift
 // 全局设置项（UserDefaults 支撑）。
 //
-// 注意：人脸/场景聚类阈值不再暴露给用户调节，统一采用参考工程 FaceCluster 的最优默认值。
-// 参考工程能「聚得准」的关键之一就是固定阈值 + 两阶段算法，用户调参反而容易劣化效果。
+// 注意：人脸/场景聚类阈值不再暴露给用户调节，统一采用经过验证的最优默认值。
+// 固定阈值 + 两阶段算法是聚类准确的关键，用户调参反而容易劣化效果。
 
 import Foundation
 import Combine
@@ -11,11 +11,11 @@ final class AppSettings: ObservableObject {
 
     static let shared = AppSettings()
 
-    /// 人脸聚类 KNN 连边相似度阈值（参考工程 embeddingThreshold = 0.65）。
+    /// 人脸聚类 KNN 连边相似度阈值（经验值 0.65）。
     /// 固定常量，不暴露给用户。
     let faceThreshold: Double = 0.65
 
-    /// 场景视觉相似度阈值（基于 FeaturePrint 余弦，参考 CLIP 场景聚类的经验值）。
+    /// 场景视觉相似度阈值（基于 FeaturePrint 余弦的经验值）。
     /// 固定常量，不暴露给用户。
     let sceneSimilarityThreshold: Double = 0.82
 

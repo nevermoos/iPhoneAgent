@@ -1,7 +1,7 @@
 // MBFFaceRecognizer.swift
-// 用参考工程同款 w600k_mbf 模型（insightface MBF，512 维 ArcFace）提取人脸 embedding。
+// 用 w600k_mbf 模型（insightface MBF，512 维 ArcFace）提取人脸 embedding。
 //
-// 与参考工程 GYImageRecognizeFeatureManager.mm 严格对齐：
+// 严格对齐 GYImageRecognizeFeatureManager.mm 的实现：
 //   - 输入 MLMultiArray shape (1,1,3,112,112)，CHW 排布，BGR 顺序，归一化到 [0,1]
 //   - 输出 MLMultiArray shape (1,1,512,1,1)，按 [0,0,i,0,0] 索引取 512 维向量
 //   - 结果做 L2 归一化，使余弦相似度 = 点积（聚类算法依赖此前提）
@@ -46,12 +46,12 @@ struct MBFFaceRecognizer: FaceRecognizer {
     // MARK: - 内部
 
     private func runEmbedding(on cgImage: CGImage) async throws -> FaceEmbedding {
-        // 预处理：BGR CHW (1,1,3,112,112) / 255.0，与参考工程 prepareInputData 等价
+        // 预处理：BGR CHW (1,1,3,112,112) / 255.0，与 prepareInputData 等价
         guard let input = Self.prepareInput(cgImage: cgImage) else {
             return FaceEmbedding([Float](repeating: 0, count: 512))
         }
 
-        // 预测（Core ML 一次前向；参考工程也走 predictionFromFeatures:error:）
+        // 预测（Core ML 一次前向；同样走 predictionFromFeatures:error:）
         let featureProvider = try await model.prediction(from: input)
         // 输出名 "516"，shape (1,1,512,1,1)
         guard let out = featureProvider.featureValue(for: "516")?.multiArrayValue else {
@@ -62,7 +62,7 @@ struct MBFFaceRecognizer: FaceRecognizer {
     }
 
     /// 把对齐后的 112×112 CGImage 转成 (1,1,3,112,112) MLMultiArray，BGR、除以 255。
-    /// 与参考工程 `+[GYFaceImageClusterUtil prepareInputData:]` 逐字节一致。
+    /// 与 `+[GYFaceImageClusterUtil prepareInputData:]` 逐字节一致。
     private static func prepareInput(cgImage: CGImage) -> MLFeatureProvider? {
         let W = cgImage.width
         let H = cgImage.height
@@ -106,7 +106,7 @@ struct MBFFaceRecognizer: FaceRecognizer {
     }
 
     private static func toFloats(_ array: MLMultiArray) -> [Float] {
-        // 参考工程按 [0,0,i,0,0] 取 512 个值；mlmodelc 输出 shape (1,1,512,1,1)
+        // 实现按 [0,0,i,0,0] 取 512 个值；mlmodelc 输出 shape (1,1,512,1,1)
         // MLMultiArray 线性展开后即按此顺序，取前 512 个元素即可。
         let n = min(array.count, 512)
         var result = [Float](repeating: 0, count: 512)

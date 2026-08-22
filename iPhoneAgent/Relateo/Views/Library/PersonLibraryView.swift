@@ -199,7 +199,7 @@ struct PersonLibraryView: View {
                             Label("删除", systemImage: "trash")
                         }
                         Button {
-                            shareText = "\(person.name)（relateo 人脉）"
+                            shareText = "\(person.name)（人脉）"
                             showShare = true
                         } label: {
                             Label("分享", systemImage: "square.and.arrow.up")

@@ -12,7 +12,7 @@ struct PermissionDeniedView: View {
                     .foregroundStyle(Color.appDanger)
                 Text("\(kind == .photos ? "相册" : "通讯录")权限被拒绝")
                     .appStyle(.headline)
-                Text("relateo 需要该权限才能继续。请在系统设置中开启后返回。")
+                Text("本功能需要该权限才能继续。请在系统设置中开启后返回。")
                     .appStyle(.subheadline)
                     .foregroundStyle(Color.appTextSecondary)
                     .multilineTextAlignment(.center)

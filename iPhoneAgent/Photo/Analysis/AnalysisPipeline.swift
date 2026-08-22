@@ -127,9 +127,9 @@ struct AnalysisPipeline {
         do {
             let faces = try await mlProvider.faceRecognizer.detectAndEmbed(image)
 
-            // CLIP 编码 + 场景分类：MobileCLIP 可用时，先提取 image embedding，
+            // CLIP 编码 + 场景分类：Chinese-CLIP 可用时，先提取 image embedding，
             // 再用该 embedding 做零样本场景分类（复用 embedding，避免重复编码）。
-            // MobileCLIP 不可用时回退到 HeuristicSceneClassifier（基于图像统计）。
+            // Chinese-CLIP 不可用时回退到 HeuristicSceneClassifier（基于图像统计）。
             let clipEmbedding: CLIPEmbedding? = await mlProvider.clipImageEncoder?.encode(image)
             let clipData: Data? = clipEmbedding?.toData()
             let scenes: [PhotoSceneClassification]
@@ -212,7 +212,7 @@ struct AnalysisPipeline {
             let semanticResults = SceneGrouper().groupByLabels(groupInputs)
             try? await sceneRepo.storeSceneTags(semanticResults)
         } else {
-            // MobileCLIP 不可用：回退读已存标签（HeuristicSceneClassifier 写入的）。
+            // Chinese-CLIP 不可用：回退读已存标签（HeuristicSceneClassifier 写入的）。
             let sceneLabelInputs = await photoRepo.fetchSceneInputs()
             let semanticResults = SceneGrouper().groupByLabels(sceneLabelInputs)
             try? await sceneRepo.storeSceneTags(semanticResults)

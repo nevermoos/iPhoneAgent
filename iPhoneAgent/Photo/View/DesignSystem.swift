@@ -1,7 +1,7 @@
 import SwiftUI
 import Photos
 
-// MARK: - 设计令牌（取自 ardot 视觉交互稿 PhotoManager）
+// MARK: - 设计令牌
 //
 // 设计语言：暗色主题 + 紫色强调色（#7C6CFF），大面积圆角卡片、悬浮胶囊 TabBar、
 // 统一的标题 / 副标题 / 列表排版。以下常量严格对应稿子的填充色、描边与字号。

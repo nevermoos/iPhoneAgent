@@ -25,7 +25,7 @@ final class AppContainer {
 
     // MARK: - 服务
 
-    /// 语义搜索服务（MobileCLIP 可用时启用，nil 时 UI 门控关闭）。
+    /// 语义搜索服务（Chinese-CLIP 可用时启用，nil 时 UI 门控关闭）。
     let semanticSearch: SemanticSearchService
 
     // MARK: - 分析管线与调度
@@ -63,8 +63,8 @@ final class AppContainer {
             settings: settings
         )
 
-        // 语义搜索服务：MobileCLIP text encoder 可用时启用。
-        let textEncoder = MobileCLIPTextEncoder()
+        // 语义搜索服务：Chinese-CLIP text encoder（原生中文）可用时启用。
+        let textEncoder = ChineseCLIPTextEncoder()
         self.semanticSearch = SemanticSearchService(
             textEncoder: textEncoder,
             photoRepo: photoRepo

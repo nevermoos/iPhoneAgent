@@ -1,7 +1,7 @@
 // Clustering.swift
 // 人脸聚类：纯 Swift 实现（不依赖 C++ InfoMap 库）。
 //
-// 设计对齐 photo-manager / 参考工程 GYFaceImageCluster 的「两阶段」思路，
+// 采用「两阶段」聚类思路，
 // 但用纯 Swift 的平均链接层次聚类复现同等阈值语义，避免引入重型 C++ 依赖。
 // 聚类质量主要由 ArcFace 512 维真实 embedding（MBFFaceRecognizer）决定，
 // 此处算法负责把高质量 embedding 划成稳定的人物簇。
@@ -170,7 +170,7 @@ enum RelateoFaceClusteringAlgorithm {
     // MARK: - 簇内排序
 
     /// 将簇内人脸按下标到质心（成员向量均值，非归一化）的欧氏距离升序排列，
-    /// 首位为最有代表性的样本。与参考工程 sortClustersBySquaredDistance 一致。
+    /// 首位为最有代表性的样本。
     static func orderByCentroid(_ indices: [Int], data: [[Float]]) -> [Int] {
         guard !indices.isEmpty else { return indices }
         let dim = data.first?.count ?? 0

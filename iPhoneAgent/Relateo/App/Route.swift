@@ -1,6 +1,6 @@
 import Foundation
 
-/// 人脉库导航路由（迁移自 relateo，去掉聊天 / AI 分析 / 模型管理相关 case）。
+/// 人脉库导航路由（去掉聊天 / AI 分析 / 模型管理相关 case）。
 ///
 /// 人脉库 Tab 内的跨页面跳转统一走 `Route`，由人脉库 NavigationStack 通过
 /// `navigationDestination(for: Route.self)` 统一注册目的地。

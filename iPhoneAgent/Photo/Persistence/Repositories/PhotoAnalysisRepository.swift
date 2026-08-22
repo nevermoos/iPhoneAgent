@@ -65,7 +65,10 @@ struct CoreDataPhotoAnalysisRepository: PhotoAnalysisRepository {
     /// 混在一起聚类必然乱）。
     /// v3：加入 MobileCLIP-S0 场景 embedding（512 维 CLIP），旧版本数据无 clipEmbedding，
     /// 需重算以补充场景分类与语义搜索能力。
-    static let currentAnalysisVersion = 3
+    /// v4：切换为 Chinese-CLIP（中文原生，语义搜索/场景标签质量大幅提升）。
+    /// 新旧 embedding 空间不兼容（同为 512 维但语义空间不同），
+    /// 必须整体重算，否则中文搜索与场景标签结果错乱。
+    static let currentAnalysisVersion = 4
 
     /// 已分析照片（达到当前 `analysisVersion`）的 localIdentifier 集合。
     /// 旧版本数据（占位模型/embedding 维度错误）会被视作未分析，触发重算。
@@ -256,6 +259,12 @@ struct CoreDataPhotoAnalysisRepository: PhotoAnalysisRepository {
             var clusterInfo: [String: (name: String?, repID: String?)] = [:]
             for c in try context.fetch(clusterReq) {
                 clusterInfo[c.clusterID] = (c.displayName, c.representativeLocalIdentifier)
+            }
+            // 排除孤儿 faceClusterID（对应 PersonCluster 记录已不存在），避免「未命名」幽灵节点与错误共现。
+            clusterPhotoCount = clusterPhotoCount.filter { clusterInfo[$0.key] != nil }
+            pairCount = pairCount.filter { key, _ in
+                let parts = key.split(separator: "|").map(String.init)
+                return parts.count == 2 && clusterInfo[parts[0]] != nil && clusterInfo[parts[1]] != nil
             }
 
             // 4. 组装节点（含无同框关系的人物）与边。

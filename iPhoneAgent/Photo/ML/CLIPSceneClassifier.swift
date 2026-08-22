@@ -1,14 +1,14 @@
 // CLIPSceneClassifier.swift
-// 基于 MobileCLIP 的零样本场景分类器。
+// 基于 Chinese-CLIP 的零样本场景分类器。
 //
-// 用 MobileCLIP image embedding 与预计算的 50 个场景 tag 的 text embedding 对比，
+// 用 Chinese-CLIP image embedding 与预计算的 60 个中文场景 tag 的 text embedding 对比，
 // 取相似度 ≥ 阈值的所有 tag 作为多标签结果（一张照片可命中多个场景）。
 //
 // 与旧的 HeuristicSceneClassifier（基于图像统计的启发式分类）相比：
 //   - HeuristicSceneClassifier：无模型兜底，标签固定为「人物/夜景/白天/室内/户外/风景/食物/文档」。
-//   - CLIPSceneClassifier：用真实 CLIP 语义理解，支持 50 个细粒度标签，且能为语义搜索提供 embedding。
+//   - CLIPSceneClassifier：真实 CLIP 中文语义理解，60 个细粒度标签，且能为语义搜索提供 embedding。
 //
-// MLModelProvider 在 MobileCLIP 可用时优先用 CLIPSceneClassifier，否则回退 HeuristicSceneClassifier。
+// MLModelProvider 在 Chinese-CLIP 可用时优先用 CLIPSceneClassifier，否则回退 HeuristicSceneClassifier。
 
 import UIKit
 
@@ -20,7 +20,7 @@ struct CLIPSceneClassification {
 }
 
 /// CLIP 零样本场景分类器。
-/// 用 MobileCLIP text encoder 预计算 tag embedding，image encoder 编码照片，对比取 top-K。
+/// 用 Chinese-CLIP text encoder 一次批量预计算全部 tag embedding，image encoder 编码照片，对比取 top-K。
 final class CLIPSceneClassifier: SceneClassifier {
 
     let isAvailable: Bool
@@ -30,43 +30,29 @@ final class CLIPSceneClassifier: SceneClassifier {
     /// 对应 tag 定义数组。
     private let tags: [CLIPSceneTag]
     /// image encoder（用于把 UIImage 编码为 CLIP embedding）。
-    private let imageEncoder: MobileCLIPImageEncoder
+    private let imageEncoder: ChineseCLIPImageEncoder
     /// 相似度阈值：≥ 此值才采纳为该照片的标签。
-    /// CLIP 零样本分类经验值 0.18-0.25，过低会误标、过高会漏标。
-    private let confidenceThreshold: Float = 0.2
+    /// Chinese-CLIP 图文余弦整体偏高，0.22 为零样本多标签的均衡经验值。
+    private let confidenceThreshold: Float = 0.22
 
     /// 单张照片最多命中的标签数（避免一张图打满全部标签）。
     private let maxLabels = 6
 
-    /// 尝试用 MobileCLIP 初始化；text encoder 或预计算失败返回 nil。
+    /// 尝试用 Chinese-CLIP 初始化；text encoder 或预计算失败返回 nil。
     init?() {
-        guard let textEncoder = MobileCLIPTextEncoder(),
-              let imageEncoder = MobileCLIPImageEncoder() else {
+        guard let textEncoder = ChineseCLIPTextEncoder(),
+              let imageEncoder = ChineseCLIPImageEncoder() else {
             return nil
         }
 
         let catalog = CLIPSceneTagCatalog.all
-        // 预计算 50 个 tag 的 text embedding（同步阻塞，仅启动时一次）。
-        // 用 dispatchSemaphore 转同步等待；init 不是 async，但预计算量小（50 条文本）。
-        var embeddings: [CLIPEmbedding] = []
-        let group = DispatchGroup()
-        let lock = NSLock()
-        for tag in catalog {
-            group.enter()
-            Task {
-                let emb = await textEncoder.encode(tag.clipPrompt)
-                lock.lock()
-                if let e = emb { embeddings.append(e) }
-                lock.unlock()
-                group.leave()
-            }
-        }
-        group.wait()
-
-        guard embeddings.count == catalog.count else { return nil }
+        // 一次批量编码全部 tag prompt（动态 batch 模型，60 条一次预测完成）。
+        let embeddings = textEncoder.encodeBatchSync(catalog.map { $0.clipPrompt })
+        guard embeddings.count == catalog.count,
+              embeddings.allSatisfy({ $0 != nil }) else { return nil }
 
         self.tags = catalog
-        self.tagEmbeddings = embeddings
+        self.tagEmbeddings = embeddings.map { $0! }
         self.imageEncoder = imageEncoder
         self.isAvailable = true
     }

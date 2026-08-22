@@ -1,7 +1,7 @@
 # 设计文档 · 设置页 — 本地模型（Google Gemma 4）下载与管理
 
 > 版本：v1.0 · 语言：简体中文 · 架构师：高见远（software-architect） · 状态：待评审
-> 关联 PRD：`docs/prd-settings-model-download.md`
+> 关联 PRD：`DOC/prd-settings-model-download.md`
 > 约定：本设计全部基于真实工程文件（`AppEnvironment` / `ChatManager` / `LocalModelEngine` / `GemmaMLXEngine` / `MockModelEngine` / `ConversationListView` 等），不臆造接口。
 
 ---
@@ -93,7 +93,7 @@ Foundation (URLSession / FileManager / UserDefaults)
 
 ## 3. 数据结构与接口（Data Structures and Interfaces）
 
-> 完整 Mermaid `classDiagram` 见 `docs/design-settings-model-download.class.mermaid`。
+> 完整 Mermaid `classDiagram` 见 `DOC/design-settings-model-download.class.mermaid`。
 
 ### 3.1 数据模型（`ModelTypes.swift`）
 
@@ -397,7 +397,7 @@ for try await chunk in engine.generate(messages: modelMessages, config: ModelCon
 
 ## 5. 程序调用流程（Sequence Diagrams）
 
-> 完整 Mermaid 见 `docs/design-settings-model-download.sequence.mermaid`。
+> 完整 Mermaid 见 `DOC/design-settings-model-download.sequence.mermaid`。
 
 ### 5.1 进入设置 → 目录 → 触发下载
 

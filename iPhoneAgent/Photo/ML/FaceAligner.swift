@@ -1,6 +1,6 @@
 // FaceAligner.swift
 // 人脸对齐：用 Vision 关键点检测提取 ArcFace 标准 5 点（左眼、右眼、鼻尖、左嘴角、右嘴角），
-// 计算相似变换（旋转+缩放+平移，等价于参考工程的 cv::estimateAffinePartial2D），
+// 计算相似变换（旋转+缩放+平移，等价于 cv::estimateAffinePartial2D），
 // 把人脸对齐裁剪到 112×112——这正是 ArcFace 类识别模型（FaceEmbedding.mlmodel）所要求的输入。
 //
 // 这是「聚类准确」的根本前提：不对齐直接喂模型，眼睛/鼻/嘴不在标准位置，embedding 近乎随机。
@@ -24,11 +24,11 @@ struct FaceAligner {
     static let alignedSize = 112
 
     /// 最小双眼像素间距：低于此值认为人脸太小/侧脸，无法可靠对齐，直接丢弃。
-    /// 参考工程对过小人脸也会过滤。
+    /// 对过小人脸也会过滤。
     static let minEyeDistancePixels: CGFloat = 16
 
     // ArcFace 标准目标点（112×112，原点左上）。
-    // 与参考工程 GYFaceImageClusterUtil.mm 的 arcface_dst 完全一致。
+    // 与 GYFaceImageClusterUtil.mm 的 arcface_dst 完全一致。
     private static let arcfaceDstTopLeft: [(CGFloat, CGFloat)] = [
         (38.2946, 51.6963),  // 左眼
         (73.5318, 51.5014),  // 右眼
@@ -150,7 +150,7 @@ struct FaceAligner {
             bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
         ) else { return nil }
 
-        // 黑色背景（与参考工程 BORDER_CONSTANT 一致）
+        // 黑色背景（与 BORDER_CONSTANT 一致）
         ctx.setFillColor(red: 0, green: 0, blue: 0, alpha: 1)
         ctx.fill(CGRect(x: 0, y: 0, width: size, height: size))
 

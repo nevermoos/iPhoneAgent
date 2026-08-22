@@ -576,7 +576,7 @@ def main():
         "SWIFT_STRICT_CONCURRENCY": "minimal",
         "SWIFT_VERSION": "5.9",
         "TARGETED_DEVICE_FAMILY": "1,2",
-        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/$(BUNDLE_EXECUTABLE)",
+        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/iPhoneAgent.app/iPhoneAgent",
         "ENABLE_BITCODE": False,
     }
     test_settings_rel = dict(test_settings)

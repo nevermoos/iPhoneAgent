@@ -17,8 +17,8 @@
 - 工程**开箱可编译、可真机运行**：MLX 推理内核以 SPM 包（`ml-explore/mlx-swift-lm`、`huggingface/swift-transformers`）写入 `project.pbxproj`，运行时以 `canImport(MLXLLM)` / `isMLXLinked` 判定是否链接；未链接时 `GemmaMLXEngine` 退化为抛错桩；Apple 端侧引擎以 `canImport(FoundationModels)` 条件编译，旧 SDK 下整文件排除。测试 target 通过协议把 Services Mock 掉。
 
 配套图文件：
-- 类图：`docs/class-diagram.mermaid`
-- 时序图：`docs/sequence-diagram.mermaid`
+- 类图：`DOC/class-diagram.mermaid`
+- 时序图：`DOC/sequence-diagram.mermaid`
 
 ---
 
@@ -37,7 +37,7 @@
 ### 1.2 框架选型与理由
 
 - **SwiftUI + Observation（`@Observable`，iOS 17 新宏）**：声明式、与 `@MainActor` 协作顺滑；部署目标 17.0 因此可直接用 `@Observable`（无需 `ObservableObject` 样板）。
-- **AppIntents（系统框架）**：iOS 17 在主 target 即可注册 Shortcuts/Siri；参考 OpenMinis 的 `AskMinisIntent` + `MinisShortcutsProvider` 模式。
+- **AppIntents（系统框架）**：iOS 17 在主 target 即可注册 Shortcuts/Siri。
 - **async/await + `AsyncThrowingStream`**：模型流式输出、工具状态流式回报都用 stream，UI 逐字渲染、逐条展示“正在读取…”。
 - **MLX Swift（`MLXLLM` / `MLX`，可选 SPM）**：本地跑 Gemma。默认**不加入工程**，用 `#if ENABLE_GEMMA_MLX` 守卫真实实现，未开启时 `GemmaMLXEngine` 编译为**抛出 `engineUnavailable` 的桩**，保证开箱编译。
 - **HealthKit / PhotoKit / Vision（系统框架）**：直接调用，封装为 `Servicing` 协议以便测试注入替身。
@@ -60,15 +60,15 @@
 | Tab | 子系统 | 入口 / 主视图 | DI 容器 | 视觉 |
 |---|---|---|---|---|
 | 聊天 | 端侧 AI 对话（原 Agent/UI/Model/Services/Intents） | `ContentView` → `ConversationListView` → `ChatView` | `AppEnvironment`（单例，持有 ModelManager / Services / ToolDispatcher / ConversationStore） | 浅色（Theme） |
-| 相册 | 本地照片智能整理（原 PhotoManager 迁移） | `AlbumListView` 及其子页 | `AppContainer`（SwiftData `PersistenceController` + 仓储 + `AnalysisPipeline` + `AnalysisScheduler`） | 暗色（PMColor） |
-| 人脉设置 | 本地人脉关系库（原 relateo 迁移） | `PersonLibraryView`（主页）+ `SettingsView`（齿轮进入） | `RelateoEnvironment`（SwiftData `ModelContainer` + 本地服务单例） | 浅色（Relateo Tokens） |
+| 相册 | 本地照片智能整理 | `AlbumListView` 及其子页 | `AppContainer`（SwiftData `PersistenceController` + 仓储 + `AnalysisPipeline` + `AnalysisScheduler`） | 暗色（PMColor） |
+| 人脉设置 | 本地人脉关系库 | `PersonLibraryView`（主页）+ `SettingsView`（齿轮进入） | `RelateoEnvironment`（SwiftData `ModelContainer` + 本地服务单例） | 浅色（Relateo Tokens） |
 
 - **首屏即 Tab**：`iPhoneAgentApp` 的 `WindowGroup` 直接挂 `RootTabView`；默认停在「聊天」Tab。
 - **人脉库路由**：人脉设置 Tab 用单一 `NavigationStack` + `Route` 枚举（在 `RootTabView.destination(for:)` 统一注册），人脉库主页与所有子页（详情 / 编辑 / 添加 / 图谱 / 设置）走同一条栈。
 - **设置入口收敛**：设置页（`SettingsView`）不再作为独立 Tab，改由人脉库顶栏齿轮（`Route.settings`）进入；「聊天」Tab 的会话列表仍保留一个齿轮作为兜底入口。
 - **后台分析**：相册端侧分析在 `iPhoneAgentApp.init` 注册 `BGProcessingTask`，进入后台后断点续算 / 每日增量。
 
-> 详细交互见 `docs/interaction-design.md`；产品定义见 `docs/prd.md`。
+> 详细交互见 `DOC/interaction-design.md`；产品定义见 `DOC/prd.md`。
 
 ## 2. 文件列表及相对路径（含所属层）
 
@@ -141,7 +141,7 @@
 | `iPhoneAgent/Intents/FindPhotoIntent.swift` | 意图 | 照片检索意图（date 参数） |
 | `iPhoneAgent/Intents/IntentModels.swift` | 意图 | 意图层共享值类型 / `SessionEntity` |
 | `iPhoneAgent/Intents/AgentIntentHelpers.swift` | 意图 | 桥接 AppIntents ↔ `ChatManager`（取/建会话、格式化 dialog） |
-| `iPhoneAgent/Intents/AgentShortcutsProvider.swift` | 意图 | `AppShortcutsProvider` 注册 Siri 短语（新增，参考 OpenMinis） |
+| `iPhoneAgent/Intents/AgentShortcutsProvider.swift` | 意图 | `AppShortcutsProvider` 注册 Siri 短语（新增） |
 
 ### 测试 target `iPhoneAgentTests/`
 | 文件 | 层 | 说明 |
@@ -157,7 +157,7 @@
 
 ## 3. 数据结构与接口（类图 + 接口表）
 
-> 完整类图见 `docs/class-diagram.mermaid`。
+> 完整类图见 `DOC/class-diagram.mermaid`。
 
 ### 3.1 模型层接口（核心：`LocalModelEngine`）
 
@@ -405,7 +405,7 @@ enum AgentIntentHelpers {
 
 ## 4. 程序调用流程（时序图）
 
-> 三张时序图见 `docs/sequence-diagram.mermaid`。
+> 三张时序图见 `DOC/sequence-diagram.mermaid`。
 
 ### 4.1 功能1：健康分析「分析我昨天的步数和心率」
 用户 → `ChatManager.send` → `IntentParser.parse` → `ToolDispatcher.dispatch(.analyzeHealth)` → `HealthTool` → `HealthService.fetchSteps/fetchHeartRate` → `ToolEvent.status("正在读取健康数据…")` → `ToolEvent.result(数据)` → `ChatManager` 回填 `tool` 消息 → `LocalModelEngine.generate`（Mock 依据数据生成结论）→ 逐词 `ModelChunk.text` → 追加 `assistant` 消息。
@@ -502,5 +502,5 @@ graph TD
 5. **Gemma 实际可用性 / 设备内存**：MLX 本地推理需较新设备与充足内存（建议 iPhone 15+ / 足够 RAM）；老设备应回退 Mock。需在真机验证。
 6. **`application-groups`**：本设计默认不启用（entitlements 中注释可选）。若要做 Widget/Share 扩展再开启——当前单 target 不需要。
 7. **`Assets.xcassets` 图标**：需用户放入正式 AppIcon；本设计留空占位，不影响编译。
-8. **Siri 短语本地化**：`AgentShortcutsProvider` 短语用 `.applicationName` 占位；如需中文触发短语，需在 `zh-Hans.lproj/AppShortcuts.strings` 补充（参考 OpenMinis 做法）。
+8. **Siri 短语本地化**：`AgentShortcutsProvider` 短语用 `.applicationName` 占位；如需中文触发短语，需在 `zh-Hans.lproj/AppShortcuts.strings` 补充。
 9. **`@Observable` 与 iOS 17 最低版本**：已对齐 `IPHONEOS_DEPLOYMENT_TARGET=17.0`；请勿引入 iOS 18-only API（如部分新 `Symbol`/新 `Observable` 特性）。

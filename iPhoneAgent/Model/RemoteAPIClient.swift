@@ -1,6 +1,6 @@
 // iPhoneAgent · Model Layer
 // 可选的远程回退客户端（默认关闭）。当本地模型不可用时，可作为混合方案的
-// 连接池 / 超时管理参考实现。纯 URLSession，无第三方依赖。
+// 连接池 / 超时管理实现。纯 URLSession，无第三方依赖。
 
 import Foundation
 

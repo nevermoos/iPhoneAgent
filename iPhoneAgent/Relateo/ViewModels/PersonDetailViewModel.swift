@@ -35,8 +35,8 @@ final class PersonDetailViewModel: ObservableObject {
         let association = ((try? context.fetch(othersDescriptor)) ?? [])
             .filter { other in other.tags.contains { sharedTagIDs.contains($0.id) } }
             .count
-        // 人脉库迁移到 iPhoneAgent 后与 iPhoneAgent 的 AI 聊天体系相互独立，
-        // 这里不再依赖 relateo 的 ConversationStore，对话数统计置 0。
+        // 人脉库整合到 iPhoneAgent 后与 iPhoneAgent 的 AI 聊天体系相互独立，
+        // 这里不再依赖原有的会话存储，对话数统计置 0。
         associationCount = association
         conversationCount = 0
     }
