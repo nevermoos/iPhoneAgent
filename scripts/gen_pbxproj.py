@@ -39,6 +39,36 @@ def collect_swift(rel_dir: str):
     return sorted(out)
 
 
+def collect_resources(rel_dir: str):
+    """收集需要显式注册的非 .swift 资源：.mlpackage、.xcdatamodeld、CLIP 词表(.json/.txt)。
+    .mlpackage 和 .xcdatamodeld 放 Sources 阶段（coremlcompiler/momc 编译）；
+    CLIP 词表 .json/.txt 放 Resources 阶段（普通资源打包）。
+    注意：.mlpackage 和 .xcdatamodeld 是目录（wrapper），需在遍历时按目录名匹配。
+    """
+    mlpackages = []
+    datamodels = []
+    clip_vocab = []
+    base = os.path.join(ROOT, rel_dir)
+    if not os.path.isdir(base):
+        return mlpackages, datamodels, clip_vocab
+    for dp, dns, fns in os.walk(base):
+        # .mlpackage / .xcdatamodeld 是目录（wrapper），按目录名匹配。
+        for d in sorted(dns):
+            full = os.path.join(dp, d)
+            rel = os.path.relpath(full, ROOT)
+            if d.endswith(".mlpackage"):
+                mlpackages.append(rel)
+            elif d.endswith(".xcdatamodeld"):
+                datamodels.append(rel)
+        # CLIP 词表是普通文件，按文件名匹配。
+        for f in sorted(fns):
+            full = os.path.join(dp, f)
+            rel = os.path.relpath(full, ROOT)
+            if "CLIPVocab" in rel and (f.endswith(".json") or f.endswith(".txt")):
+                clip_vocab.append(rel)
+    return sorted(mlpackages), sorted(datamodels), sorted(clip_vocab)
+
+
 # ---- OpenStep plist serializer (no inline comments; Xcode re-adds them) ----
 
 def fmt(val, indent=0):
@@ -143,6 +173,65 @@ def main():
             "path": "Resources/" + name,
             "sourceTree": "<group>",
         }
+
+    # ---- Non-swift resources: .mlpackage, .xcdatamodeld, CLIP vocab ----
+    # .mlpackage 和 .xcdatamodeld 放 Sources 阶段（Xcode 用 coremlcompiler/momc 编译）；
+    # CLIP 词表(.json/.txt) 放 Resources 阶段（普通资源打包供 Bundle 加载）。
+    app_mlpackages, app_datamodels, app_clip_vocab = collect_resources(APP_REL)
+    app_extra_src_files = []   # 加入 Sources 阶段的 build files
+    app_extra_res_files = []  # 加入 Resources 阶段的 build files
+
+    # .mlpackage → Sources（coremlcompiler 编译为 .mlmodelc）
+    for rel in app_mlpackages:
+        inner = os.path.relpath(rel, APP_REL)
+        fref = uid("fileref:" + rel)
+        bfile = uid("buildfile:" + rel)
+        app_group_children.append(fref)
+        app_extra_src_files.append(bfile)
+        file_refs[fref] = {
+            "isa": "PBXFileReference",
+            "lastKnownFileType": "wrapper.mlpackage",
+            "path": inner,
+            "sourceTree": "<group>",
+        }
+        build_files[bfile] = {"isa": "PBXBuildFile", "fileRef": fref}
+
+    # .xcdatamodeld → Sources（momc 编译为 .momd）
+    for rel in app_datamodels:
+        inner = os.path.relpath(rel, APP_REL)
+        fref = uid("fileref:" + rel)
+        bfile = uid("buildfile:" + rel)
+        app_group_children.append(fref)
+        app_extra_src_files.append(bfile)
+        file_refs[fref] = {
+            "isa": "PBXFileReference",
+            "lastKnownFileType": "wrapper.xcdatamodeld",
+            "path": inner,
+            "sourceTree": "<group>",
+        }
+        build_files[bfile] = {"isa": "PBXBuildFile", "fileRef": fref}
+
+    # CLIP 词表(.json/.txt) → Resources（普通资源打包）
+    for rel in app_clip_vocab:
+        inner = os.path.relpath(rel, APP_REL)
+        fref = uid("fileref:" + rel)
+        bfile = uid("buildfile:" + rel)
+        app_group_children.append(fref)
+        app_extra_res_files.append(bfile)
+        # 根据扩展名设置 lastKnownFileType
+        if inner.endswith(".json"):
+            ft = "text.json"
+        elif inner.endswith(".txt"):
+            ft = "text"
+        else:
+            ft = "file"
+        file_refs[fref] = {
+            "isa": "PBXFileReference",
+            "lastKnownFileType": ft,
+            "path": inner,
+            "sourceTree": "<group>",
+        }
+        build_files[bfile] = {"isa": "PBXBuildFile", "fileRef": fref}
 
     # test source build files
     test_src_files = []
@@ -276,7 +365,7 @@ def main():
     objects[app_res] = {
         "isa": "PBXResourcesBuildPhase",
         "buildActionMask": 2147483647,
-        "files": [assets_bfile],
+        "files": [assets_bfile] + app_extra_res_files,
         "runOnlyForDeploymentPostprocessing": 0,
     }
 
@@ -284,7 +373,7 @@ def main():
     objects[app_src] = {
         "isa": "PBXSourcesBuildPhase",
         "buildActionMask": 2147483647,
-        "files": app_src_files,
+        "files": app_src_files + app_extra_src_files,
         "runOnlyForDeploymentPostprocessing": 0,
     }
     objects[test_src] = {
